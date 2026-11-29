@@ -1,0 +1,124 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111214}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;letter-spacing:-2px;position:relative}
+.sc{position:absolute;inset:0;opacity:0}
+.hd{position:absolute;left:60px;right:60px;top:210px;text-align:center;font-size:96px;font-weight:900;line-height:1.22;letter-spacing:-4px}
+.y{color:#FFD23F}
+.cap{position:absolute;left:60px;right:60px;top:1420px;text-align:center;font-size:70px;font-weight:900;letter-spacing:-3px;line-height:1.25}
+/* 1 달력 */
+.cal{position:absolute;left:250px;width:580px;top:560px;height:620px;perspective:1600px}
+.pg{position:absolute;inset:0;background:#fff;color:#191F28;border-radius:44px;overflow:hidden;transform-origin:50% 0;backface-visibility:hidden}
+.pg .top{background:#E0473A;color:#fff;font-size:60px;font-weight:900;text-align:center;padding:30px 0}
+.pg .num{font-size:300px;font-weight:900;text-align:center;letter-spacing:-12px;line-height:1.5}
+.pg.dec .top{background:#FFD23F;color:#191F28}
+/* 2 피드 */
+.feed{position:absolute;left:110px;right:110px;top:540px;height:860px;overflow:hidden}
+.strip{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;gap:34px}
+.post{background:#1E2026;border:3px solid #2C2F36;border-radius:36px;padding:38px 44px;display:flex;align-items:center;gap:32px}
+.av{width:96px;height:96px;border-radius:50%;flex:none;background:#3A3E47}
+.post p{font-size:52px;font-weight:800;letter-spacing:-2px}
+.post p small{display:block;font-size:34px;font-weight:600;color:#8A8F98;letter-spacing:0;margin-top:6px}
+.heart{margin-left:auto;font-size:54px}
+/* 3 무대 뒤 */
+.stage{position:absolute;left:110px;right:110px;top:560px;display:flex;flex-direction:column;gap:30px}
+.row{display:flex;gap:24px;align-items:stretch}
+.box{flex:1;border-radius:32px;padding:34px 30px;font-size:44px;font-weight:800;text-align:center;line-height:1.3}
+.box.on{background:#fff;color:#191F28}
+.box.off{background:#1E2026;color:#C9CDD3;border:3px dashed #4A4E57}
+.lab{font-size:36px;font-weight:800;color:#8A8F98;text-align:center;letter-spacing:0}
+/* 4 질문 바꾸기 */
+.q{position:absolute;left:90px;right:90px;text-align:center;font-size:72px;font-weight:900;letter-spacing:-3px;line-height:1.3}
+.q1{top:640px;color:#8A8F98}
+.strike{position:absolute;left:0;top:50%;height:10px;background:#FF6B5E;border-radius:5px}
+.q2{top:1000px;color:#191F28;background:#FFD23F;border-radius:40px;padding:44px 30px}
+.dn{position:absolute;left:0;right:0;top:850px;text-align:center;font-size:90px;color:#FFD23F;font-weight:900}
+/* 5 체크리스트 */
+.memo{position:absolute;left:100px;right:100px;top:540px;background:#FFF8D6;color:#191F28;border-radius:44px;padding:52px 56px}
+.memo h3{font-size:54px;font-weight:900;margin-bottom:20px}
+.li{display:flex;align-items:center;gap:28px;font-size:50px;font-weight:800;padding:26px 0;border-top:3px solid #EFE6B8;line-height:1.25}
+.ck{width:64px;height:64px;border:6px solid #191F28;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;color:#0B8F5A;flex:none}
+/* 6 CTA */
+.app{position:absolute;left:110px;right:110px;top:600px;background:#fff;color:#191F28;border-radius:48px;padding:60px}
+.logo{display:flex;align-items:center;gap:18px;font-size:50px;font-weight:900}
+.app h4{font-size:72px;font-weight:900;line-height:1.25;margin-top:40px;letter-spacing:-4px}
+.app h4 b{color:#0B8F5A}
+.chips{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
+.chips span{font-size:38px;font-weight:800;background:#E8F6EF;color:#0B8F5A;padding:14px 28px;border-radius:999px}
+.btn{margin-top:48px;background:#0B8F5A;color:#fff;font-size:52px;font-weight:900;text-align:center;padding:36px;border-radius:30px}
+</style></head><body>
+<div class="sc" id="s1">
+  <div class="hd">벌써 12월인데<br><span class="y">나만 제자리 같아?</span></div>
+  <div class="cal">
+    <div class="pg dec"><div class="top">12월</div><div class="num">12</div></div>
+    <div class="pg" id="nov"><div class="top">11월</div><div class="num">11</div></div>
+  </div>
+  <div class="cap" id="c1" style="top:1260px">그 마음, 많이들 그래요</div>
+</div>
+<div class="sc" id="s2">
+  <div class="hd">피드만 보면<br><span class="y">다들 앞서가는 것 같고</span></div>
+  <div class="feed"><div class="strip" id="strip">
+    <div class="post"><div class="av" style="background:#5B7CFA"></div><p>자격증 땄어요<small>방금</small></p><span class="heart">❤️</span></div>
+    <div class="post"><div class="av" style="background:#FF8A5B"></div><p>인턴 시작!<small>1시간 전</small></p><span class="heart">❤️</span></div>
+    <div class="post"><div class="av" style="background:#3CC48F"></div><p>하고 싶은 거 찾음<small>3시간 전</small></p><span class="heart">❤️</span></div>
+    <div class="post"><div class="av" style="background:#C77DFF"></div><p>공모전 준비 중<small>어제</small></p><span class="heart">❤️</span></div>
+    <div class="post"><div class="av" style="background:#FFD23F"></div><p>여행 계획 완료<small>어제</small></p><span class="heart">❤️</span></div>
+    <div class="post"><div class="av" style="background:#5B7CFA"></div><p>새해 목표 세움<small>2일 전</small></p><span class="heart">❤️</span></div>
+  </div></div>
+</div>
+<div class="sc" id="s3">
+  <div class="hd">근데 피드는<br><span class="y">하이라이트 모음</span></div>
+  <div class="stage">
+    <div class="row"><div class="lab" style="flex:1">올린 것</div><div class="lab" style="flex:1">안 올린 것</div></div>
+    <div class="row" id="r1"><div class="box on">좋은 소식</div><div class="box off">안 된 몇 번</div></div>
+    <div class="row" id="r2"><div class="box on">시작한 날</div><div class="box off">고민한 몇 달</div></div>
+    <div class="row" id="r3"><div class="box on">찾았다!</div><div class="box off">헤맨 시간</div></div>
+  </div>
+  <div class="cap" id="c3" style="top:1180px">속도는 다 달라요</div>
+</div>
+<div class="sc" id="s4">
+  <div class="hd">그러니까<br><span class="y">질문을 바꿔 봐요</span></div>
+  <div class="q q1" id="q1"><span style="position:relative">남들은 어디까지 갔지?<i class="strike" id="st"></i></span></div>
+  <div class="dn" id="dn">↓</div>
+  <div class="q q2" id="q2">나는 뭘 할 때<br>시간 가는 줄 모르지?</div>
+</div>
+<div class="sc" id="s5">
+  <div class="hd">12월에 할<br><span class="y">작은 한 걸음</span></div>
+  <div class="memo"><h3>📝 이번 주에 딱 하나만</h3>
+    <div class="li" id="l1"><div class="ck" id="k1">✓</div>재밌었던 일 3개 적기</div>
+    <div class="li" id="l2"><div class="ck" id="k2">✓</div>궁금한 직업 1개 찾아보기</div>
+    <div class="li" id="l3"><div class="ck" id="k3">✓</div>나한테 맞는 길 확인하기</div>
+  </div>
+</div>
+<div class="sc" id="s6">
+  <div class="hd">비교 말고<br><span class="y">내 길부터</span></div>
+  <div class="app" id="app">
+    <div class="logo"><svg viewBox="0 0 60 80" width="44" height="58"><rect x="12" y="6" width="36" height="16" rx="4" fill="#E0473A"/><rect x="20" y="20" width="20" height="10" rx="4" fill="#A82E25"/><path d="M22 28 L38 28 L40 78 L30 68 L20 78 Z" fill="#E0473A"/></svg>표지기</div>
+    <h4>내 상황에 맞는<br><b>길 3개</b>와<br>받을 수 있는 지원까지</h4>
+    <div class="chips"><span>약 10분</span><span>무료</span><span>가입 없음</span></div>
+    <div class="btn">프로필 링크에서 시작</div>
+  </div>
+</div>
+<script>
+const S=[["s1",0,3.2],["s2",3.2,6.4],["s3",6.4,10.2],["s4",10.2,13.6],["s5",13.6,17.2],["s6",17.2,20.4]];
+window.SCENES=S.map(s=>[s[1],s[2]]);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const $=id=>document.getElementById(id);
+const pop=(el,p,dy=60)=>{const e=ease(p);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*dy}px)`;};
+const last=S[S.length-1][0];
+window.render=t=>{
+  for(const [id,a,b] of S){ const el=$(id); const fi=id==="s1"?1:cl((t-a)/0.25), fo=id===last?1:cl((b-t)/0.25); el.style.opacity=(t>=a-0.001&&t<b+0.25)?Math.min(fi,fo):0; }
+  const f=ease((t-0.5)/0.6); $("nov").style.transform=`rotateX(${-180*f}deg)`; $("nov").style.opacity=f>0.5?0:1;
+  pop($("c1"),(t-1.5)/0.4,30);
+  const sp=cl((t-3.3)/3.0); $("strip").style.transform=`translateY(${-sp*sp*560}px)`;
+  ["r1","r2","r3"].forEach((r,i)=>pop($(r),(t-6.8-i*0.55)/0.4,40));
+  pop($("c3"),(t-8.8)/0.4,30);
+  $("q1").style.opacity=ease((t-10.4)/0.3);
+  $("st").style.width=(ease((t-11.0)/0.4)*100)+"%";
+  pop($("dn"),(t-11.4)/0.3,-30); pop($("q2"),(t-11.7)/0.45,40);
+  ["l1","l2","l3"].forEach((l,i)=>{pop($(l),(t-13.9-i*0.6)/0.35,30); $("k"+(i+1)).style.opacity=ease((t-14.4-i*0.6)/0.2);});
+  pop($("app"),(t-17.4)/0.5);
+};
+render(0);
+</script></body></html>
