@@ -1,0 +1,126 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111214}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;letter-spacing:-2px;position:relative}
+.sc{position:absolute;inset:0;opacity:0}
+.hd{position:absolute;left:60px;right:60px;top:210px;text-align:center;font-size:96px;font-weight:900;line-height:1.22;letter-spacing:-4px}
+.y{color:#FFD23F}
+.cap{position:absolute;left:60px;right:60px;top:1400px;text-align:center;font-size:70px;font-weight:900;letter-spacing:-3px}
+.src{position:absolute;left:0;right:0;top:1530px;text-align:center;font-size:30px;font-weight:500;color:#8A8F98;letter-spacing:0}
+/* 1 검색창 */
+.sb{position:absolute;left:80px;right:80px;top:620px;background:#fff;color:#191F28;border-radius:999px;height:150px;display:flex;align-items:center;padding:0 56px;gap:30px;font-size:58px;font-weight:800}
+.sb .cur{display:inline-block;width:6px;height:64px;background:#0B8F5A;margin-left:4px;vertical-align:middle}
+.sug{position:absolute;left:110px;right:110px;top:810px;background:#1E2026;border-radius:36px;padding:20px 50px}
+.sug div{font-size:48px;font-weight:700;color:#C9CDD3;padding:22px 0;border-top:2px solid #2C2F36}
+.sug div:first-child{border-top:0}
+/* 2 단계 */
+.steps{position:absolute;left:110px;right:110px;top:500px}
+.st{display:flex;align-items:center;gap:30px;height:118px;font-size:54px;font-weight:900}
+.st .n{width:84px;height:84px;border-radius:50%;background:#FFD23F;color:#191F28;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;flex:none}
+.st em{font-style:normal;font-size:38px;font-weight:800;color:#0B8F5A;background:#E8F6EF;padding:6px 22px;border-radius:999px;margin-left:auto}
+/* 3 점수 */
+.bars{position:absolute;left:100px;right:100px;top:560px}
+.br{margin-bottom:62px}
+.br .lb{display:flex;justify-content:space-between;font-size:54px;font-weight:900;margin-bottom:18px}
+.br .lb b{color:#FFD23F}
+.br .tr{height:56px;background:#2C2F36;border-radius:999px;overflow:hidden}
+.br .fl{height:100%;width:0;background:#FFD23F;border-radius:999px}
+.br .sm{font-size:38px;font-weight:700;color:#C9CDD3;margin-top:14px;letter-spacing:-1px}
+/* 4 수수료 */
+.won{position:absolute;left:0;right:0;top:700px;text-align:center;font-weight:900;font-size:210px;letter-spacing:-8px;line-height:1;color:#FFD23F}
+.won span{font-size:90px;letter-spacing:-3px}
+.sub{position:absolute;left:0;right:0;top:600px;text-align:center;font-size:50px;font-weight:800;color:#C9CDD3}
+.note{position:absolute;left:110px;right:110px;top:1010px;background:#1E2026;border-radius:36px;padding:40px 50px;font-size:46px;font-weight:800;line-height:1.45}
+.note .free{color:#5BD49A}
+/* 5 두 카드 */
+.two{position:absolute;left:80px;right:80px;top:560px;display:flex;flex-direction:column;gap:40px}
+.cd{background:#fff;color:#191F28;border-radius:40px;padding:46px 54px}
+.cd .k{display:inline-block;font-size:44px;font-weight:900;padding:10px 30px;border-radius:999px;background:#0B8F5A;color:#fff}
+.cd.b .k{background:#3B6FE0}
+.cd p{font-size:54px;font-weight:900;margin-top:24px;letter-spacing:-3px;line-height:1.25}
+/* 6 CTA */
+.app{position:absolute;left:110px;right:110px;top:600px;background:#fff;color:#191F28;border-radius:48px;padding:60px}
+.logo{display:flex;align-items:center;gap:18px;font-size:50px;font-weight:900}
+.app h4{font-size:72px;font-weight:900;line-height:1.25;margin-top:40px;letter-spacing:-4px}
+.app h4 b{color:#0B8F5A}
+.chips{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
+.chips span{font-size:38px;font-weight:800;background:#E8F6EF;color:#0B8F5A;padding:14px 28px;border-radius:999px}
+.btn{margin-top:48px;background:#0B8F5A;color:#fff;font-size:52px;font-weight:900;text-align:center;padding:36px;border-radius:30px}
+</style></head><body>
+<div class="sc" id="s1">
+  <div class="hd">수능 끝,<br><span class="y">면허부터 딸까?</span></div>
+  <div class="sb">🔍 <span><span id="q"></span><span class="cur" id="cur"></span></span></div>
+  <div class="sug" id="sug"><div>운전면허 순서</div><div>운전면허 비용</div><div>1종 2종 차이</div></div>
+  <div class="cap" id="c1">순서대로 정리했어요 👇</div>
+</div>
+<div class="sc" id="s2">
+  <div class="hd" style="font-size:88px">만 18세부터<br><span class="y">이 7단계</span></div>
+  <div class="steps">
+    <div class="st" id="p1"><div class="n">1</div>교통안전교육<em>1시간</em></div>
+    <div class="st" id="p2"><div class="n">2</div>신체검사</div>
+    <div class="st" id="p3"><div class="n">3</div>학과시험<em>40문제</em></div>
+    <div class="st" id="p4"><div class="n">4</div>기능시험</div>
+    <div class="st" id="p5"><div class="n">5</div>연습면허</div>
+    <div class="st" id="p6"><div class="n">6</div>도로주행시험</div>
+    <div class="st" id="p7"><div class="n">7</div>면허증 발급 🎉</div>
+  </div>
+  <div class="src" style="top:1400px">1·2종 보통 기준 · 출처: 도로교통공단 안전운전 통합민원 (2026년 11월 기준)</div>
+</div>
+<div class="sc" id="s3">
+  <div class="hd">몇 점이면<br><span class="y">붙어요?</span></div>
+  <div class="bars">
+    <div class="br"><div class="lb">학과시험<b>60점</b></div><div class="tr"><div class="fl" id="f1"></div></div><div class="sm">2종 보통 60점 · 1종 보통 70점 이상</div></div>
+    <div class="br"><div class="lb">기능시험<b>80점</b></div><div class="tr"><div class="fl" id="f2"></div></div><div class="sm">1·2종 보통 80점 이상</div></div>
+    <div class="br"><div class="lb">도로주행<b>70점</b></div><div class="tr"><div class="fl" id="f3"></div></div><div class="sm">1·2종 보통 70점 이상</div></div>
+  </div>
+  <div class="src" style="top:1400px">출처: 도로교통공단 안전운전 통합민원 (2026년 11월 기준)</div>
+</div>
+<div class="sc" id="s4">
+  <div class="hd">시험장 수수료<br><span class="y">한 번에 붙으면</span></div>
+  <div class="sub">모두 합치면</div>
+  <div class="won"><b id="n1">0</b><span>원</span></div>
+  <div class="note" id="nt"><span class="free">✓ 교통안전교육은 무료</span><br>떨어지면 그 시험 수수료가 또 들어요<br>운전학원비는 따로, 학원마다 달라요</div>
+  <div class="src" style="top:1400px">1·2종 보통 · 출처: 도로교통공단 (2026년 11월 기준)</div>
+</div>
+<div class="sc" id="s5">
+  <div class="hd">1종? 2종?<br><span class="y">고르기 전에</span></div>
+  <div class="two">
+    <div class="cd" id="k1"><span class="k">2종 보통</span><p>승용차 · 10명 이하 승합차<br>운전할 수 있어요</p></div>
+    <div class="cd b" id="k2"><span class="k">1종 보통</span><p>15명 이하 승합차<br>12톤 미만 화물차까지</p></div>
+  </div>
+  <div class="cap" id="c5" style="top:1320px;font-size:60px">가고 싶은 일 채용 공고에<br><span class="y">'1종 보통'</span> 있는지 먼저 보기</div>
+  <div class="src" style="top:1530px">출처: 도로교통공단 안전운전 통합민원 (2026년 11월 기준)</div>
+</div>
+<div class="sc" id="s6">
+  <div class="hd">그 '가고 싶은 일'이<br><span class="y">아직 없다면?</span></div>
+  <div class="app" id="app">
+    <div class="logo"><svg viewBox="0 0 60 80" width="44" height="58"><rect x="12" y="6" width="36" height="16" rx="4" fill="#E0473A"/><rect x="20" y="20" width="20" height="10" rx="4" fill="#A82E25"/><path d="M22 28 L38 28 L40 78 L30 68 L20 78 Z" fill="#E0473A"/></svg>표지기</div>
+    <h4>내 상황에 맞는<br><b>길 3개</b>부터<br>먼저 보기</h4>
+    <div class="chips"><span>약 10분</span><span>무료</span><span>가입 없음</span></div>
+    <div class="btn">프로필 링크에서 시작</div>
+  </div>
+</div>
+<script>
+const S=[["s1",0,3.2],["s2",3.2,7.6],["s3",7.6,11.2],["s4",11.2,14.8],["s5",14.8,18.4],["s6",18.4,21.5]];
+window.SCENES=S.map(s=>[s[1],s[2]]);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const $=id=>document.getElementById(id);
+const pop=(el,p,dy=60)=>{const e=ease(p);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*dy}px)`;};
+const fmt=n=>n.toLocaleString("en-US");
+const Q="운전면허 따는 법";
+window.render=t=>{
+  for(const [id,a,b] of S){ const el=$(id); const fi=id==="s1"?1:cl((t-a)/0.25), fo=id==="s6"?1:cl((b-t)/0.25); el.style.opacity=(t>=a-0.001&&t<b+0.25)?Math.min(fi,fo):0; }
+  $("q").textContent=Q.slice(0,Math.floor(cl((t-0.15)/0.9)*Q.length));
+  $("cur").style.opacity=(Math.floor(t*3)%2===0)?1:0.2;
+  pop($("sug"),(t-1.2)/0.4,30);
+  pop($("c1"),(t-1.9)/0.4,30);
+  for(let i=1;i<=7;i++) pop($("p"+i),(t-3.45-i*0.42)/0.3,40);
+  [["f1",60,7.9],["f2",80,8.4],["f3",70,8.9]].forEach(([id,v,s])=>{$(id).style.width=(v*ease((t-s)/0.8))+"%";});
+  const k=ease((t-11.45)/1.3); $("n1").textContent=fmt(Math.round(86000*k/1000)*1000);
+  pop($("nt"),(t-12.8)/0.45,40);
+  pop($("k1"),(t-15.0)/0.45); pop($("k2"),(t-15.6)/0.45); pop($("c5"),(t-16.4)/0.4,30);
+  pop($("app"),(t-18.7)/0.5);
+};
+render(0);
+</script></body></html>
