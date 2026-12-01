@@ -1255,7 +1255,7 @@ function score(){
     if(p.key==="ath" && !(g==="ath" || f.hsT==="pe" || ((f.maj==="spo"||f.c_sport) && st.ans.age!=null && st.ans.age<=3))) block=true;
     // 군 복무 전(미필·입대 앞둠)이어도 목표로 군무원·부사관을 직접 고르면 연다. 이름은 '처음 지원'으로 (2026-11-24 페르소나 반도체과 도윤)
     if(p.key==="mlc" && !(k==="mil" || f.cur==="mil" || g==="mlc")) block=true;
-    if(p.key==="bop" && !(["sal","off","log","fac"].includes(f.cur) && st.ans.exp>0) && f.want!=="sal") block=true;
+    if(p.key==="bop" && !((["sal","off","log","fac"].includes(f.cur)||(f.cur==="svc"&&!majLink(f).length&&st.ans.exp>1)) && st.ans.exp>0) && f.want!=="sal") block=true; // svc: 매장 관리 경력도 영업관리·구매로 이어짐 (2026-12-01 편의점 부점장 준혁)
     if(k==="col" && p.key==="adv" && !f.grad && !f.reup) block=true; // 반수·편입을 고른 대학생에게는 진학 길을 연다
     if(p.key==="hcl" && !(f.c_hcl||f.mj==="nurse"||f.mj==="allied")) block=true;
     // 이공계 전공(공학·자연과학)에게 법무 사무를 밀지 않음: 법학·행정 우대 길이라 화학과 4학년에게 2·3순위로 뜨던 문제 (2026-11-19 페르소나 채원). 목표·자격·전문자격 준비로 고르면 그대로 연다
@@ -1288,6 +1288,7 @@ function score(){
     if(g!==p.key && f.cur && f.cur===p.key){ if(leaving){ if(k==="switch"||f.mv==="fit"||f.sl==="work"||f.gw==="fit") block=true; else s-=10;} else if(k==="move"&&f.same){s+=6; note="지금 경력을 그대로 살리는 길"+(CUR_NEXT[p.key]?" · 다음 단계: "+CUR_NEXT[p.key]:"");} }
     // 생산직 경력은 전기·설비 기술직에서 현장 경험으로 이어짐 (이유 글만, 점수는 그대로. 2026-11-03 공장 태윤, 할 일 20)
     if(f.cur==="fac" && p.key==="tec" && st.ans.exp>0) why.unshift("생산 현장 경력");
+    if(f.cur==="svc" && p.key==="bop" && st.ans.exp>1) why.unshift("매장 관리 경력"); // 이유 글만 (2026-12-01 편의점 부점장 준혁)
     const ml=majLink(f), li=ml.indexOf(p.key);
     if(li>=0 && f.majfit!==-1 && st.ans.c3!==1){ s+= li<2?14:9; why.unshift("전공 연결"); }
     if(f.prof && MAJLINK.prof.includes(p.key)){ s+=10; why.unshift("전문 자격 준비"); }
