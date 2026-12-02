@@ -1,0 +1,118 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111214}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;letter-spacing:-2px;position:relative}
+.sc{position:absolute;inset:0;opacity:0}
+.hd{position:absolute;left:60px;right:60px;top:210px;text-align:center;font-size:92px;font-weight:900;line-height:1.22;letter-spacing:-4px}
+.y{color:#FFD23F}
+.cap{position:absolute;left:60px;right:60px;text-align:center;font-size:66px;font-weight:900;letter-spacing:-3px;line-height:1.25}
+.src{position:absolute;left:60px;right:60px;top:1500px;text-align:center;font-size:32px;font-weight:700;color:#8A8F98;letter-spacing:-1px;line-height:1.4}
+/* 1 시간표 */
+.tt{position:absolute;left:120px;right:120px;top:590px;background:#fff;color:#191F28;border-radius:44px;padding:50px 56px}
+.tt .lb{font-size:42px;font-weight:800;color:#8B95A1;letter-spacing:-1px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:26px;font-size:54px;font-weight:900;padding:22px 30px;border-radius:24px;background:#F2F4F6}
+.row i{font-style:normal;color:#0B8F5A;font-size:50px}
+.stamp{position:absolute;right:40px;top:-40px;background:#FF6B5E;color:#fff;font-size:52px;font-weight:900;padding:14px 34px;border-radius:999px;transform:rotate(8deg)}
+/* 2 둘로 나누기 */
+.two{position:absolute;left:70px;right:70px;top:600px;display:flex;gap:36px}
+.half{flex:1;background:#1E2026;border:3px solid #2C2F36;border-radius:40px;padding:44px 34px;text-align:center}
+.half .q{font-size:58px;font-weight:900;line-height:1.25}
+.half .ar{font-size:80px;color:#FFD23F;margin:26px 0 18px;font-weight:900}
+.half .a{font-size:46px;font-weight:800;line-height:1.35;color:#E5E8EB}
+.half .a b{color:#FFD23F}
+/* 3 길 카드 */
+.routes{position:absolute;left:80px;right:80px;top:540px;display:flex;flex-direction:column;gap:28px}
+.rt{background:#fff;color:#191F28;border-radius:36px;padding:32px 40px;display:flex;gap:30px;align-items:center}
+.rt .ic{flex:none;width:96px;height:96px;border-radius:28px;background:#FFD23F;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:900}
+.rt p{font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-2px}
+.rt small{display:block;font-size:38px;font-weight:700;color:#6B7684;margin-top:10px;letter-spacing:-1px}
+/* 4 체크리스트 */
+.chk{position:absolute;left:100px;right:100px;top:600px;background:#fff;color:#191F28;border-radius:44px;padding:50px 54px}
+.chk .lb{font-size:42px;font-weight:800;color:#8B95A1;letter-spacing:-1px}
+.it{display:flex;gap:28px;align-items:center;margin-top:34px}
+.box{flex:none;width:84px;height:84px;border:6px solid #D1D6DB;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:900;color:#fff}
+.it p{font-size:54px;font-weight:900;line-height:1.22;letter-spacing:-2px}
+.it p small{display:block;font-size:38px;font-weight:700;color:#6B7684;margin-top:8px;letter-spacing:-1px}
+/* 5 CTA */
+.app{position:absolute;left:110px;right:110px;top:600px;background:#fff;color:#191F28;border-radius:48px;padding:60px}
+.logo{display:flex;align-items:center;gap:18px;font-size:50px;font-weight:900}
+.app h4{font-size:70px;font-weight:900;line-height:1.25;margin-top:40px;letter-spacing:-4px}
+.app h4 b{color:#0B8F5A}
+.chips{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
+.chips span{font-size:38px;font-weight:800;background:#E8F6EF;color:#0B8F5A;padding:14px 28px;border-radius:999px}
+.btn{margin-top:48px;background:#0B8F5A;color:#fff;font-size:52px;font-weight:900;text-align:center;padding:36px;border-radius:30px}
+</style></head><body>
+<div class="sc" id="s1">
+  <div class="hd">종강했는데<br><span class="y">전공 이대로 괜찮나?</span></div>
+  <div class="tt" id="tt">
+    <div class="stamp" id="stp">종강!</div>
+    <div class="lb">2학기 시간표</div>
+    <div class="row" id="r1">전공 필수 1<i>끝</i></div>
+    <div class="row" id="r2">전공 필수 2<i>끝</i></div>
+    <div class="row" id="r3">전공 선택<i>끝</i></div>
+  </div>
+  <div class="cap" id="c1" style="top:1330px">근데 다음 학기도<br>이 전공이 맞을까…</div>
+</div>
+<div class="sc" id="s2">
+  <div class="hd">먼저 <span class="y">뭐가</span><br>안 맞는지 나눠 봐요</div>
+  <div class="two">
+    <div class="half" id="h1"><div class="q">수업이<br>안 맞아</div><div class="ar">↓</div><div class="a">전공을<br><b>바꾸는</b> 길</div></div>
+    <div class="half" id="h2"><div class="q">그 일이<br>안 맞아</div><div class="ar">↓</div><div class="a">전공은 두고<br><b>다른 일</b>로</div></div>
+  </div>
+  <div class="cap" id="c2" style="top:1240px">답에 따라<br><span class="y">갈 길이 달라요</span></div>
+</div>
+<div class="sc" id="s3">
+  <div class="hd">생각보다<br><span class="y">길이 많아요</span></div>
+  <div class="routes">
+    <div class="rt" id="o1"><div class="ic">1</div><p>전과<small>소속 학과를 아예 바꾸기</small></p></div>
+    <div class="rt" id="o2"><div class="ic">2</div><p>복수전공 · 부전공<small>지금 전공에 하나 더 얹기</small></p></div>
+    <div class="rt" id="o3"><div class="ic">3</div><p>편입<small>다른 학교·전공으로 옮기기</small></p></div>
+    <div class="rt" id="o4"><div class="ic">4</div><p>다른 직무 지원<small>전공을 크게 안 따지는 일도 있어요</small></p></div>
+  </div>
+  <div class="src">신청 시기·조건은 학교마다 달라요 (학칙·학사 공지 확인)<br>출처: 표지기 가이드 '전공이 안 맞을 때' · 2026년 12월 기준</div>
+</div>
+<div class="sc" id="s4">
+  <div class="hd">방학 첫 주엔<br><span class="y">이것 하나만</span></div>
+  <div class="chk">
+    <div class="lb">이번 주 할 일</div>
+    <div class="it"><div class="box" id="b1">✓</div><p>우리 학교 전과·복수전공<br>신청 기간 찾아보기<small>학사 공지나 학과 사무실</small></p></div>
+    <div class="it" id="i2"><div class="box" id="b2">✓</div><p>고민되면 상담 한 번<small>학교 대학일자리플러스센터</small></p></div>
+  </div>
+  <div class="cap" id="c4" style="top:1260px">정하는 건 그다음에<br><span class="y">천천히 해도 돼요</span></div>
+</div>
+<div class="sc" id="s5">
+  <div class="hd">전공 말고<br><span class="y">나한테 맞는 쪽은?</span></div>
+  <div class="app" id="app">
+    <div class="logo"><svg viewBox="0 0 60 80" width="44" height="58"><rect x="12" y="6" width="36" height="16" rx="4" fill="#E0473A"/><rect x="20" y="20" width="20" height="10" rx="4" fill="#A82E25"/><path d="M22 28 L38 28 L40 78 L30 68 L20 78 Z" fill="#E0473A"/></svg>표지기</div>
+    <h4>답하다 보면<br>나한테 맞는<br><b>길 3개</b>가 나와요</h4>
+    <div class="chips"><span>약 10분</span><span>무료</span><span>가입 없음</span></div>
+    <div class="btn">프로필 링크에서 시작</div>
+  </div>
+</div>
+<script>
+const S=[["s1",0,3.6],["s2",3.6,7.6],["s3",7.6,13.2],["s4",13.2,17.2],["s5",17.2,20.5]];
+window.SCENES=S.map(s=>[s[1],s[2]]);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const $=id=>document.getElementById(id);
+const pop=(el,p,dy=60)=>{const e=ease(p);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*dy}px)`;};
+const last=S[S.length-1][0];
+window.render=t=>{
+  for(const [id,a,b] of S){ const el=$(id); const fi=id==="s1"?1:cl((t-a)/0.25), fo=id===last?1:cl((b-t)/0.25); el.style.opacity=(t>=a-0.001&&t<b+0.25)?Math.min(fi,fo):0; }
+  // 1
+  ["r1","r2","r3"].forEach((r,i)=>{const p=ease((t-0.2-i*0.25)/0.25); r=$(r); r.querySelector("i").style.opacity=p;});
+  const sp=ease((t-1.0)/0.25); $("stp").style.opacity=sp; $("stp").style.transform=`rotate(8deg) scale(${1.6-0.6*sp})`;
+  pop($("c1"),(t-1.4)/0.4,30);
+  // 2
+  pop($("h1"),(t-3.9)/0.4,40); pop($("h2"),(t-4.5)/0.4,40); pop($("c2"),(t-5.6)/0.4,30);
+  // 3
+  ["o1","o2","o3","o4"].forEach((o,i)=>pop($(o),(t-8.0-i*0.9)/0.4,40));
+  // 4
+  const k1=ease((t-14.3)/0.25); $("b1").style.background=k1>0?`rgba(11,143,90,${k1})`:"none"; $("b1").style.borderColor=k1>0.5?"#0B8F5A":"#D1D6DB"; $("b1").style.color=k1>0.5?"#fff":"transparent";
+  pop($("i2"),(t-14.8)/0.4,30); $("b2").style.color="transparent";
+  pop($("c4"),(t-15.6)/0.4,30);
+  // 5
+  pop($("app"),(t-17.4)/0.5);
+};
+render(0);
+</script></body></html>
