@@ -1,0 +1,118 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111214}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;letter-spacing:-2px;position:relative}
+.sc{position:absolute;inset:0;opacity:0}
+.hd{position:absolute;left:60px;right:60px;top:210px;text-align:center;font-size:92px;font-weight:900;line-height:1.22;letter-spacing:-4px}
+.y{color:#FFD23F}
+.cap{position:absolute;left:60px;right:60px;text-align:center;font-size:66px;font-weight:900;letter-spacing:-3px;line-height:1.25}
+.src{position:absolute;left:60px;right:60px;top:1470px;text-align:center;font-size:32px;font-weight:700;color:#8A8F98;letter-spacing:-1px;line-height:1.4}
+/* 1 알림 */
+.nt{position:absolute;left:110px;right:110px;top:600px;background:#fff;color:#191F28;border-radius:44px;padding:48px 54px}
+.nt .lb{font-size:40px;font-weight:800;color:#8B95A1;letter-spacing:-1px}
+.nt .row{display:flex;justify-content:space-between;align-items:center;margin-top:30px;font-size:56px;font-weight:900}
+.nt .amt{font-size:62px;color:#0B8F5A;letter-spacing:2px}
+.nt .ex{margin-top:26px;padding:22px 30px;border-radius:24px;background:#FFF1EF;color:#D93A2B;font-size:44px;font-weight:900}
+/* 2 빠지는 돈 */
+.ded{position:absolute;left:110px;right:110px;top:560px;display:flex;flex-direction:column;gap:22px}
+.dd{display:flex;justify-content:space-between;align-items:center;background:#1E2026;border:3px solid #2C2F36;border-radius:30px;padding:28px 44px;font-size:58px;font-weight:900}
+.dd i{font-style:normal;color:#FF6B5E;font-size:64px}
+/* 3 명세서 */
+.ms{position:absolute;left:110px;right:110px;top:600px;background:#fff;color:#191F28;border-radius:44px;padding:54px}
+.ms .lb{font-size:40px;font-weight:800;color:#8B95A1;letter-spacing:-1px}
+.ms h5{font-size:62px;font-weight:900;line-height:1.28;margin-top:24px;letter-spacing:-3px}
+.ms h5 b{color:#0B8F5A}
+.ms .chips{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap}
+.ms .chips span{font-size:40px;font-weight:800;background:#E8F6EF;color:#0B8F5A;padding:14px 30px;border-radius:999px}
+/* 4 체크리스트 */
+.chk{position:absolute;left:100px;right:100px;top:600px;background:#fff;color:#191F28;border-radius:44px;padding:50px 54px}
+.chk .lb{font-size:42px;font-weight:800;color:#8B95A1;letter-spacing:-1px}
+.it{display:flex;gap:28px;align-items:center;margin-top:34px}
+.box{flex:none;width:84px;height:84px;border:6px solid #D1D6DB;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:900;color:#fff}
+.it p{font-size:54px;font-weight:900;line-height:1.22;letter-spacing:-2px}
+.it p small{display:block;font-size:38px;font-weight:700;color:#6B7684;margin-top:8px;letter-spacing:-1px}
+/* 5 CTA */
+.app{position:absolute;left:110px;right:110px;top:600px;background:#fff;color:#191F28;border-radius:48px;padding:60px}
+.logo{display:flex;align-items:center;gap:18px;font-size:50px;font-weight:900}
+.app h4{font-size:70px;font-weight:900;line-height:1.25;margin-top:40px;letter-spacing:-4px}
+.app h4 b{color:#0B8F5A}
+.chips{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
+.chips span{font-size:38px;font-weight:800;background:#E8F6EF;color:#0B8F5A;padding:14px 28px;border-radius:999px}
+.btn{margin-top:48px;background:#0B8F5A;color:#fff;font-size:52px;font-weight:900;text-align:center;padding:36px;border-radius:30px}
+</style></head><body>
+<div class="sc" id="s1">
+  <div class="hd">첫 월급,<br><span class="y">왜 이것밖에?</span></div>
+  <div class="nt" id="nt">
+    <div class="lb">통장 알림</div>
+    <div class="row">급여 입금<span class="amt">●●●,●●●원</span></div>
+    <div class="ex" id="ex">계약서에 적힌 금액보다 적어요 🤔</div>
+  </div>
+  <div class="cap" id="c1" style="top:1280px">당황했다면,<br><span class="y">이유부터 봐요</span></div>
+</div>
+<div class="sc" id="s2">
+  <div class="hd">대부분<br><span class="y">이 돈이 빠져서</span>예요</div>
+  <div class="ded">
+    <div class="dd" id="d1">국민연금<i>−</i></div>
+    <div class="dd" id="d2">건강보험<i>−</i></div>
+    <div class="dd" id="d3">장기요양보험<i>−</i></div>
+    <div class="dd" id="d4">고용보험<i>−</i></div>
+    <div class="dd" id="d5">소득세<i>−</i></div>
+  </div>
+  <div class="src">2026년 국민연금 보험료율 9% → 9.5%, 건강보험료율 7.19%<br>출처: 대한민국 정책브리핑 · 2026년 12월 기준</div>
+</div>
+<div class="sc" id="s3">
+  <div class="hd">그래서 꼭 받아요<br><span class="y">임금명세서</span></div>
+  <div class="ms" id="ms">
+    <div class="lb">2021년 11월 19일부터</div>
+    <h5>월급 줄 때 회사가<br><b>꼭 줘야 해요</b></h5>
+    <div class="chips"><span>종이</span><span>문자</span><span>메일</span><span>앱</span></div>
+  </div>
+  <div class="cap" id="c3" style="top:1190px">빠진 돈이 항목별로<br><span class="y">다 적혀 있어야 해요</span></div>
+  <div class="src">출처: 고용노동부 · 2026년 12월 기준</div>
+</div>
+<div class="sc" id="s4">
+  <div class="hd">월급날<br><span class="y">이것만 확인</span></div>
+  <div class="chk">
+    <div class="lb">명세서 체크</div>
+    <div class="it" id="i1"><div class="box" id="b1">✓</div><p>기본급·수당이<br>계약서와 같나요?</p></div>
+    <div class="it" id="i2"><div class="box" id="b2">✓</div><p>연장·야간에 일한<br>시간이 적혀 있나요?</p></div>
+    <div class="it" id="i3"><div class="box" id="b3">✓</div><p>빠진 돈이<br>항목별로 있나요?</p></div>
+  </div>
+  <div class="cap" id="c4" style="top:1330px">이상하면 고용노동부<br><span class="y">국번 없이 1350</span></div>
+</div>
+<div class="sc" id="s5">
+  <div class="hd">이 일, 나한테<br><span class="y">맞는 길일까?</span></div>
+  <div class="app" id="app">
+    <div class="logo"><svg viewBox="0 0 60 80" width="44" height="58"><rect x="12" y="6" width="36" height="16" rx="4" fill="#E0473A"/><rect x="20" y="20" width="20" height="10" rx="4" fill="#A82E25"/><path d="M22 28 L38 28 L40 78 L30 68 L20 78 Z" fill="#E0473A"/></svg>표지기</div>
+    <h4>답하다 보면<br>나한테 맞는<br><b>길 3개</b>가 나와요</h4>
+    <div class="chips"><span>약 10분</span><span>무료</span><span>가입 없음</span></div>
+    <div class="btn">프로필 링크에서 시작</div>
+  </div>
+</div>
+<script>
+const S=[["s1",0,3.6],["s2",3.6,8.4],["s3",8.4,12.6],["s4",12.6,17.2],["s5",17.2,20.5]];
+window.SCENES=S.map(s=>[s[1],s[2]]);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const $=id=>document.getElementById(id);
+const pop=(el,p,dy=60)=>{const e=ease(p);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*dy}px)`;};
+const last=S[S.length-1][0];
+const tick=(id,t0,t)=>{const k=ease((t-t0)/0.25),b=$(id);b.style.background=k>0?`rgba(11,143,90,${k})`:"none";b.style.borderColor=k>0.5?"#0B8F5A":"#D1D6DB";b.style.color=k>0.5?"#fff":"transparent";};
+window.render=t=>{
+  for(const [id,a,b] of S){ const el=$(id); const fi=id==="s1"?1:cl((t-a)/0.25), fo=id===last?1:cl((b-t)/0.25); el.style.opacity=(t>=a-0.001&&t<b+0.25)?Math.min(fi,fo):0; }
+  // 1
+  const n=ease((t-0.1)/0.35); $("nt").style.opacity=n; $("nt").style.transform=`translateY(${(1-n)*-80}px)`;
+  pop($("ex"),(t-0.8)/0.35,20); pop($("c1"),(t-1.6)/0.4,30);
+  // 2
+  ["d1","d2","d3","d4","d5"].forEach((d,i)=>pop($(d),(t-4.0-i*0.55)/0.35,40));
+  // 3
+  pop($("ms"),(t-8.6)/0.45,40); pop($("c3"),(t-9.8)/0.4,30);
+  // 4
+  pop($("i1"),(t-12.8)/0.3,20); pop($("i2"),(t-13.6)/0.3,20); pop($("i3"),(t-14.4)/0.3,20);
+  tick("b1",13.2,t); tick("b2",14.0,t); tick("b3",14.8,t);
+  pop($("c4"),(t-15.4)/0.4,30);
+  // 5
+  pop($("app"),(t-17.4)/0.5);
+};
+render(0);
+</script></body></html>
