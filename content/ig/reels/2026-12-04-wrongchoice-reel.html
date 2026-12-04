@@ -1,0 +1,127 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111214}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;letter-spacing:-2px;position:relative}
+.sc{position:absolute;inset:0;opacity:0}
+.hd{position:absolute;left:60px;right:60px;top:210px;text-align:center;font-size:96px;font-weight:900;line-height:1.22;letter-spacing:-4px}
+.y{color:#FFD23F}
+.cap{position:absolute;left:60px;right:60px;text-align:center;font-size:70px;font-weight:900;letter-spacing:-3px;line-height:1.25}
+/* 1 갈림길 버튼 */
+.opts{position:absolute;left:110px;right:110px;top:640px;display:flex;flex-direction:column;gap:44px}
+.opt{position:relative;background:#1E2026;border:5px solid #2C2F36;border-radius:40px;height:200px;display:flex;align-items:center;padding:0 56px;font-size:64px;font-weight:900;letter-spacing:-3px}
+.opt.on{border-color:#FFD23F;background:#2A2716}
+.opt .k{width:96px;height:96px;border-radius:50%;background:#3A3D45;color:#fff;font-size:54px;display:flex;align-items:center;justify-content:center;margin-right:40px;flex:none}
+.opt.on .k{background:#FFD23F;color:#191F28}
+.hand{position:absolute;right:70px;font-size:96px;transition:none}
+/* 2 시험 vs 실험 */
+.vs{position:absolute;left:90px;right:90px;top:620px;display:flex;flex-direction:column;gap:50px}
+.box{position:relative;border-radius:44px;padding:56px 60px;text-align:center}
+.box.a{background:#2A2C33;color:#8A8F98}
+.box.b{background:#FFD23F;color:#191F28}
+.box .t{font-size:46px;font-weight:800;letter-spacing:-1px}
+.box .m{font-size:92px;font-weight:900;margin-top:14px;letter-spacing:-4px;line-height:1.15}
+.box .strike{position:absolute;left:80px;right:80px;top:60%;height:18px;background:#FF6B5E;border-radius:9px;transform-origin:0 50%}
+/* 3 체크리스트 */
+.list{position:absolute;left:90px;right:90px;top:560px;background:#fff;color:#191F28;border-radius:44px;padding:56px 54px;display:flex;flex-direction:column;gap:44px}
+.list h5{font-size:46px;font-weight:800;color:#8B95A1;letter-spacing:-1px}
+.row{display:flex;gap:34px;align-items:flex-start}
+.ck{width:84px;height:84px;border-radius:22px;border:6px solid #D1D6DB;flex:none;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:900;color:#fff}
+.ck.on{background:#0B8F5A;border-color:#0B8F5A}
+.row p{font-size:56px;font-weight:900;line-height:1.25;letter-spacing:-2px}
+.row p small{display:block;margin-top:10px;font-size:38px;font-weight:700;color:#6B7684;letter-spacing:-1px;line-height:1.3}
+/* 4 경로 */
+.path{position:absolute;left:0;right:0;top:600px;height:700px}
+.node{position:absolute;width:300px;text-align:center;font-size:52px;font-weight:900;line-height:1.2;letter-spacing:-2px;background:#1E2026;border:4px solid #3A3D45;border-radius:36px;padding:34px 0}
+.node.go{background:#FFD23F;color:#191F28;border-color:#FFD23F}
+.node.no{color:#8A8F98}
+.ln{position:absolute;height:10px;background:#5A5F68;border-radius:5px;transform-origin:0 50%}
+.tag{position:absolute;font-size:44px;font-weight:800;color:#FF8A7E;letter-spacing:-1px}
+/* 5 CTA */
+.app{position:absolute;left:110px;right:110px;top:600px;background:#fff;color:#191F28;border-radius:48px;padding:60px}
+.logo{display:flex;align-items:center;gap:18px;font-size:50px;font-weight:900}
+.app h4{font-size:72px;font-weight:900;line-height:1.25;margin-top:40px;letter-spacing:-4px}
+.app h4 b{color:#0B8F5A}
+.chips{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
+.chips span{font-size:38px;font-weight:800;background:#E8F6EF;color:#0B8F5A;padding:14px 28px;border-radius:999px}
+.btn{margin-top:48px;background:#0B8F5A;color:#fff;font-size:52px;font-weight:900;text-align:center;padding:36px;border-radius:30px}
+</style></head><body>
+<div class="sc" id="s1">
+  <div class="hd">잘못 고르면<br><span class="y">어떡하지?</span></div>
+  <div class="opts">
+    <div class="opt" id="o1"><span class="k">A</span>취업 먼저</div>
+    <div class="opt" id="o2"><span class="k">B</span>공부 더 하기</div>
+    <div class="opt" id="o3"><span class="k">C</span>일단 쉬면서 생각</div>
+  </div>
+  <div class="hand" id="hd">👆</div>
+  <div class="cap" id="c1" style="top:1380px">고르다 시간만 가요</div>
+</div>
+<div class="sc" id="s2">
+  <div class="hd">진로는 한 번에 맞히는<br><span class="y">시험이 아니에요</span></div>
+  <div class="vs">
+    <div class="box a" id="ba"><div class="t">이렇게 생각하면 무섭고</div><div class="m">정답 한 번에 맞히기</div><i class="strike" id="st"></i></div>
+    <div class="box b" id="bb"><div class="t">이렇게 보면 가벼워요</div><div class="m">작게 해 보고 고치기</div></div>
+  </div>
+</div>
+<div class="sc" id="s3">
+  <div class="hd">고르기 전에<br><span class="y">작게 맛보기</span></div>
+  <div class="list">
+    <h5>후보 길 하나에 이것만</h5>
+    <div class="row" id="r1"><div class="ck" id="k1">✓</div><p>그 일의 하루 들여다보기<small>하는 일·일하는 곳 찾아 읽기</small></p></div>
+    <div class="row" id="r2"><div class="ck" id="k2">✓</div><p>되는 법 확인하기<small>필요한 자격·준비 기간</small></p></div>
+    <div class="row" id="r3"><div class="ck" id="k3">✓</div><p>주말에 1시간 해 보기<small>무료 강의·짧은 체험·관련 알바</small></p></div>
+  </div>
+</div>
+<div class="sc" id="s4">
+  <div class="hd">아니다 싶으면<br><span class="y">방향을 바꾸면 돼요</span></div>
+  <div class="path">
+    <div class="node" id="n1" style="left:60px;top:250px">길 A</div>
+    <div class="ln" id="l1" style="left:360px;top:315px;width:360px;transform:rotate(-28deg)"></div>
+    <div class="ln" id="l2" style="left:360px;top:345px;width:360px;transform:rotate(28deg)"></div>
+    <div class="node no" id="n2" style="left:720px;top:40px">맛보니<br>별로</div>
+    <div class="node go" id="n3" style="left:720px;top:470px">길 B로</div>
+  </div>
+  <div class="cap" id="c4" style="top:1340px">해 본 것도<br><span class="y">다 힌트예요</span></div>
+</div>
+<div class="sc" id="s5">
+  <div class="hd">먼저<br><span class="y">후보부터 받아 봐요</span></div>
+  <div class="app" id="app">
+    <div class="logo"><svg viewBox="0 0 60 80" width="44" height="58"><rect x="12" y="6" width="36" height="16" rx="4" fill="#E0473A"/><rect x="20" y="20" width="20" height="10" rx="4" fill="#A82E25"/><path d="M22 28 L38 28 L40 78 L30 68 L20 78 Z" fill="#E0473A"/></svg>표지기</div>
+    <h4>답하다 보면<br>나한테 맞는<br><b>길 3개</b>가 나와요</h4>
+    <div class="chips"><span>약 10분</span><span>무료</span><span>가입 없음</span></div>
+    <div class="btn">프로필 링크에서 시작</div>
+  </div>
+</div>
+<script>
+const S=[["s1",0,3.6],["s2",3.6,7.6],["s3",7.6,12.8],["s4",12.8,16.6],["s5",16.6,20.0]];
+window.SCENES=S.map(s=>[s[1],s[2]]);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const $=id=>document.getElementById(id);
+const pop=(el,p,dy=60)=>{const e=ease(p);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*dy}px)`;};
+const last=S[S.length-1][0];
+window.render=t=>{
+  for(const [id,a,b] of S){ const el=$(id); const fi=id==="s1"?1:cl((t-a)/0.25), fo=id===last?1:cl((b-t)/0.25); el.style.opacity=(t>=a-0.001&&t<b+0.25)?Math.min(fi,fo):0; }
+  // 1: 손가락이 보기 사이를 왔다 갔다
+  const seq=[0,1,2,1,0,2,1]; const i=seq[Math.min(seq.length-1,Math.floor(t/0.45))];
+  ["o1","o2","o3"].forEach((o,j)=>$(o).classList.toggle("on",j===i));
+  $("hd").style.top=(640+i*244+50)+"px";
+  pop($("c1"),(t-1.6)/0.4,30);
+  // 2
+  pop($("ba"),(t-4.0)/0.4,40);
+  $("st").style.transform=`scaleX(${ease((t-5.0)/0.4)})`;
+  $("ba").style.opacity=Math.min(+$("ba").style.opacity,1-0.45*ease((t-5.0)/0.4));
+  pop($("bb"),(t-5.7)/0.45,40);
+  // 3
+  ["r1","r2","r3"].forEach((r,j)=>{pop($(r),(t-8.0-j*1.25)/0.4,30); $("k"+(j+1)).classList.toggle("on",t>8.6+j*1.25);});
+  // 4
+  pop($("n1"),(t-13.0)/0.35,20);
+  $("l1").style.width=(ease((t-13.4)/0.35)*360)+"px";
+  pop($("n2"),(t-13.7)/0.35,20);
+  $("l2").style.width=(ease((t-14.3)/0.35)*360)+"px";
+  pop($("n3"),(t-14.6)/0.35,20);
+  pop($("c4"),(t-15.2)/0.4,30);
+  // 5
+  pop($("app"),(t-16.8)/0.5);
+};
+render(0);
+</script></body></html>
