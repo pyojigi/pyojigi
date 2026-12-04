@@ -446,7 +446,7 @@ button.jchip[aria-expanded="true"]{background:var(--pine);color:var(--surface)}
     <div class="meta" style="margin-top:8px"><span id="metaCh"></span><span id="metaN"></span></div>
   </div>
   <main id="app"></main>
-  <p class="foot">문의·제안 <a id="mail" href="#">이메일</a></p>
+  <p class="foot">문의·제안 <a id="mail" href="#">이메일</a> · <a href="/#partner" id="partnerLink">학교·기관 제휴</a></p>
 </div>
 
 <script>
@@ -2753,12 +2753,12 @@ let askKind="문의";
 function ask(){
   const web=typeof FB_API==="string", mine=myAsks();
   el(`<section style="display:flex;flex-direction:column;gap:18px">
-    <div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">고민 상담 · 문의 · 오류 신고 · 제안</span><h1>${askKind==="고민상담"?"개발자에게 고민을 털어놓아 보세요":"궁금한 점이나 고칠 점을 알려 주세요"}</h1><p class="lede">${askKind==="고민상담"?"표지기를 만든 사람이 직접 읽고 <b>24시간 안에</b> 답장해요. 답은 보낸 뒤 나오는 확인 번호로 이 화면의 '내 문의'에서 볼 수 있어요. 지금 많이 힘들다면 청소년상담 1388, 자살예방상담 109로 바로 전화하세요.":"보내 주신 내용은 운영자가 직접 읽고, 정해진 업데이트 때 반영해요."}</p></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">고민 상담 · 문의 · 오류 신고 · 제안 · 기관 제휴</span><h1>${askKind==="고민상담"?"개발자에게 고민을 털어놓아 보세요":askKind==="기관 제휴"?"학교·기관·교육기관 제휴 문의":"궁금한 점이나 고칠 점을 알려 주세요"}</h1><p class="lede">${askKind==="기관 제휴"?"<b>학교·청소년센터·대학 취업센터</b>: 반·프로그램 단위 단체 검사와 담당자용 결과 요약 리포트를 만들어 드려요.<br><b>국비교육·자격증·직업훈련 기관</b>: 표지기 결과에서 그 길에 맞는 과정을 소개하는 제휴를 받아요. 학생이 직접 원할 때만 연결해요.<br>기관 이름, 원하는 것, 답받을 업무용 연락처(기관 대표번호나 업무 이메일)를 적어 주세요.":askKind==="고민상담"?"표지기를 만든 사람이 직접 읽고 <b>24시간 안에</b> 답장해요. 답은 보낸 뒤 나오는 확인 번호로 이 화면의 '내 문의'에서 볼 수 있어요. 지금 많이 힘들다면 청소년상담 1388, 자살예방상담 109로 바로 전화하세요.":"보내 주신 내용은 운영자가 직접 읽고, 정해진 업데이트 때 반영해요."}</p></div>
     <section class="card" id="askCard">
-      <div class="seg" role="group" aria-label="종류">${["고민상담","문의","오류 신고","제안"].map(k=>`<button type="button" data-ak="${k}" aria-pressed="${askKind===k}">${k}</button>`).join("")}</div>
-      <textarea id="askText" maxlength="500" placeholder="${askKind==="고민상담"?"예) 결과는 물류가 나왔는데 운전이 무서워요. 뭐부터 해야 할지 모르겠어요":"예) 결과에 ○○ 직업이 없어요 / 소방청 링크가 안 열려요"}" style="min-height:120px"></textarea>
+      <div class="seg" role="group" aria-label="종류">${["고민상담","문의","오류 신고","제안","기관 제휴"].map(k=>`<button type="button" data-ak="${k}" aria-pressed="${askKind===k}">${k}</button>`).join("")}</div>
+      <textarea id="askText" maxlength="500" placeholder="${askKind==="기관 제휴"?"예) ○○고 진로부예요. 2학년 3개 반 단체 검사와 반별 요약이 가능한지 궁금해요. 답장: 업무 이메일":askKind==="고민상담"?"예) 결과는 물류가 나왔는데 운전이 무서워요. 뭐부터 해야 할지 모르겠어요":"예) 결과에 ○○ 직업이 없어요 / 소방청 링크가 안 열려요"}" style="min-height:120px"></textarea>
       <p class="hint" id="askCnt">0 / 500</p>
-      <label class="agree"><input type="checkbox" id="askAgree"><span><b>(필수)</b> 이름·전화번호 같은 개인정보는 적지 않았어요. 답변을 위해 이 내용이 저장되는 데 동의해요 (답변 뒤 1년 보관 후 삭제).</span></label>
+      <label class="agree"><input type="checkbox" id="askAgree"><span><b>(필수)</b> ${askKind==="기관 제휴"?"개인 휴대폰 번호 대신 기관 대표번호·업무 이메일만 적었어요.":"이름·전화번호 같은 개인정보는 적지 않았어요."} 답변을 위해 이 내용이 저장되는 데 동의해요 (답변 뒤 1년 보관 후 삭제).</span></label>
       <div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${web?`<button class="btn" id="askSend" type="button">보내기</button>`:`<a class="btn" id="askMail" href="#" target="_blank" rel="noopener" style="text-decoration:none">이메일로 보내기</a>`}<span class="hint" id="askNote" role="status"></span></div>
     </section>
     <div id="askThanks"></div>
@@ -3399,6 +3399,7 @@ function render(){
   if(CN[st.phase] && app.insertAdjacentHTML){ app.insertAdjacentHTML("afterbegin",`<nav class="crumb" aria-label="현재 위치"><a href="#" data-crumb="1">표지기</a><span aria-hidden="true"> › </span><span aria-current="page">${CN[st.phase]}</span></nav>`); const cb=app.querySelector("[data-crumb]"); if(cb) cb.onclick=e=>{ if(e&&e.preventDefault) e.preventDefault(); st.phase="intro"; render(); }; }
   fillMail();
 }
-try{ if(location.hash==="#ask") st.phase="ask"; }catch(e){}
+try{ if(location.hash==="#ask") st.phase="ask"; if(location.hash==="#partner"){ st.phase="ask"; askKind="기관 제휴"; } }catch(e){}
+try{ const pl=document.getElementById("partnerLink"); if(pl) pl.onclick=e=>{ if(e&&e.preventDefault) e.preventDefault(); askKind="기관 제휴"; st.phase="ask"; save(); render(); if(window.scrollTo) window.scrollTo(0,0); }; }catch(e){}
 render();
 </script>
