@@ -1,0 +1,125 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111214}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;letter-spacing:-2px;position:relative}
+.sc{position:absolute;inset:0;opacity:0}
+.hd{position:absolute;left:60px;right:60px;top:210px;text-align:center;font-size:96px;font-weight:900;line-height:1.22;letter-spacing:-4px}
+.y{color:#FFD23F}
+.cap{position:absolute;left:60px;right:60px;text-align:center;font-size:70px;font-weight:900;letter-spacing:-3px;line-height:1.25}
+/* 1 빈 이력서 */
+.form{position:absolute;left:110px;right:110px;top:620px;background:#fff;color:#191F28;border-radius:44px;padding:54px}
+.form .lb{font-size:44px;font-weight:800;color:#8B95A1;letter-spacing:-1px;margin-bottom:22px}
+.form .fl{height:96px;border:5px solid #E5E8EB;border-radius:24px;margin-bottom:36px;display:flex;align-items:center;padding:0 34px;font-size:48px;font-weight:800;color:#4E5968}
+.form .big{height:300px;border:6px solid #FFB800;border-radius:28px;position:relative}
+.cur{position:absolute;left:38px;top:40px;width:8px;height:76px;background:#191F28}
+/* 2 경험 타일 */
+.tiles{position:absolute;left:80px;right:80px;top:640px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.tile{background:#1E2026;border:5px solid #3A3D45;border-radius:40px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:56px;font-weight:900;letter-spacing:-3px}
+.tile i{font-style:normal;font-size:70px}
+.tile.on{border-color:#FFD23F;background:#2A2716}
+/* 3 바꿔 쓰기 */
+.bf{position:absolute;left:90px;right:90px;top:620px;display:flex;flex-direction:column;gap:40px}
+.box{position:relative;border-radius:44px;padding:50px 56px}
+.box.a{background:#2A2C33;color:#8A8F98}
+.box.b{background:#fff;color:#191F28}
+.box .t{font-size:42px;font-weight:800;letter-spacing:-1px}
+.box .m{font-size:72px;font-weight:900;margin-top:16px;letter-spacing:-3px;line-height:1.25}
+.box .m b{color:#0B8F5A}
+.box .strike{position:absolute;left:56px;right:56px;top:66%;height:14px;background:#FF6B5E;border-radius:7px;transform-origin:0 50%}
+.arw{text-align:center;font-size:80px;line-height:1;color:#FFD23F}
+.ex{position:absolute;left:60px;right:60px;top:1420px;text-align:center;font-size:40px;font-weight:700;color:#8A8F98;letter-spacing:-1px}
+/* 4 공식 */
+.fx{position:absolute;left:100px;right:100px;top:560px;display:flex;flex-direction:column;gap:16px}
+.blk{display:flex;align-items:center;gap:36px;background:#1E2026;border-radius:40px;padding:34px 50px}
+.blk .n{width:110px;height:110px;border-radius:50%;background:#FFD23F;color:#191F28;font-size:60px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.blk p{font-size:64px;font-weight:900;letter-spacing:-3px;line-height:1.2}
+.blk p small{display:block;font-size:40px;font-weight:700;color:#9AA0A8;margin-top:8px;letter-spacing:-1px}
+.plus{text-align:center;font-size:64px;font-weight:900;color:#5A5F68;line-height:.6}
+/* 5 CTA */
+.app{position:absolute;left:110px;right:110px;top:600px;background:#fff;color:#191F28;border-radius:48px;padding:60px}
+.logo{display:flex;align-items:center;gap:18px;font-size:50px;font-weight:900}
+.app h4{font-size:72px;font-weight:900;line-height:1.25;margin-top:40px;letter-spacing:-4px}
+.app h4 b{color:#0B8F5A}
+.chips{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
+.chips span{font-size:38px;font-weight:800;background:#E8F6EF;color:#0B8F5A;padding:14px 28px;border-radius:999px}
+.btn{margin-top:48px;background:#0B8F5A;color:#fff;font-size:52px;font-weight:900;text-align:center;padding:36px;border-radius:30px}
+</style></head><body>
+<div class="sc" id="s1">
+  <div class="hd">이력서 경험 칸,<br><span class="y">쓸 게 없어…</span></div>
+  <div class="form">
+    <div class="lb">이름</div><div class="fl">○○○</div>
+    <div class="lb">경험·활동</div>
+    <div class="big"><i class="cur" id="cur"></i></div>
+  </div>
+  <div class="cap" id="c1" style="top:1420px">나만 이래?</div>
+</div>
+<div class="sc" id="s2">
+  <div class="hd">없는 게 아니라<br><span class="y">안 세어 본 거예요</span></div>
+  <div class="tiles">
+    <div class="tile" id="t1"><i>🧾</i>알바</div>
+    <div class="tile" id="t2"><i>🎸</i>동아리·학생회</div>
+    <div class="tile" id="t3"><i>🧑‍🤝‍🧑</i>수업 팀 과제</div>
+    <div class="tile" id="t4"><i>🤲</i>봉사</div>
+    <div class="tile" id="t5"><i>🏃</i>꾸준히 한 취미</div>
+    <div class="tile" id="t6"><i>🏠</i>집안일·가게 돕기</div>
+  </div>
+</div>
+<div class="sc" id="s3">
+  <div class="hd">한 줄로<br><span class="y">바꿔 써 봐요</span></div>
+  <div class="bf">
+    <div class="box a" id="ba"><div class="t">이렇게 쓰면 아쉽고</div><div class="m">편의점 알바 했음</div><i class="strike" id="st"></i></div>
+    <div class="arw" id="ar">↓</div>
+    <div class="box b" id="bb"><div class="t">이렇게 쓰면 보여요</div><div class="m">손님 응대·재고 정리를<br><b>몇 달 동안 맡았어요</b></div></div>
+  </div>
+  <div class="ex" id="ex">※ 예시예요. 내 경험으로 바꿔 써 보세요</div>
+</div>
+<div class="sc" id="s4">
+  <div class="hd">한 줄 공식<br><span class="y">이 3개만 넣기</span></div>
+  <div class="fx">
+    <div class="blk" id="f1"><div class="n">1</div><p>무엇을 했는지<small>맡은 일 하나</small></p></div>
+    <div class="plus" id="p1">+</div>
+    <div class="blk" id="f2"><div class="n">2</div><p>얼마나 했는지<small>기간·횟수</small></p></div>
+    <div class="plus" id="p2">+</div>
+    <div class="blk" id="f3"><div class="n">3</div><p>뭘 알게 됐는지<small>잘하는 것·배운 것</small></p></div>
+  </div>
+  <div class="cap" id="c4" style="top:1440px">오늘 밤 <span class="y">경험 5개만</span> 적기</div>
+</div>
+<div class="sc" id="s5">
+  <div class="hd">어디에 낼지<br><span class="y">모르겠다면</span></div>
+  <div class="app" id="app">
+    <div class="logo"><svg viewBox="0 0 60 80" width="44" height="58"><rect x="12" y="6" width="36" height="16" rx="4" fill="#E0473A"/><rect x="20" y="20" width="20" height="10" rx="4" fill="#A82E25"/><path d="M22 28 L38 28 L40 78 L30 68 L20 78 Z" fill="#E0473A"/></svg>표지기</div>
+    <h4>답하다 보면<br>나한테 맞는<br><b>길 3개</b>가 나와요</h4>
+    <div class="chips"><span>약 10분</span><span>무료</span><span>가입 없음</span></div>
+    <div class="btn">프로필 링크에서 시작</div>
+  </div>
+</div>
+<script>
+const S=[["s1",0,3.4],["s2",3.4,8.2],["s3",8.2,13.2],["s4",13.2,17.4],["s5",17.4,20.6]];
+window.SCENES=S.map(s=>[s[1],s[2]]);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const $=id=>document.getElementById(id);
+const pop=(el,p,dy=60)=>{const e=ease(p);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*dy}px)`;};
+const last=S[S.length-1][0];
+window.render=t=>{
+  for(const [id,a,b] of S){ const el=$(id); const fi=id==="s1"?1:cl((t-a)/0.25), fo=id===last?1:cl((b-t)/0.25); el.style.opacity=(t>=a-0.001&&t<b+0.25)?Math.min(fi,fo):0; }
+  // 1: 깜빡이는 커서
+  $("cur").style.opacity=(Math.floor(t/0.5)%2===0)?1:0;
+  pop($("c1"),(t-1.4)/0.4,30);
+  // 2: 타일이 하나씩 켜짐
+  for(let j=1;j<=6;j++){ pop($("t"+j),(t-3.7-j*0.5)/0.35,30); $("t"+j).classList.toggle("on",t>3.9+j*0.5); }
+  // 3
+  pop($("ba"),(t-8.5)/0.4,40);
+  $("st").style.transform=`scaleX(${ease((t-9.4)/0.4)})`;
+  $("ba").style.opacity=Math.min(+$("ba").style.opacity,1-0.45*ease((t-9.4)/0.4));
+  pop($("ar"),(t-9.9)/0.3,20);
+  pop($("bb"),(t-10.2)/0.45,40);
+  pop($("ex"),(t-11.0)/0.4,20);
+  // 4
+  [["f1",13.4],["p1",14.0],["f2",14.2],["p2",14.8],["f3",15.0]].forEach(([id,s])=>pop($(id),(t-s)/0.35,30));
+  pop($("c4"),(t-15.9)/0.4,30);
+  // 5
+  pop($("app"),(t-17.6)/0.5);
+};
+render(0);
+</script></body></html>
