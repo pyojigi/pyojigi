@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//pyojigi//ko
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:3t58du@pyojigi
+DTSTAMP:20261206T200204Z
+DTSTART;VALUE=DATE:20261124
+DTEND;VALUE=DATE:20270108
+SUMMARY:국가장학금 2027학년도 1학기 1차 신청
+DESCRIPTION:신입생·편입생·재입학생·복학생·재학생 모
+ 두 (재학생은 1차 신청이 원칙)\n1월 7일(목) 18시 마감. 
+ 서류 제출과 부모님(가구원) 동의는 1월 14일(목) 18시까
+ 지\n공식 페이지: https://www.kosaf.go.kr/ko/scholar.do?pg=scholars
+ hip05_12_01_01\n(표지기 캘린더)
+URL:https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_12_01_01
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일부터: 국가장학금 2027학년도 1학기 1차 신
+ 청
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
