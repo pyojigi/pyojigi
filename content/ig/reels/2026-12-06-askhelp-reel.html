@@ -1,0 +1,104 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111214}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;letter-spacing:-2px;position:relative}
+.sc{position:absolute;inset:0;opacity:0}
+.hd{position:absolute;left:60px;right:60px;top:210px;text-align:center;font-size:96px;font-weight:900;line-height:1.22;letter-spacing:-4px}
+.y{color:#FFD23F}
+.cap{position:absolute;left:60px;right:60px;text-align:center;font-size:66px;font-weight:900;letter-spacing:-3px;line-height:1.28}
+.src{position:absolute;left:60px;right:60px;top:1500px;text-align:center;font-size:34px;font-weight:700;color:#8A8F98;letter-spacing:-1px;line-height:1.35}
+/* 1 혼잣말 메모 */
+.memo{position:absolute;left:90px;right:90px;top:600px;display:flex;flex-direction:column;align-items:flex-end;gap:30px}
+.bub{background:#FFD23F;color:#191F28;font-size:54px;font-weight:900;padding:30px 44px;border-radius:44px 44px 12px 44px;letter-spacing:-2px;max-width:860px}
+.st{font-size:34px;color:#8A8F98;font-weight:700;letter-spacing:-1px;margin-top:-16px}
+/* 2 물음표 → 화살표 */
+.big{position:absolute;left:0;right:0;top:640px;text-align:center;font-size:300px;line-height:1}
+/* 3 카드 */
+.cards{position:absolute;left:80px;right:80px;top:560px;display:flex;flex-direction:column;gap:36px}
+.card{background:#fff;color:#191F28;border-radius:40px;padding:40px 48px;display:flex;gap:36px;align-items:center}
+.card .ic{width:120px;height:120px;border-radius:32px;background:#FFF4CC;font-size:70px;display:flex;align-items:center;justify-content:center;flex:none}
+.card h6{font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1.2}
+.card h6 b{color:#0B8F5A}
+.card p{font-size:38px;font-weight:700;color:#6B7684;letter-spacing:-1px;margin-top:10px;line-height:1.3}
+/* 4 메모장 */
+.note{position:absolute;left:110px;right:110px;top:620px;background:#FFF8DC;color:#191F28;border-radius:36px;padding:56px 56px 64px}
+.note h5{font-size:44px;font-weight:800;color:#8B6F00;letter-spacing:-1px}
+.note .ln{font-size:60px;font-weight:900;margin-top:36px;letter-spacing:-3px;line-height:1.3;border-bottom:5px dashed #D9C37A;padding-bottom:20px;min-height:100px}
+.cur{display:inline-block;width:8px;height:62px;background:#191F28;vertical-align:-8px;margin-left:6px}
+/* 5 CTA */
+.app{position:absolute;left:110px;right:110px;top:600px;background:#fff;color:#191F28;border-radius:48px;padding:60px}
+.logo{display:flex;align-items:center;gap:18px;font-size:50px;font-weight:900}
+.app h4{font-size:70px;font-weight:900;line-height:1.25;margin-top:40px;letter-spacing:-4px}
+.app h4 b{color:#0B8F5A}
+.chips{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
+.chips span{font-size:38px;font-weight:800;background:#E8F6EF;color:#0B8F5A;padding:14px 28px;border-radius:999px}
+.btn{margin-top:48px;background:#0B8F5A;color:#fff;font-size:52px;font-weight:900;text-align:center;padding:36px;border-radius:30px}
+</style></head><body>
+<div class="sc" id="s1">
+  <div class="hd">진로 고민,<br><span class="y">혼자 끙끙 중?</span></div>
+  <div class="memo">
+    <div class="bub" id="b1">나 뭐 해야 하지…</div>
+    <div class="bub" id="b2">물어볼 사람도 없고</div>
+    <div class="bub" id="b3">일단 내일 생각하자</div>
+    <div class="st" id="st">새벽 2:13 · 혼잣말</div>
+  </div>
+</div>
+<div class="sc" id="s2">
+  <div class="hd">물어볼 곳,<br><span class="y">생각보다 있어요</span></div>
+  <div class="big" id="bg">🙋</div>
+  <div class="cap" id="c2" style="top:1080px">무료로, 부담 없이</div>
+</div>
+<div class="sc" id="s3">
+  <div class="hd" style="font-size:84px">이럴 땐<br><span class="y">여기에 물어봐요</span></div>
+  <div class="cards">
+    <div class="card" id="k1"><div class="ic">🏫</div><div><h6>학교 진로 선생님<br>대학 진로센터</h6><p>다니는 학교가 있다면 먼저</p></div></div>
+    <div class="card" id="k2"><div class="ic">📞</div><div><h6>온통청년 <b>1670-1839</b></h6><p>나한테 맞는 청년 지원이 궁금할 때</p></div></div>
+    <div class="card" id="k3"><div class="ic">💬</div><div><h6>청소년상담 <b>1388</b></h6><p>마음이 무거울 때 · 전화·문자·카톡<br>365일 24시간</p></div></div>
+  </div>
+  <div class="src" id="sr" style="top:1490px">출처: 온통청년(youthcenter.go.kr), 복지로 '청소년상담 1388' 안내<br>2026년 12월 기준</div>
+</div>
+<div class="sc" id="s4">
+  <div class="hd">물어보기 전에<br><span class="y">딱 한 줄만</span></div>
+  <div class="note">
+    <h5>📝 내 고민 한 줄</h5>
+    <div class="ln" id="tx"></div>
+  </div>
+  <div class="cap" id="c4" style="top:1180px">한 줄이면<br><span class="y">대화가 시작돼요</span></div>
+</div>
+<div class="sc" id="s5">
+  <div class="hd">한 줄도 막막하면<br><span class="y">결과 들고 가요</span></div>
+  <div class="app" id="app">
+    <div class="logo"><svg viewBox="0 0 60 80" width="44" height="58"><rect x="12" y="6" width="36" height="16" rx="4" fill="#E0473A"/><rect x="20" y="20" width="20" height="10" rx="4" fill="#A82E25"/><path d="M22 28 L38 28 L40 78 L30 68 L20 78 Z" fill="#E0473A"/></svg>표지기</div>
+    <h4>답하다 보면<br>나한테 맞는<br><b>길 3개</b>가 나와요</h4>
+    <div class="chips"><span>약 10분</span><span>무료</span><span>가입 없음</span></div>
+    <div class="btn">프로필 링크에서 시작</div>
+  </div>
+</div>
+<script>
+const S=[["s1",0,3.8],["s2",3.8,6.6],["s3",6.6,12.8],["s4",12.8,16.6],["s5",16.6,20.0]];
+window.SCENES=S.map(s=>[s[1],s[2]]);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const $=id=>document.getElementById(id);
+const pop=(el,p,dy=60)=>{const e=ease(p);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*dy}px)`;};
+const last=S[S.length-1][0];
+const LINE="졸업하고 뭐부터 해야 할지 모르겠어요";
+window.render=t=>{
+  for(const [id,a,b] of S){ const el=$(id); const fi=id==="s1"?1:cl((t-a)/0.25), fo=id===last?1:cl((b-t)/0.25); el.style.opacity=(t>=a-0.001&&t<b+0.25)?Math.min(fi,fo):0; }
+  // 1
+  pop($("b1"),(t-0.2)/0.3,30); pop($("b2"),(t-1.0)/0.3,30); pop($("b3"),(t-1.8)/0.3,30); pop($("st"),(t-2.4)/0.3,10);
+  // 2
+  const e=ease((t-4.0)/0.4); $("bg").style.opacity=e; $("bg").style.transform=`scale(${0.5+0.5*e}) rotate(${Math.sin(Math.max(0,t-4.4)*6)*8}deg)`;
+  pop($("c2"),(t-4.8)/0.4,30);
+  // 3
+  ["k1","k2","k3"].forEach((k,j)=>pop($(k),(t-7.0-j*1.3)/0.4,40));
+  pop($("sr"),(t-10.2)/0.4,10);
+  // 4
+  const n=Math.floor(cl((t-13.3)/2.0)*LINE.length);
+  $("tx").innerHTML=LINE.slice(0,n)+(t<16.6&&Math.floor(t*3)%2===0?'<i class="cur"></i>':'');
+  pop($("c4"),(t-15.5)/0.4,30);
+  // 5
+  pop($("app"),(t-16.8)/0.5);
+};
+render(0);
+</script></body></html>
