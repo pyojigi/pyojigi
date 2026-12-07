@@ -80,9 +80,11 @@ doc = R(doc, 'function finish(){ st.phase="result"; st.done=1; save(); render();
 doc = R(doc, 'b.onclick=()=>{ st.fb=b.dataset.fb; save();', 'b.onclick=()=>{ if(st.fb!==b.dataset.fb) track({type:"feedback",fb:b.dataset.fb}); st.fb=b.dataset.fb; save();')
 doc = R(doc, 'fbCopy.onclick=()=>{', 'fbCopy.onclick=()=>{ track({type:"copy"});')
 doc = R(doc, 'render();\n</script>', """// 들어온 곳: 이전 사이트 주소의 도메인과 검색어만 (전체 주소는 보내지 않음)
-try{ const v={type:"visit",src:(new URLSearchParams(location.search).get("src")||"").slice(0,20)};
+// 검색 로봇·자동 브라우저는 방문으로 세지 않음 (2026-12-07 모든 안내 페이지에서 1번씩 74건, 시작 0건이 들어와 숫자가 부풀려짐)
+try{ if(navigator.webdriver || /bot\/|bot;|crawl|spider|slurp|headlesschrome|lighthouse|facebookexternalhit|yeti|daumoa/i.test(navigator.userAgent||"")) throw "bot";
+  const v={type:"visit",src:(new URLSearchParams(location.search).get("src")||"").slice(0,20)};
   try{ if(document.referrer){ const u=new URL(document.referrer); if(u.hostname!==location.hostname){ v.ref=u.hostname.toLowerCase().slice(0,60); const kw=["query","q","wd","search_query","keyword","p","oquery"].map(k=>u.searchParams.get(k)).find(Boolean); if(kw) v.kw=kw.slice(0,40); } } }catch(e){}
-  track(v); }catch(e){ track({type:"visit"}); }
+  track(v); }catch(e){ if(e!=="bot") track({type:"visit"}); }
 render();
 </script>""")
 
