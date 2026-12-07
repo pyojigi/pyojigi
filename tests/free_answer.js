@@ -88,6 +88,9 @@ const C = [
  ['시골 구직자 학원 없음', { sit: 'job' }, '시골이라 근처에 학원이 없어요 지게차 따고 싶어요', ['원격'], ['직업전문학교·학원 과정은']],
  ['학원 비용 그대로', { sit: 'job' }, '학원 다니고 싶은데 돈이 얼마 드나요', ['내일배움카드'], ['원격']],
  ['동생 돌보는 고민', { sit: 'job' }, '장애가 있는 동생을 돌보면서 일할 수 있을까요', [], ['한국장애인고용공단']],
+ ['지유 쉼터 알바 동의', { sit: 'hs', h0: 1, h1: 0 }, '쉼터에 있는데 부모님 동의 없이 알바할 수 있어요? 학교는 계속 다녀야 하나요', ['1388', '쉼터 선생님', '동의서를 받을 수 없을 때', '오늘 정하지 않아도'], ['고3은 지금', '교육비 원클릭']],
+ ['지유 집 나와 돈', { sit: 'hs', h0: 1, h1: 0 }, '집 나와서 쉼터에 살아요 돈 벌고 싶어요', ['1388', '동의서'], ['고3은 지금']],
+ ['고2 졸업 후 바로 취업', { sit: 'hs', h0: 1, h1: 0 }, '졸업하면 바로 돈 벌어야 해요', ['고3이 되면'], ['고3은 지금', '쉼터']],
 ];
 const env = makeEnv();
 const api = new Function('document', 'window', 'localStorage', 'setTimeout', 'AbortController', script + '\nreturn {get st(){return st}, Q, freeAnswer, freeGoal};')(env.document, env.window, env.localStorage, () => {}, class { constructor() { this.signal = {}; } abort() {} });
