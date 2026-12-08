@@ -1,0 +1,120 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0F11}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;position:relative}
+/* 고정 제목 */
+.ttl{position:absolute;left:40px;right:40px;top:200px;text-align:center;font-weight:900;font-size:86px;line-height:1.18;letter-spacing:-4px;z-index:5}
+.ttl .r{color:#FF3B3B}
+/* 폰 화면 */
+.ph{position:absolute;left:90px;width:900px;top:440px;height:1130px;border-radius:56px;overflow:hidden;background:#B9CCDD}
+.ph>.v{position:absolute;inset:0;opacity:0}
+/* 카톡 모양 (로고 없음) */
+.bar{height:120px;background:#B9CCDD;display:flex;align-items:center;padding:0 40px;color:#191F28;font-size:46px;font-weight:800;gap:24px;border-bottom:2px solid #a9bccd}
+.bar .bk{font-size:64px;font-weight:400;margin-top:-6px}
+.msgs{position:absolute;left:0;right:0;top:140px;bottom:150px;padding:0 34px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
+.row{display:none;align-items:flex-start;gap:20px;opacity:0;transform:translateY(20px)}
+.row.me{justify-content:flex-end;align-items:flex-end}
+.av{width:96px;height:96px;border-radius:36px;background:#E9EEF3;display:flex;align-items:center;justify-content:center;font-size:56px;flex:none}
+.nm{font-size:32px;color:#3D4A57;font-weight:600;margin-bottom:8px}
+.b{font-size:48px;font-weight:500;color:#191F28;background:#fff;padding:22px 32px;border-radius:12px 34px 34px 34px;max-width:640px;line-height:1.3;letter-spacing:-1px}
+.me .b{background:#FEE500;border-radius:34px 12px 34px 34px}
+.tm{font-size:26px;color:#4E5A66;margin:0 4px 4px}
+.inp{position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;display:flex;align-items:center;padding:0 30px;gap:20px}
+.inp .f{flex:1;height:96px;border-radius:48px;background:#F2F3F5;display:flex;align-items:center;padding:0 36px;font-size:46px;color:#191F28;letter-spacing:-1px}
+.inp .f.ph0{color:#A3A9B0}
+.cur{display:inline-block;width:5px;height:54px;background:#2B7BF2;margin-left:4px;vertical-align:-10px}
+.send{width:96px;height:96px;border-radius:50%;background:#E4E6EA;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff}
+.send.on{background:#FEE500;color:#191F28}
+.mini{width:300px;border-radius:24px;overflow:hidden;position:relative;height:250px;background:#F2F4F6}
+.mini img{position:absolute;left:0;top:-170px;width:300px}
+.mini .q{position:absolute;left:0;right:0;background:#fff;height:34px;font-size:28px;font-weight:900;color:#191F28;padding-left:54px;line-height:38px}
+/* 표지기 실제 화면 */
+.shot{position:absolute;left:0;top:0;width:1170px;height:2532px;transform-origin:0 0;background:#F2F4F6}
+.shot img{position:absolute;left:0;top:0;width:1170px;height:2532px}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(40,40,40,.28);opacity:0}
+.sel{position:absolute;left:108px;top:933px;width:956px;height:172px;border:6px solid #0B7D52;border-radius:40px;opacity:0;background:rgba(11,125,82,.06)}
+.dot{position:absolute;left:162px;top:991px;width:50px;height:50px;border-radius:50%;border:14px solid #0B7D52;background:#fff;opacity:0}
+.hide{position:absolute;background:#fff;color:#191F28;font-weight:900;font-size:58px;display:flex;align-items:center;letter-spacing:2px}
+/* 자막: 검은 상자 + 흰 글씨 (테두리 없음) */
+.cap{position:absolute;left:0;right:0;top:1520px;text-align:center;z-index:6}
+.cap>span{display:inline-block;background:#000;color:#fff;font-size:78px;font-weight:900;letter-spacing:-3px;padding:14px 38px 20px;border-radius:22px;line-height:1.2}
+.cap .r{color:#FF4545}
+.cap .y{color:#FFE14D}
+.full{position:absolute;inset:0;background:#0E0F11;display:flex;align-items:center;justify-content:center;opacity:0}
+.full b{font-size:120px;font-weight:900;letter-spacing:-5px;text-align:center;line-height:1.2}
+</style></head><body>
+<div class="ttl">단톡방에 내년 계획 올라옴<br><span class="r">근데 나만 없음</span></div>
+<div class="ph">
+  <div class="v" id="chat">
+    <div class="bar"><span class="bk">‹</span>우리 넷 <span style="color:#5B6B7A;font-weight:600">4</span></div>
+    <div class="msgs" id="msgs">
+      <div class="row" id="m1"><div class="av">🐰</div><div><div class="nm">지원</div><div class="b">다들 내년에 뭐 할 거야?</div></div></div>
+      <div class="row" id="m2"><div class="av">🐻</div><div><div class="nm">하은</div><div class="b">난 자격증 하나 따려고</div></div></div>
+      <div class="row" id="m3"><div class="av">🍓</div><div><div class="nm">수빈</div><div class="b">나 워홀 알아보는 중 ✈️</div></div></div>
+      <div class="row" id="m4"><div class="av">🐰</div><div><div class="nm">지원</div><div class="b">너는??</div></div></div>
+      <div class="row me" id="m5"><span class="tm">3</span><div class="mini"><img src="img/2026-12-07-result.jpg" style="width:300px;height:auto;top:-206px"><div class="q" style="top:80px">1 ???</div><div class="q" style="top:124px">2 ???</div><div class="q" style="top:168px">3 ???</div></div></div>
+      <div class="row me" id="m6"><span class="tm">3</span><div class="b">나 이거 알아보는 중</div></div>
+      <div class="row" id="m7"><div class="av">🍓</div><div><div class="nm">수빈</div><div class="b">오 뭔데 나도 해볼래 👀</div></div></div>
+    </div>
+    <div class="inp"><div class="f" id="typ"></div><div class="send" id="snd">➤</div></div>
+  </div>
+  <div class="v" id="v_start"><div class="shot" id="sh_start"><img src="img/2026-12-08-start.jpg"><div class="tap" style="left:861px;top:1080px"></div></div></div>
+  <div class="v" id="v_q16"><div class="shot" id="sh_q16"><img src="img/2026-12-08-q16.jpg"><div class="sel" style="top:928px"></div><div class="dot" style="top:988px"></div><div class="tap" style="left:585px;top:1014px"></div></div></div>
+  <div class="v" id="v_q24"><div class="shot" id="sh_q24"><img src="img/2026-12-08-q24.jpg"><div class="sel" style="top:1126px"></div><div class="dot" style="top:1186px"></div><div class="tap" style="left:585px;top:1212px"></div></div></div>
+  <div class="v" id="v_q33"><div class="shot" id="sh_q33"><img src="img/2026-12-08-q33.jpg"><div class="sel" style="top:928px"></div><div class="dot" style="top:988px"></div><div class="tap" style="left:585px;top:1014px"></div></div></div>
+  <div class="v" id="v_res"><div class="shot" id="sh_res"><img src="img/2026-12-07-result.jpg">
+    <div class="hide" style="left:990px;top:636px;width:150px;height:56px;background:#F2F4F6"></div>
+    <div class="hide" style="left:196px;top:1132px;width:820px;height:78px">???</div>
+    <div class="hide" style="left:196px;top:1306px;width:820px;height:78px">???</div>
+    <div class="hide" style="left:196px;top:1481px;width:820px;height:78px">???</div>
+  </div></div>
+  <div class="full" id="sw"><b>그래서<br><span style="color:#FF3B3B">몰래 해봄</span></b></div>
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const D=15;
+window.SCENES=[[0,4],[4,10.4],[10.4,D]];
+window.SFX=[[0.12,"tok"],[0.55,"tok"],[0.98,"tok"],[1.45,"tok"],[1.9,"key"],[2.02,"key"],[2.14,"key"],[2.26,"key"],[2.38,"key"],[2.5,"key"],[2.95,"del"],[3.05,"del"],[3.15,"del"],[3.25,"del"],
+ [4.0,"swoosh"],[6.1,"tap"],[7.55,"tap"],[8.75,"tap"],[9.95,"tap"],[10.45,"pop"],
+ [12.55,"send"],[13.2,"send"],[13.95,"tok"]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+function show(id,on){$(id).style.opacity=on?1:0}
+function pop(id,t0,t){const e=$(id);if(t0===null||t<t0-0.001){e.style.display="none";return}const k=ease((t-t0)/0.18);e.style.display="flex";e.style.opacity=k;e.style.transform=`translateY(${(1-k)*20}px) scale(${0.96+0.04*k})`}
+function shot(id,y0,y1,t,a,z){const s=0.7692;const k=ease((t-a)/Math.max(0.01,z-a));const y=y0+(y1-y0)*k;$(id).style.transform=`translateY(${-y*s}px) scale(${s})`}
+function tapAt(v,t,t0){const root=$(v);const tp=root.querySelector(".tap");const k=(t-t0)/0.35;tp.style.opacity=(k>=0&&k<=1)?(1-k):0;tp.style.transform=`scale(${0.6+0.6*cl(k)})`;
+  const sel=root.querySelector(".sel"),dot=root.querySelector(".dot");if(sel){const on=t>=t0+0.05?1:0;sel.style.opacity=on;dot.style.opacity=on}}
+function cap(h){if($("cap").dataset.h!==h){$("cap").dataset.h=h;$("cap").innerHTML=h?`<span>${h}</span>`:""}}
+function typ(s,ph){const f=$("typ");f.className="f"+(ph?" ph0":"");f.innerHTML=s+(ph?"":'<span class="cur"></span>');$("snd").className="send"+(s&&!ph?" on":"")}
+window.render=function(t){
+  t=Math.min(t,D-1e-6);
+  ["chat","v_start","v_q16","v_q24","v_q33","v_res"].forEach(i=>show(i,0));$("sw").style.opacity=0;
+  if(t<5||t>=12.4){
+    show("chat",1);
+    const end=t>=12.4;
+    if(!end){pop("m1",0.1,t);pop("m2",0.55,t);pop("m3",0.98,t);pop("m4",1.45,t);["m5","m6","m7"].forEach(m=>pop(m,null,t))}
+    else{pop("m1",null,t);pop("m2",null,t);pop("m3",null,t);pop("m4",-1,t);pop("m5",12.55,t);pop("m6",13.2,t);pop("m7",13.95,t)}
+    if(t>=4&&t<5){typ("메시지 입력",1);$("sw").style.opacity=ease((t-4)/0.15);cap("");return}
+    if(!end){
+      if(t<1.85) typ("메시지 입력",1);
+      else if(t<2.9){const s="나는 그냥";const n=Math.min(s.length,Math.floor((t-1.85)/0.12)+1);typ(s.slice(0,n)+(n>=s.length?"…":""),0)}
+      else if(t<3.4){const s="나는 그냥…";const n=Math.max(0,s.length-Math.floor((t-2.9)/0.09));typ(n?s.slice(0,n):"",0)}
+      else typ("메시지 입력",1);
+      cap(t<1.45?"":t<2.9?'다들 <span class="y">계획 있음</span>':'나: <span class="r">일단 못 본 척</span>');
+    } else {
+      typ("메시지 입력",1);
+      cap(t<13.9?'이제 <span class="y">할 말이 생김</span>':'막막할 땐 <span class="y">표지기</span> 10분');
+    }
+    return;
+  }
+  if(t<7.2){show("v_start",1);shot("sh_start",0,0,t,5,6);tapAt("v_start",t,6.1);
+    cap(t<6.1?'<span class="y">표지기</span> 진로 검사':'무료 · 10분 · <span class="y">가입 없음</span>');return}
+  if(t<8.4){show("v_q16",1);shot("sh_q16",0,0,t,0,1);tapAt("v_q16",t,7.55);cap("낯가림 있음 체크");return}
+  if(t<9.6){show("v_q24",1);shot("sh_q24",0,0,t,0,1);tapAt("v_q24",t,8.75);cap("민원은 며칠 남음 체크");return}
+  if(t<10.4){show("v_q33",1);shot("sh_q33",0,0,t,0,1);tapAt("v_q33",t,9.95);cap("5년 뒤 나도 고르고");return}
+  show("v_res",1);shot("sh_res",250,560,t,10.4,11.2);
+  cap(t<11.5?'10분 만에 <span class="y">내 길 3개</span> 나옴':'뭐 나왔는지는 <span class="r">비밀</span> 🤫');
+};
+render(0);
+</script></body></html>
