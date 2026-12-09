@@ -1,0 +1,141 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0F11}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;position:relative}
+.ttl{position:absolute;left:40px;right:40px;top:200px;text-align:center;font-weight:900;font-size:86px;line-height:1.18;letter-spacing:-4px;z-index:5}
+.ttl .r{color:#FF3B3B}
+.ph{position:absolute;left:90px;width:900px;top:440px;height:1130px;border-radius:56px;overflow:hidden;background:#fff}
+.ph>.v{position:absolute;inset:0;opacity:0}
+/* 검색 화면 (로고 없음) */
+#srch{background:#fff;color:#191F28}
+.sb{height:70px;display:flex;justify-content:space-between;align-items:center;padding:0 56px;font-size:34px;font-weight:700;color:#191F28}
+.sbar{margin:16px 34px 0;height:104px;border-radius:52px;background:#F1F2F4;display:flex;align-items:center;padding:0 34px;gap:22px}
+.sbar svg{flex:none}
+.sbar .f{flex:1;font-size:46px;letter-spacing:-1px;color:#191F28;white-space:nowrap;overflow:hidden}
+.sbar .f.ph0{color:#9AA0A8}
+.cur{display:inline-block;width:5px;height:54px;background:#2B7BF2;margin-left:4px;vertical-align:-10px}
+.hd{display:flex;justify-content:space-between;padding:40px 50px 10px;font-size:34px;color:#6B7684;font-weight:700}
+.li{display:flex;align-items:center;gap:28px;padding:0 50px;height:104px;font-size:44px;letter-spacing:-1px;color:#191F28}
+.li .x{margin-left:auto;color:#B0B8C1;font-size:40px}
+.li.new{background:#FFF7CC}
+.sug .li b{font-weight:800}
+.kb{position:absolute;left:0;right:0;bottom:0;height:360px;background:#D1D4DA;padding:18px 10px 0}
+.kr{display:flex;justify-content:center;gap:12px;margin-bottom:16px}
+.k{width:76px;height:92px;border-radius:12px;background:#fff;color:#191F28;font-size:42px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #9EA3AB}
+.k.on{background:#A9AFB8}
+.k.w{width:520px;font-size:32px;color:#555}
+.k.g{width:120px;background:#ADB3BC;font-size:30px}
+/* 표지기 실제 화면 */
+.shot{position:absolute;left:0;top:0;width:1170px;height:2532px;transform-origin:0 0;background:#F2F4F6}
+.shot img{position:absolute;left:0;top:0;width:1170px;height:2532px}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(40,40,40,.28);opacity:0}
+.sel{position:absolute;left:108px;width:956px;height:174px;border:6px solid #0B7D52;border-radius:40px;opacity:0;background:rgba(11,125,82,.06)}
+.dot{position:absolute;left:162px;width:50px;height:50px;border-radius:50%;border:14px solid #0B7D52;background:#fff;opacity:0}
+.hide{position:absolute;background:#fff;color:#191F28;font-weight:900;font-size:58px;display:flex;align-items:center;letter-spacing:2px}
+.cap{position:absolute;left:0;right:0;top:1520px;text-align:center;z-index:6}
+.cap>span{display:inline-block;background:#000;color:#fff;font-size:78px;font-weight:900;letter-spacing:-3px;padding:14px 38px 20px;border-radius:22px;line-height:1.2}
+.cap .r{color:#FF4545}
+.cap .y{color:#FFE14D}
+.full{position:absolute;inset:0;background:#0E0F11;display:flex;align-items:center;justify-content:center;opacity:0}
+.full b{font-size:120px;font-weight:900;letter-spacing:-5px;text-align:center;line-height:1.2}
+</style></head><body>
+<div class="ttl">새벽 3시 내 검색기록<br><span class="r">절대 보면 안 됨</span></div>
+<div class="ph">
+  <div class="v" id="srch">
+    <div class="sb"><span>3:07</span><span>▂▄▆ 🔋</span></div>
+    <div class="sbar"><svg width="44" height="44" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#6B7684" stroke-width="2.6" fill="none"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#6B7684" stroke-width="2.6" stroke-linecap="round"/></svg><div class="f" id="typ"></div></div>
+    <div id="recent">
+      <div class="hd"><span>최근 검색</span><span>전체 삭제</span></div>
+      <div class="li new" id="lnew">🕘<span>표지기</span><span class="x">✕</span></div>
+      <div class="li">🕘<span>나한테 맞는 직업 뭐임</span><span class="x">✕</span></div>
+      <div class="li">🕘<span>하고 싶은 게 없을 때</span><span class="x">✕</span></div>
+      <div class="li">🕘<span>문과 취업 진짜 안 됨?</span><span class="x">✕</span></div>
+      <div class="li">🕘<span>MBTI 직업 추천</span><span class="x">✕</span></div>
+      <div class="li">🕘<span>나만 늦은 거 아니지</span><span class="x">✕</span></div>
+    </div>
+    <div class="sug" id="sug">
+      <div style="height:30px"></div>
+      <div class="li">🔍<span><b>나 뭐 하고 살아야</b> 돼</span></div>
+      <div class="li">🔍<span><b>나 뭐 하고 살아야</b> 할까 20대</span></div>
+      <div class="li">🔍<span><b>나 뭐 하고 살아야</b> 하지 테스트</span></div>
+    </div>
+    <div class="kb" id="kb">
+      <div class="kr"><div class="k">ㅂ</div><div class="k">ㅈ</div><div class="k">ㄷ</div><div class="k">ㄱ</div><div class="k">ㅅ</div><div class="k">ㅛ</div><div class="k">ㅕ</div><div class="k">ㅑ</div><div class="k">ㅐ</div><div class="k">ㅔ</div></div>
+      <div class="kr"><div class="k">ㅁ</div><div class="k">ㄴ</div><div class="k">ㅇ</div><div class="k">ㄹ</div><div class="k">ㅎ</div><div class="k">ㅗ</div><div class="k">ㅓ</div><div class="k">ㅏ</div><div class="k">ㅣ</div></div>
+      <div class="kr"><div class="k g">123</div><div class="k w">스페이스</div><div class="k g">검색</div></div>
+    </div>
+  </div>
+  <div class="v" id="v_start"><div class="shot" id="sh_start"><img src="img/2026-12-09-start.jpg"><div class="tap" style="left:863px;top:1086px"></div></div></div>
+  <div class="v" id="v_q17"><div class="shot" id="sh_q17"><img src="img/2026-12-09-q17.jpg"><div class="sel" style="top:1126px"></div><div class="dot" style="top:1188px"></div><div class="tap" style="left:585px;top:1213px"></div></div></div>
+  <div class="v" id="v_q24"><div class="shot" id="sh_q24"><img src="img/2026-12-09-q24.jpg"><div class="sel" style="top:1015px"></div><div class="dot" style="top:1077px"></div><div class="tap" style="left:585px;top:1102px"></div></div></div>
+  <div class="v" id="v_q29"><div class="shot" id="sh_q29"><img src="img/2026-12-09-q29.jpg"><div class="sel" style="top:1321px"></div><div class="dot" style="top:1383px"></div><div class="tap" style="left:585px;top:1408px"></div></div></div>
+  <div class="v" id="v_res"><div class="shot" id="sh_res"><img src="img/2026-12-07-result.jpg">
+    <div class="hide" style="left:990px;top:636px;width:150px;height:56px;background:#F2F4F6"></div>
+    <div class="hide" style="left:196px;top:1132px;width:820px;height:78px">???</div>
+    <div class="hide" style="left:196px;top:1306px;width:820px;height:78px">???</div>
+    <div class="hide" style="left:196px;top:1481px;width:820px;height:78px">???</div>
+  </div></div>
+  <div class="full" id="sw"><b>그래서<br><span style="color:#FF3B3B">몰래 해봄</span></b></div>
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const D=15;
+window.SCENES=[[0,4.4],[4.4,10.8],[10.8,D]];
+const T1="나 뭐 하고 살아야", K1=1.3, KS=0.11;   // 첫 타이핑
+const T2="표지기", K2=12.75, KS2=0.14;
+const keys=[];for(let i=0;i<T1.length;i++)keys.push([+(K1+i*KS).toFixed(2),"key"]);
+const dels=[];for(let i=0;i<5;i++)dels.push([+(3.55+i*0.09).toFixed(2),"del"]);
+const k2=[];for(let i=0;i<T2.length;i++)k2.push([+(K2+i*KS2).toFixed(2),"key"]);
+window.SFX=[[0.15,"tap"],[1.3,"key"],[1.41,"key"],[1.52,"key"],[1.63,"key"],[1.74,"key"],[1.85,"key"],[1.96,"key"],[2.07,"key"],[2.18,"key"],[2.29,"key"],[3.55,"del"],[3.64,"del"],[3.73,"del"],[3.82,"del"],[3.91,"del"],[4.4,"swoosh"],[6.3,"tap"],[7.75,"tap"],[8.95,"tap"],[10.15,"tap"],[10.85,"pop"],[12.65,"tap"],[12.75,"key"],[12.89,"key"],[13.03,"key"],[13.45,"tap"],[13.55,"pop"]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+function show(id,on){$(id).style.opacity=on?1:0}
+function shot(id,y0,y1,t,a,z){const s=0.7692;const k=ease((t-a)/Math.max(0.01,z-a));const y=y0+(y1-y0)*k;$(id).style.transform=`translateY(${-y*s}px) scale(${s})`}
+function tapAt(v,t,t0){const root=$(v);const tp=root.querySelector(".tap");const k=(t-t0)/0.35;tp.style.opacity=(k>=0&&k<=1)?(1-k):0;tp.style.transform=`scale(${0.6+0.6*cl(k)})`;
+  const sel=root.querySelector(".sel"),dot=root.querySelector(".dot");if(sel){const on=t>=t0+0.05?1:0;sel.style.opacity=on;dot.style.opacity=on}}
+function cap(h){if($("cap").dataset.h!==h){$("cap").dataset.h=h;$("cap").innerHTML=h?`<span>${h}</span>`:""}}
+function typ(s,ph,caret){const f=$("typ");f.className="f"+(ph?" ph0":"");f.innerHTML=s+(caret?'<span class="cur"></span>':"")}
+function keyHi(t,list){const ks=document.querySelectorAll("#kb .k");ks.forEach(k=>k.classList.remove("on"));
+  for(const [a] of list){if(t>=a&&t<a+0.08){ks[Math.floor(a*97)%19].classList.add("on")}}}
+window.render=function(t){
+  t=Math.min(t,D-1e-6);
+  ["srch","v_start","v_q17","v_q24","v_q33x","v_q29","v_res"].forEach(i=>{if($(i))show(i,0)});$("sw").style.opacity=0;
+  if(t<5.2||t>=12.6){
+    show("srch",1);
+    const end=t>=12.6;
+    $("lnew").style.display=(end&&t>=13.45)?"flex":"none";
+    if(t>=4.4&&t<5.2){$("sw").style.opacity=ease((t-4.4)/0.15);cap("");return}
+    if(!end){
+      let s="",typing=false;
+      if(t<K1) {s="";}
+      else if(t<3.55){const n=Math.min(T1.length,Math.floor((t-K1)/KS)+1);s=T1.slice(0,n);typing=true}
+      else {const n=Math.max(0,T1.length-Math.floor((t-3.55)/0.09)*2);s=T1.slice(0,n);typing=true}
+      const sugOn=t>=2.4&&t<3.55;
+      $("recent").style.display=(t>=K1&&s.length>0)?"none":"block";$("sug").style.display=sugOn?"block":"none";
+      $("kb").style.display=t>=0.15?"block":"none";
+      typ(s||"검색어를 입력하세요",!s,typing||t>=0.15);
+      keyHi(t,[...keys,...dels]);
+      cap(t<1.3?'기말 끝난 <span class="y">새벽 3시</span>':t<3.55?'검색기록 = <span class="y">내 속마음</span>':'근데 <span class="r">답은 안 나옴</span>');
+    } else {
+      $("sug").style.display="none";
+      let s="";
+      if(t>=K2&&t<13.45){const n=Math.min(T2.length,Math.floor((t-K2)/KS2)+1);s=T2.slice(0,n)}
+      $("recent").style.display=(s.length>0)?"none":"block";
+      $("kb").style.display=t<13.45?"block":"none";
+      typ(s||"검색어를 입력하세요",!s,t<13.45);
+      keyHi(t,k2);
+      cap(t<13.9?'검색기록에 <span class="y">하나 추가</span>':'막막할 땐 <span class="y">표지기</span> 10분');
+    }
+    return;
+  }
+  if(t<7.3){show("v_start",1);shot("sh_start",0,0,t,0,1);tapAt("v_start",t,6.3);
+    cap(t<6.3?'<span class="y">표지기</span> 진로 검사':'무료 · 10분 · <span class="y">가입 없음</span>');return}
+  if(t<8.5){show("v_q17",1);shot("sh_q17",0,0,t,0,1);tapAt("v_q17",t,7.75);cap('반복은 <span class="r">한 달이면 질림</span>');return}
+  if(t<9.7){show("v_q24",1);shot("sh_q24",0,0,t,0,1);tapAt("v_q24",t,8.95);cap("모니터는 쉬면서 OK");return}
+  if(t<10.8){show("v_q29",1);shot("sh_q29",0,160,t,9.7,10.0);tapAt("v_q29",t,10.15);cap('딱 하나 고르면 <span class="y">성장</span>');return}
+  show("v_res",1);shot("sh_res",250,560,t,10.8,11.6);
+  cap(t<11.7?'10분 만에 <span class="y">내 길 3개</span>':'뭐 나왔는지는 <span class="r">비밀</span> 🤫');
+};
+render(0);
+</script></body></html>
