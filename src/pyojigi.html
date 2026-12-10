@@ -1501,7 +1501,7 @@ function etcPrep(q,t){
   if(q.id!=="cert") return null; const n=ETCN(t); if(!ETC_PREP.test(n)) return null;
   const rest=n.replace(/(국가)?시험|준비(중|하는중|하고있어요|해요)?|공부(하는)?중|따는중|딸예정|취득예정|응시(예정)?|시험앞|필기(합격|만|붙음|붙었어요)?|실기(준비중?|남음|남았어요|만남음)?|합격전|아직(못땄어요|못땄음|없음)?|중$/g,"");
   const pq=Q.find(x=>x.id==="plan"); const k=pq&&ETCN(rest).length>=2?etcFind(pq,rest):-1;
-  return {plan:k, msg:"아직 따는 중인 자격은 '가진 자격'으로 체크하지 않았어요."+(k>=0?` 뒤에 나오는 '앞으로 따 보고 싶은 자격'에 '${pq.o[k][0]}'을(를) 미리 체크해 둘게요.`:" 뒤에 나오는 '앞으로 따 보고 싶은 자격'에서 골라 주세요.")};
+  return {plan:k, pil:/필기(합격|붙|만)/.test(n), msg:"아직 따는 중인 자격은 '가진 자격'으로 체크하지 않았어요."+(k>=0?` 뒤에 나오는 '앞으로 따 보고 싶은 자격'에 '${pq.o[k][0]}'을(를) 미리 체크해 둘게요.`:" 뒤에 나오는 '앞으로 따 보고 싶은 자격'에서 골라 주세요.")};
 }
 function etcSay(q,t){
   const n=ETCN(t), cert=q.id==="cert"||q.id==="plan";
@@ -1585,7 +1585,7 @@ function question(){
   });
   const eg=document.getElementById("etcGo"), ei=document.getElementById("etcIn");
   if(eg&&ei){ const go=()=>{ let t=ei.value.trim(); const msg=document.getElementById("etcMsg"); if(!t){ msg.textContent="이름을 적어 주세요."; return; }
-      const pr=etcPrep(q,t); if(pr){ if(pr.plan>=0){ const pa=(st.ans.plan||[]).filter(x=>x!==CERT_PLAN.length); if(!pa.includes(pr.plan)) pa.push(pr.plan); st.ans.plan=pa; }
+      const pr=etcPrep(q,t); if(pr){ if(pr.plan>=0){ const pa=(st.ans.plan||[]).filter(x=>x!==CERT_PLAN.length); if(!pa.includes(pr.plan)) pa.push(pr.plan); st.ans.plan=pa; if(pr.pil){ const pl=(st.pil||[]).filter(x=>x!==pr.plan); pl.push(pr.plan); st.pil=pl; } }
         let ca=st.ans[q.id]||[]; if(!ca.length) ca=[q.none]; st.ans[q.id]=ca; st.etc=Object.assign({},st.etc,{[q.id]:""}); save(); const y=window.scrollY; question(); window.scrollTo({top:y});
         const m2=document.getElementById("etcMsg"); if(m2) m2.textContent=pr.msg+(ca.length===1&&ca[0]===q.none?" 다른 자격이 없으면 '딱히 없음'으로 두면 돼요.":""); return; }
       // 여러 개를 쉼표로 적은 경우(자격처럼 여러 개 고르는 질문): 하나씩 맞추고, 못 맞춘 것만 기록
@@ -1925,7 +1925,9 @@ function result(){
   // 공무원·군무원·부사관·교원 같은 채용 시험(분야 17)은 큐넷 시험이 아니라 각 기관 채용 공고 → 큐넷·내일배움카드 문구는 자격시험에만 (2026-11-23 페르소나 도윤)
   const isHire=x=>{ const c=CERTS.find(c=>c[0]===x[0]); return c&&c[1]===17; };
   const plQ=plans.filter(x=>!isHire(x)), plH=plans.filter(isHire);
-  const planCard = plans.length ? `<div class="check"><p class="hint">준비 중이라고 고른 자격·시험</p>${plQ.length?`<p>${plQ.map(x=>x[0]).join(", ")} · 시험 일정은 <a href="https://www.q-net.or.kr" target="_blank" rel="noopener">큐넷<i class=ext aria-hidden=true>↗</i></a>에서 확인하고, 내일배움카드로 교육비를 줄일 수 있어요.</p>`:""}${plH.length?`<p>${plH.map(x=>x[0]).join(", ")} · 큐넷 시험이 아니라서, 일정과 응시 자격은 뽑는 곳의 채용·모집 공고에서 확인해요.</p>`:""}</div>` : "";
+  // 자격 기타 칸에 '필기 합격'이라고 적은 자격: 실기만 남았다는 안내 (페르소나 소희: 필기 붙은 걸 무시한다는 지적). 필기 2년 면제는 국가기술자격법 시행령 기준
+  const plP=(st.pil||[]).filter(i=>(st.ans.plan||[]).includes(i)).map(i=>PLANS[i]).filter(x=>x&&!isHire(x));
+  const planCard = plans.length ? `<div class="check"><p class="hint">준비 중이라고 고른 자격·시험</p>${plQ.length?`<p>${plQ.map(x=>x[0]).join(", ")} · 시험 일정은 <a href="https://www.q-net.or.kr" target="_blank" rel="noopener">큐넷<i class=ext aria-hidden=true>↗</i></a>에서 확인하고, 내일배움카드로 교육비를 줄일 수 있어요.</p>`:""}${plP.length?`<p><b>필기 합격</b> · ${plP.map(x=>x[0]).join(", ")} — 국가기술자격(기능사·산업기사·기사)은 필기 합격 발표일부터 2년 동안 필기가 면제돼서 실기만 준비하면 돼요. 큐넷에서 다음 실기 접수일부터 달력에 적어 두세요.</p>`:""}${plH.length?`<p>${plH.map(x=>x[0]).join(", ")} · 큐넷 시험이 아니라서, 일정과 응시 자격은 뽑는 곳의 채용·모집 공고에서 확인해요.</p>`:""}</div>` : "";
   const supItem=x=>`<details class="sup"><summary class="sup-h"><b>${x.n}</b><span class="chip">${/대출/.test(x.n)?"빌리는 돈 · 갚아야 해요":x.who}</span></summary><p class="hint" style="color:var(--ink)">${x.t}</p><div class="links">${x.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}<i class=ext aria-hidden=true>↗</i></a>`).join("")}</div></details>`;
   el(`<section style="display:flex;flex-direction:column;gap:20px">
     ${didAskCard(P)}
@@ -2380,7 +2382,7 @@ let AFF_SHOWN=0;
 function affBox(k){ const a=AFF[k]; if(!a||noAff()||AFF_SHOWN) return ""; AFF_SHOWN=1; return `<p class="hint aff">처음 해 보기 좋은 강의 · <a href="${a[1]}" target="_blank" rel="noopener sponsored">${a[0]}<i class=ext aria-hidden=true>↗</i></a><br><small>제휴 링크예요. 이 링크로 구매하면 운영자가 수수료를 받아요. 무료 강의로 먼저 시작해도 충분해요.</small></p>`; }
 // 쿠팡 파트너스 교재 링크 (운영자 계정). 자격 이름이 정확히 같을 때만, 쿠팡 대가성 문구와 함께
 const BOOK={ // [표시 이름, 링크] — 쿠팡 파트너스에서 직접 만든 링크, 상품명 확인함 (2026-10-22)
- "정보처리기사":["이기적 정보처리기능사 필기 (입문)","https://link.coupang.com/a/h3BPIOIV3c"],
+ "정보처리기능사":["이기적 정보처리기능사 필기 (입문)","https://link.coupang.com/a/h3BPIOIV3c"],
  "컴퓨터활용능력":["시나공 컴활 2급 필기 기본서","https://link.coupang.com/a/h3AUHFQspw"],
  "전기기능사":["에듀윌 전기기능사 필기 한권끝장","https://link.coupang.com/a/h3AOXWLGSG"],
  "지게차운전기능사":["박문각 지게차운전기능사 필기","https://link.coupang.com/a/h3BPvifHPw"],
@@ -2471,7 +2473,7 @@ function guideFor(k){ let g=GUIDE[k]; if(!g) return g; const w=sitKey(), f=tally
   if(k==="hsj" && w==="drop") return {...g,cert:[["검정고시 합격 + 자격증 1개","학교 밖에서 고졸 채용에 지원할 때 가장 큰 무기"]],how:(f.ged?"":"검정고시 합격 → ")+"자격증 1개 → 고용24·꿈드림에서 '고졸 이상' 공고 찾기 → 지원"};
   return g; }
 // 가진 자격의 교재는 보여 주지 않는다 (교재 이름 → 가진 자격 보기에서 찾는 말)
-const BOOK_OWN={"한식조리기능사":/조리기능사/,"전기기능사":/^전기기능사$/,"지게차운전기능사":/지게차/,"요양보호사":/요양보호사/,"간호조무사":/간호조무사/,"컴퓨터활용능력":/컴퓨터활용능력/,"전산회계":/전산회계/,"전산회계·전산세무":/전산회계/,"정보처리기사":/^정보처리/,"경비지도사":/^경비지도사/,"생활스포츠지도사 2급":/^생활스포츠지도사/,"공인중개사":/공인중개사/,"직업상담사 2급":/직업상담사/,"자동차정비기능사":/^자동차정비/};
+const BOOK_OWN={"한식조리기능사":/조리기능사/,"전기기능사":/^전기기능사$/,"지게차운전기능사":/지게차/,"요양보호사":/요양보호사/,"간호조무사":/간호조무사/,"컴퓨터활용능력":/컴퓨터활용능력/,"전산회계":/전산회계/,"전산회계·전산세무":/전산회계/,"정보처리기능사":/^정보처리/,"경비지도사":/^경비지도사/,"생활스포츠지도사 2급":/^생활스포츠지도사/,"공인중개사":/공인중개사/,"직업상담사 2급":/직업상담사/,"자동차정비기능사":/^자동차정비/};
 function ownBook(n){ const re=BOOK_OWN[n]; if(!re) return false; return (st.ans.cert||[]).some(i=>CERT_OWN[i]!=null && re.test(CERTS[CERT_OWN[i]][0])); }
 // 추천 고등학교 (중학생 결과): 길마다 가는 고등학교·학과 방향. 학교 이름이 아닌 계열만
 const HSROUTE={sec:"어느 고등학교든 갈 수 있어요 · 경호·경찰행정 관련 학과도 있어요",fac:"특성화고·마이스터고 기계·전자·반도체 관련 과 → 졸업 뒤 바로 취업",tec:"특성화고·마이스터고 전기과 / 일반고 → 전기공학과",pub:"어느 고등학교든 갈 수 있어요 · 특성화고·마이스터고는 학교 추천으로 지역인재 9급에 지원하는 길도 있어요",spo:"체육고 / 일반고 → 체육·스포츠 관련 학과",it:"특성화고·마이스터고 소프트웨어·정보 관련 과 / 일반고 → 컴퓨터공학·소프트웨어학과",off:"특성화고 경영·회계·사무 관련 과 / 일반고 → 경영학과",log:"특성화고 물류·유통 관련 과 / 일반고 → 물류 관련 학과",mkt:"특성화고 디자인·콘텐츠 관련 과 / 일반고 → 광고홍보·미디어학과",car:"특성화고 보건간호 관련 과 / 일반고 → 사회복지·간호 관련 학과",uni:"어느 고등학교든 갈 수 있어요 · 체력과 공부를 함께, 경찰행정·소방 관련 학과도 있어요",edu:"일반고 → 가르치고 싶은 과목의 학과",svc:"특성화고 관광·서비스 관련 과 / 일반고 → 호텔관광·항공서비스학과",kid:"일반고 → 아동·청소년·사회복지학과",tch:"일반고 → 교대(초등)·사범대(중등)",nur:"일반고 → 간호학과",fin:"특성화고 금융·회계 관련 과 / 일반고 → 경영·경제학과",tax:"특성화고 회계 관련 과 / 일반고 → 회계·세무학과",med:"일반고 → 신문방송·미디어·문예창작학과",dsn:"특성화고 디자인 관련 과·예술고 / 일반고 → 디자인학과",cns:"일반고 → 심리학·상담 관련 학과",lgl:"일반고 → 법학·행정학과",arc:"특성화고 건축·토목 관련 과 / 일반고 → 건축학·토목공학과",trd:"일반고·외국어고 → 무역·외국어 관련 학과",diet:"일반고 → 식품영양학과",art:"예술고 / 일반고 → 공연·실용음악·방송 관련 학과",doc:"일반고 등 → 의대·치대·한의대·약대·수의대 (내신·수능이 가장 중요)",law:"일반고 → 4년제 대학 → 로스쿨",pro:"일반고 → 법·경영·경제 관련 학과",rail:"철도고·특성화고 전기·기계 관련 과 / 일반고 → 철도 관련 학과",avi:"특성화고·마이스터고 항공 관련 과 / 일반고 → 항공정비학과",ath:"체육고나 운동부가 있는 학교",ckg:"특성화고 조리 관련 과 / 일반고 → 조리 관련 학과",bty:"특성화고 미용 관련 과 / 일반고 → 뷰티 관련 학과",aut:"특성화고·마이스터고 자동차 관련 과 / 일반고 → 자동차 관련 학과",bld:"특성화고 건축·인테리어 관련 과 / 일반고 졸업 뒤 기능 과정",mtc:"일반고 → 물리치료·임상병리·방사선학과",eng:"일반고 → 공대(기계·전기·전자·화공) / 마이스터고 졸업 뒤 일하며 진학하는 길도 있어요",env:"어느 고등학교든 갈 수 있어요 · 졸업 뒤 지역 공고에 지원"};
