@@ -78,6 +78,11 @@
 4. `content/ig/<id>.json` 에 `{"id","title":"릴스: … (N초)","video":"reel_<주제>.mp4","caption","slides":[]}` 를 쓰고 `python3 tools/ig_cards.py <id>` → `node tests/haeyo.js` 통과 확인 → 한국어 커밋으로 main 에 push(push 전 git pull --rebase). public/ig 밖은 건드리지 않는다.
 5. 운영자 보고: 영상 파일을 보내고(SendUserFile), 캡션 전문을 복사해 붙여 넣을 수 있게 보고 본문에 그대로 붙인다. https://pyojigi.pages.dev/ig/ 링크, 추천 올릴 시간(그날 저녁 8~10시), 음악은 인스타에서 넣기.
 
+## 검색 등록 (새 페이지를 올릴 때마다)
+- 새로 만들거나 크게 고친 공개 페이지는 배포 확인 뒤 네이버·빙에 알린다(IndexNow, 2026-12-10 시작). 키 파일: `public/8606b9a86f584fde91e30079e44c7685.txt`
+- `curl "https://searchadvisor.naver.com/indexnow?url=<주소>&key=8606b9a86f584fde91e30079e44c7685"` 와 `https://api.indexnow.org/indexnow?...` 둘 다. 200·202면 접수.
+- 구글은 운영자가 서치콘솔에 로그인해야 하므로 하지 않는다.
+
 ## 지킬 원칙
 - 연봉·일정·제도는 공식 출처로 확인한 것만 넣고 출처를 남긴다. 모르면 비워 둔다.
 - 후기는 실제 이용자가 공개에 동의하고 운영자가 승인한 것만. 지어내지 않는다.
