@@ -1,0 +1,118 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0F11}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;position:relative}
+.ttl{position:absolute;left:40px;right:40px;top:200px;text-align:center;font-weight:900;font-size:86px;line-height:1.18;letter-spacing:-4px;z-index:5}
+.ttl .r{color:#FF3B3B}
+.ph{position:absolute;left:90px;width:900px;top:440px;height:1130px;border-radius:56px;overflow:hidden;background:#FBFBF8}
+.ph>.v{position:absolute;inset:0;opacity:0}
+/* 메모장 모양 (로고 없음) */
+#memo{background:#FBFBF8;color:#191F28}
+.mbar{height:120px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-size:44px;color:#D9A400;font-weight:600}
+.mbar .bk{font-size:46px}
+.mdate{text-align:center;font-size:28px;color:#9AA0A6;margin-top:4px}
+.mt{font-size:66px;font-weight:900;letter-spacing:-2px;padding:20px 50px 18px}
+.ln{display:flex;align-items:center;gap:26px;padding:16px 50px;font-size:50px;letter-spacing:-1.5px;line-height:1.25;opacity:0}
+.ck{width:54px;height:54px;border-radius:50%;border:4px solid #C4C8CC;flex:none;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;font-weight:900}
+.ck.on{background:#E8B400;border-color:#E8B400}
+.yr{color:#8A9096;font-weight:700;margin-right:6px}
+.hl{border-radius:8px;padding:0 4px;transition:none}
+.st{text-decoration:line-through;text-decoration-thickness:5px;text-decoration-color:#FF3B3B;color:#9AA0A6}
+.cur{display:inline-block;width:5px;height:56px;background:#E8B400;margin-left:4px;vertical-align:-10px}
+/* 표지기 실제 화면 */
+.shot{position:absolute;left:0;top:0;width:1170px;height:2532px;transform-origin:0 0;background:#F2F4F6}
+.shot img{position:absolute;left:0;top:0;width:1170px;height:2532px}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(40,40,40,.28);opacity:0}
+.sel{position:absolute;left:108px;top:933px;width:956px;height:172px;border:6px solid #0B7D52;border-radius:40px;opacity:0;background:rgba(11,125,82,.06)}
+.dot{position:absolute;left:162px;top:991px;width:50px;height:50px;border-radius:50%;border:14px solid #0B7D52;background:#fff;opacity:0}
+.hide{position:absolute;background:#fff;color:#191F28;font-weight:900;font-size:58px;display:flex;align-items:center;letter-spacing:2px}
+.cap{position:absolute;left:0;right:0;top:1520px;text-align:center;z-index:6}
+.cap>span{display:inline-block;background:#000;color:#fff;font-size:78px;font-weight:900;letter-spacing:-3px;padding:14px 38px 20px;border-radius:22px;line-height:1.2}
+.cap .r{color:#FF4545}
+.cap .y{color:#FFE14D}
+.full{position:absolute;inset:0;background:#0E0F11;display:flex;align-items:center;justify-content:center;opacity:0}
+.full b{font-size:120px;font-weight:900;letter-spacing:-5px;text-align:center;line-height:1.2}
+</style></head><body>
+<div class="ttl">내 새해 목표 메모장<br><span class="r">3년째 복붙 중</span></div>
+<div class="ph">
+  <div class="v" id="memo">
+    <div class="mbar"><span class="bk">‹ 메모</span><span>완료</span></div>
+    <div class="mdate">2026년 12월 11일 오후 11:48</div>
+    <div class="mt">새해 목표 ✨</div>
+    <div class="ln" id="l1"><span class="ck" id="c1"></span><span id="t1"><span class="yr">2024</span><span class="hl">하고 싶은 일 찾기</span></span></div>
+    <div class="ln" id="l2"><span class="ck" id="c2"></span><span id="t2"><span class="yr">2025</span><span class="hl">하고 싶은 일 찾기</span></span></div>
+    <div class="ln" id="l3"><span class="ck" id="c3"></span><span id="t3"><span class="yr">2026</span><span class="hl">하고 싶은 일 찾기</span> (진짜)</span></div>
+    <div class="ln" id="l4"><span class="ck" id="c4"></span><span id="t4"></span></div>
+  </div>
+  <div class="v" id="v_start"><div class="shot" id="sh_start"><img src="img/2026-12-11-start.jpg"><div class="tap" style="left:861px;top:1083px"></div></div></div>
+  <div class="v" id="v_q13"><div class="shot" id="sh_q13"><img src="img/2026-12-11-q13.jpg"><div class="sel" style="top:927px"></div><div class="dot" style="top:989px"></div><div class="tap" style="left:585px;top:1014px"></div></div></div>
+  <div class="v" id="v_q26"><div class="shot" id="sh_q26"><img src="img/2026-12-11-q26.jpg"><div class="sel" style="top:729px"></div><div class="dot" style="top:791px"></div><div class="tap" style="left:585px;top:816px"></div></div></div>
+  <div class="v" id="v_q29"><div class="shot" id="sh_q29"><img src="img/2026-12-11-q29.jpg"><div class="sel" style="top:927px"></div><div class="dot" style="top:989px"></div><div class="tap" style="left:585px;top:1014px"></div></div></div>
+  <div class="v" id="v_res"><div class="shot" id="sh_res"><img src="img/2026-12-07-result.jpg">
+    <div class="hide" style="left:990px;top:636px;width:150px;height:56px;background:#F2F4F6"></div>
+    <div class="hide" style="left:196px;top:1132px;width:820px;height:78px">???</div>
+    <div class="hide" style="left:196px;top:1306px;width:820px;height:78px">???</div>
+    <div class="hide" style="left:196px;top:1481px;width:820px;height:78px">???</div>
+  </div></div>
+  <div class="full" id="sw"><b>그래서 올해는<br><span style="color:#FF3B3B">몰래 해봄</span></b></div>
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const D=15;
+window.SCENES=[[0,4.4],[4.4,10.4],[10.4,D]];
+window.SFX=[[0.2,"tap"],
+ [1.3,"key"],[1.42,"key"],[1.54,"key"],[1.66,"key"],[1.78,"key"],[1.9,"key"],[2.02,"key"],[2.14,"key"],[2.26,"key"],[2.38,"key"],
+ [2.6,"pop"],[2.85,"pop"],[3.1,"pop"],
+ [3.55,"del"],[3.62,"del"],[3.69,"del"],[3.76,"del"],[3.83,"del"],[3.9,"del"],[3.97,"del"],[4.04,"del"],
+ [4.4,"swoosh"],[6.1,"tap"],[7.4,"tap"],[8.6,"tap"],[9.8,"tap"],[10.45,"pop"],
+ [12.6,"tap"],[12.8,"key"],[12.92,"key"],[13.04,"key"],[13.16,"key"],[13.28,"key"],[13.4,"key"],[13.52,"key"],[13.64,"key"],[13.76,"key"],[14.1,"tok"]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+function show(id,on){$(id).style.opacity=on?1:0}
+function ln(id,t0,t){const e=$(id);const k=ease((t-t0)/0.18);e.style.opacity=t<t0?0:k;e.style.transform=`translateY(${(1-k)*16}px)`}
+function shot(id,y0,y1,t,a,z){const s=0.7692;const k=ease((t-a)/Math.max(0.01,z-a));const y=y0+(y1-y0)*k;$(id).style.transform=`translateY(${-y*s}px) scale(${s})`}
+function tapAt(v,t,t0){const root=$(v);const tp=root.querySelector(".tap");const k=(t-t0)/0.35;tp.style.opacity=(k>=0&&k<=1)?(1-k):0;tp.style.transform=`scale(${0.6+0.6*cl(k)})`;
+  const sel=root.querySelector(".sel"),dot=root.querySelector(".dot");if(sel){const on=t>=t0+0.05?1:0;sel.style.opacity=on;dot.style.opacity=on}}
+function cap(h){if($("cap").dataset.h!==h){$("cap").dataset.h=h;$("cap").innerHTML=h?`<span>${h}</span>`:""}}
+function blink(t){return Math.floor(t*3)%2===0?'<span class="cur"></span>':'<span class="cur" style="opacity:0"></span>'}
+function hl(i,on){const e=$("t"+i).querySelector(".hl");e.style.background=on?"#FFE14D":"transparent"}
+function strike(i,on){$("t"+i).className=on?"st":""}
+window.render=function(t){
+  t=Math.min(t,D-1e-6);
+  ["memo","v_start","v_q13","v_q26","v_q29","v_res"].forEach(i=>show(i,0));$("sw").style.opacity=0;
+  if(t<5.0||t>=12.4){
+    show("memo",1);
+    const end=t>=12.4;
+    ln("l1",-1,t);ln("l2",-1,t);ln("l3",end?-1:0.2,t);
+    for(let i=1;i<=3;i++){$("c"+i).className="ck";$("c"+i).textContent=""}
+    if(!end){
+      [1,2,3].forEach(i=>{strike(i,0);hl(i,0)});
+      if(t>=2.6)hl(3,1);if(t>=2.85)hl(2,1);if(t>=3.1)hl(1,1);
+      const s="2027 하고 싶은 일 찾";
+      if(t<1.3){$("l4").style.opacity=t>=0.9?1:0;$("t4").innerHTML=blink(t)}
+      else if(t<2.5){$("l4").style.opacity=1;const n=Math.min(s.length,Math.floor((t-1.3)/0.12)+1);$("t4").innerHTML=s.slice(0,n)+'<span class="cur"></span>'}
+      else if(t<3.55){$("l4").style.opacity=1;$("t4").innerHTML=s+blink(t)}
+      else {$("l4").style.opacity=1;const n=Math.max(0,s.length-Math.floor((t-3.55)/0.07)-1);$("t4").innerHTML=s.slice(0,n)+'<span class="cur"></span>'}
+      if(t>=4.4){$("sw").style.opacity=ease((t-4.4)/0.15);cap("");return}
+      cap(t<1.3?'새해 목표 <span class="y">쓰려고 했는데</span>':t<2.5?'일단 <span class="y">2027</span> 적고…':t<3.5?'<span class="r">3년째 같은 문장</span> 😶':'조용히 <span class="r">지움</span>');
+    } else {
+      [1,2,3].forEach(i=>{hl(i,0);strike(i,t>=12.6)});
+      $("l4").style.opacity=1;
+      const s="2027 찾은 길 하나 해 보기";
+      if(t<12.8)$("t4").innerHTML=blink(t);
+      else{const n=Math.min(s.length,Math.floor((t-12.8)/0.1)+1);$("t4").innerHTML=s.slice(0,n)+(n<s.length?'<span class="cur"></span>':blink(t))}
+      cap(t<13.9?'올해는 <span class="y">복붙 안 함</span>':'막막할 땐 <span class="y">표지기</span> 10분');
+    }
+    return;
+  }
+  if(t<6.8){show("v_start",1);shot("sh_start",0,0,t,0,1);tapAt("v_start",t,6.1);
+    cap(t<6.0?'<span class="y">표지기</span> 진로 검사':'무료 · 10분 · <span class="y">가입 없음</span>');return}
+  if(t<8.0){show("v_q13",1);shot("sh_q13",0,0,t,0,1);tapAt("v_q13",t,7.4);cap('복붙 말고 <span class="y">진짜 내 얘기</span>');return}
+  if(t<9.2){show("v_q26",1);shot("sh_q26",0,0,t,0,1);tapAt("v_q26",t,8.6);cap('퇴근 후는 <span class="y">돈보다 중요</span>');return}
+  if(t<10.4){show("v_q29",1);shot("sh_q29",0,0,t,0,1);tapAt("v_q29",t,9.8);cap('5년 뒤 나도 <span class="y">골라 봄</span>');return}
+  show("v_res",1);shot("sh_res",250,560,t,10.4,11.2);
+  cap(t<11.5?'10분 만에 <span class="y">내 길 3개</span>':'뭐 나왔는지는 <span class="r">비밀</span> 🤫');
+};
+render(0);
+</script></body></html>
