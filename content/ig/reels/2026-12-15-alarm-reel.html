@@ -1,0 +1,116 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0F11}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;position:relative}
+.ttl{position:absolute;left:30px;right:30px;top:200px;text-align:center;font-weight:900;font-size:84px;line-height:1.18;letter-spacing:-4px;z-index:5}
+.ttl .r{color:#FF3B3B}
+.ph{position:absolute;left:90px;width:900px;top:440px;height:1130px;border-radius:56px;overflow:hidden;background:#000;border:3px solid #2A2B2F}
+.ph>.v{position:absolute;inset:0;opacity:0}
+/* 알람 목록 모양 화면 (로고 없음) */
+#al{background:#000;color:#fff}
+.sb{height:70px;display:flex;justify-content:space-between;align-items:center;padding:0 50px;font-size:32px;font-weight:700}
+.nav{height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-size:40px;color:#FF9F0A}
+.h1{font-size:76px;font-weight:800;padding:0 40px 10px;letter-spacing:-2px}
+.row{display:flex;align-items:center;padding:16px 40px 18px;border-top:2px solid #1F1F22;position:relative}
+.row .tx{flex:1}
+.row .tm{font-size:92px;font-weight:300;letter-spacing:-3px;line-height:1.05}
+.row .tm small{font-size:46px;font-weight:400;margin-right:6px;letter-spacing:0}
+.row .lb{font-size:32px;color:#EBEBF0;margin-top:2px}
+.row.off .tm,.row.off .lb{color:#5A5A5F}
+.tg{width:130px;height:78px;border-radius:40px;background:#34C759;position:relative;flex:none}
+.tg:after{content:"";position:absolute;top:5px;left:57px;width:68px;height:68px;border-radius:50%;background:#fff}
+.row.off .tg{background:#39393D}
+.row.off .tg:after{left:5px}
+.row.hl{background:#2A1414}
+.row.ok{background:#0E2A1B}
+.row.ok .lb{color:#7EE2A8;font-weight:700}
+.row.new{transform-origin:50% 0}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(200,200,200,.35);opacity:0}
+/* 표지기 실제 화면 */
+.shot{position:absolute;left:0;top:0;width:1170px;height:2532px;transform-origin:0 0;background:#F2F4F6}
+.shot img{position:absolute;left:0;top:0;width:1170px;height:2532px}
+.shot .tap{background:rgba(40,40,40,.28)}
+.sel{position:absolute;left:108px;width:956px;height:174px;border:6px solid #0B7D52;border-radius:40px;opacity:0;background:rgba(11,125,82,.06)}
+.dot{position:absolute;left:156px;width:54px;height:54px;border-radius:50%;border:15px solid #0B7D52;background:#fff;opacity:0}
+.hide{position:absolute;background:#fff;color:#191F28;font-weight:900;font-size:58px;display:flex;align-items:center;letter-spacing:2px}
+.cap{position:absolute;left:0;right:0;top:1470px;text-align:center;z-index:6}
+.cap>span{display:inline-block;background:#000;color:#fff;font-size:78px;font-weight:900;letter-spacing:-3px;padding:14px 38px 20px;border-radius:22px;line-height:1.2;border:3px solid #333}
+.cap .r{color:#FF4545}
+.cap .y{color:#FFE14D}
+.full{position:absolute;inset:0;background:#0E0F11;display:flex;align-items:center;justify-content:center;opacity:0}
+.full b{font-size:116px;font-weight:900;letter-spacing:-5px;text-align:center;line-height:1.2}
+</style></head><body>
+<div class="ttl">방학 계획: 아침 7시 기상<br><span class="r">현실: 오후 2시 기상</span></div>
+<div class="ph">
+  <div class="v" id="al">
+    <div class="sb"><span id="clk">23:58</span><span>▮▮▮ ◔</span></div>
+    <div class="nav"><span>편집</span><span style="font-size:56px">+</span></div>
+    <div class="h1">알람</div>
+    <div class="row new" id="a5"><div class="tx"><div class="tm"><small>오후</small>2:30</div><div class="lb">표지기 10분</div></div><div class="tg"></div><div class="tap" style="left:755px;top:70px"></div></div>
+    <div class="row" id="a1"><div class="tx"><div class="tm"><small>오전</small>7:00</div><div class="lb">방학 갓생 시작 ☀️</div></div><div class="tg"></div><div class="tap" style="left:755px;top:70px"></div></div>
+    <div class="row" id="a2"><div class="tx"><div class="tm"><small>오전</small>7:05</div><div class="lb">진짜 일어나</div></div><div class="tg"></div><div class="tap" style="left:755px;top:70px"></div></div>
+    <div class="row" id="a3"><div class="tx"><div class="tm"><small>오전</small>7:10</div><div class="lb">진짜진짜 마지막</div></div><div class="tg"></div><div class="tap" style="left:755px;top:70px"></div></div>
+    <div class="row" id="a4"><div class="tx"><div class="tm"><small>오전</small>9:00</div><div class="lb">하고 싶은 일 찾기</div></div><div class="tg"></div><div class="tap" style="left:755px;top:70px"></div></div>
+  </div>
+  <div class="v" id="v_start"><div class="shot" id="sh_start"><img src="img/2026-12-15-start.jpg"><div class="tap" style="left:861px;top:1083px"></div></div></div>
+  <div class="v" id="v_q2"><div class="shot" id="sh_q2"><img src="img/2026-12-15-q2.jpg"><div class="sel" style="top:1521px"></div><div class="dot" style="top:1581px"></div><div class="tap" style="left:585px;top:1608px"></div></div></div>
+  <div class="v" id="v_q33"><div class="shot" id="sh_q33"><img src="img/2026-12-15-q33.jpg"><div class="sel" style="top:1146px"></div><div class="dot" style="top:1206px"></div><div class="tap" style="left:585px;top:1233px"></div></div></div>
+  <div class="v" id="v_q34"><div class="shot" id="sh_q34"><img src="img/2026-12-15-q34.jpg"><div class="sel" style="top:750px"></div><div class="dot" style="top:810px"></div><div class="tap" style="left:585px;top:837px"></div></div></div>
+  <div class="v" id="v_res"><div class="shot" id="sh_res"><img src="img/2026-12-15-result.jpg">
+    <div class="hide" style="left:200px;top:1119px;width:830px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1293px;width:830px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1467px;width:830px;height:92px">???</div>
+  </div></div>
+  <div class="full" id="sw"><b>그래서 오늘은<br><span style="color:#FFE14D">이거 하나만</span> 함</b></div>
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const D=15;
+window.SCENES=[[0,5],[5,10.2],[10.2,D]];
+window.SFX=[[0.2,"pop"],[1.3,"tap"],[2.3,"tap"],[3.3,"tap"],[4.0,"tok"],[4.6,"swoosh"],[6.2,"tap"],[7.2,"tap"],[8.4,"tap"],[9.6,"tap"],[10.25,"pop"],[11.8,"swoosh"],[12.3,"tap"],[12.45,"pop"],[13.6,"tok"]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+function show(id,on){$(id).style.opacity=on?1:0}
+function shot(id,y0,y1,t,a,z){const s=0.7692;const k=ease((t-a)/Math.max(0.01,z-a));const y=y0+(y1-y0)*k;$(id).style.transform=`translateY(${-y*s}px) scale(${s})`}
+function tapAt(v,t,t0){const root=$(v);const tp=root.querySelector(".tap");const k=(t-t0)/0.35;tp.style.opacity=(k>=0&&k<=1)?(1-k):0;tp.style.transform=`scale(${0.6+0.6*cl(k)})`;
+  const sel=root.querySelector(".sel"),dot=root.querySelector(".dot");if(sel){const on=t>=t0+0.05?1:0;sel.style.opacity=on;dot.style.opacity=on}}
+function rowTap(id,t,t0){const tp=$(id).querySelector(".tap");const k=(t-t0)/0.35;tp.style.opacity=(k>=0&&k<=1)?(1-k):0;tp.style.transform=`scale(${0.6+0.6*cl(k)})`}
+function cap(h){if($("cap").dataset.h!==h){$("cap").dataset.h=h;$("cap").innerHTML=h?`<span>${h}</span>`:""}}
+window.render=function(t){
+  t=Math.min(t,D-1e-6);
+  ["al","v_start","v_q2","v_q33","v_q34","v_res"].forEach(i=>show(i,0));$("sw").style.opacity=0;
+  if(t<4.6||t>=11.8){
+    show("al",1);
+    ["a1","a2","a3","a4","a5"].forEach(i=>{$(i).className="row"+(i==="a5"?" new":"");$(i).querySelector(".tap").style.opacity=0});
+    if(t<4.6){
+      $("a5").style.display="none";
+      $("clk").textContent=t<4.0?"23:58":"14:13";
+      // 하나씩 끔
+      const offs=[["a1",1.3],["a2",2.3],["a3",3.3]];
+      for(const [id,t0] of offs){rowTap(id,t,t0);if(t>=t0+0.05)$(id).className="row off";else if(t>=t0-0.6)$(id).className="row hl"}
+      if(t>=4.0)$("a4").className="row off";
+      cap(t<1.3?'방학 첫날 맞춰 둔 <span class="y">알람</span>':t<2.3?'7시 갓생 알람 <span class="r">끔</span>':t<3.3?'7시 5분 진짜 일어나 <span class="r">끔</span>':t<4.0?'7시 10분 마지막도 <span class="r">끔</span>':'눈 떠 보니 <span class="r">오후 2시</span> 😶');
+      return;
+    }
+    // 끝: 같은 알람 화면, 오후 2:30 '표지기 10분' 알람이 생겨서 켜짐 → 첫 장면으로 루프
+    $("clk").textContent="14:13";
+    ["a1","a2","a3","a4"].forEach(i=>$(i).className="row off");
+    $("a5").style.display="flex";
+    const g=ease((t-11.8)/0.3);$("a5").style.opacity=g;$("a5").style.transform=`scaleY(${0.6+0.4*g})`;
+    rowTap("a5",t,12.3);
+    $("a5").className=t>=12.35?"row new ok":"row new off";
+    cap(t<12.3?'대신 알람 하나 <span class="y">새로</span> 맞춤':t<13.6?'오후 2시 반엔 <span class="y">표지기 10분</span>':'내일은 진짜 7시에 일어남 🙃');
+    return;
+  }
+  if(t<5.0){show("al",1);$("sw").style.opacity=ease((t-4.6)/0.15);cap("");return}
+  if(t<6.6){show("v_start",1);shot("sh_start",0,0,t,0,1);tapAt("v_start",t,6.2);
+    cap(t<5.8?'<span class="y">표지기</span> 진로 검사':'무료 · 10분 · <span class="y">가입 없음</span>');return}
+  if(t<7.8){show("v_q2",1);shot("sh_q2",0,700,t,6.65,7.1);tapAt("v_q2",t,7.2);cap('지금은 <span class="y">방학이라 쉬는 중</span>');return}
+  if(t<9.0){show("v_q33",1);shot("sh_q33",0,0,t,0,1);tapAt("v_q33",t,8.4);cap('생활 리듬? <span class="r">밤낮 바뀜</span> 🫠');return}
+  if(t<10.2){show("v_q34",1);shot("sh_q34",0,0,t,0,1);tapAt("v_q34",t,9.6);cap('그래도 <span class="y">뭔가 해보고 싶음</span>');return}
+  show("v_res",1);shot("sh_res",250,560,t,10.2,11.0);
+  cap(t<11.0?'10분 만에 <span class="y">내 길 3개</span>':'뭐 나왔는지는 <span class="r">비밀</span> 🤫');
+};
+render(0);
+</script></body></html>
