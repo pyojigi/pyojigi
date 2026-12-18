@@ -1,0 +1,118 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0F11}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;position:relative}
+.ttl{position:absolute;left:30px;right:30px;top:200px;text-align:center;font-weight:900;font-size:84px;line-height:1.18;letter-spacing:-4px;z-index:5}
+.ttl .r{color:#FF3B3B}
+.ph{position:absolute;left:90px;width:900px;top:440px;height:1130px;border-radius:56px;overflow:hidden;background:#000;border:3px solid #2A2B2F}
+.ph>.v{position:absolute;inset:0;opacity:0}
+/* 메신저 대화 모양 (로고 없음) */
+#chat{background:#B2C7DA;color:#191F28}
+.hd{position:absolute;left:0;right:0;top:0;height:110px;display:flex;align-items:center;padding:0 36px;font-size:40px;font-weight:700;gap:26px;background:#B2C7DA;z-index:2}
+.hd .bk{font-size:56px;font-weight:400}
+.msgs{position:absolute;left:0;right:0;top:110px;height:770px;padding:10px 30px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.row{display:flex;gap:18px;margin-bottom:14px;align-items:flex-start}
+.av{width:90px;height:90px;border-radius:34px;background:#9BB0C4;flex:none;position:relative;overflow:hidden}
+.av:after{content:"";position:absolute;left:25px;top:18px;width:40px;height:40px;border-radius:50%;background:#D9E3EC;box-shadow:0 52px 0 14px #D9E3EC}
+.nm{font-size:30px;color:#4A5560;margin-bottom:8px}
+.bb{display:inline-block;background:#fff;border-radius:6px 30px 30px 30px;padding:20px 28px;font-size:44px;letter-spacing:-1px;line-height:1.3;max-width:620px}
+.tm{font-size:24px;color:#55606B;align-self:flex-end;margin:0 6px 4px}
+.bw{display:flex;align-items:flex-end;margin-bottom:14px}
+.me{justify-content:flex-end}
+.me .bb{background:#FEE500;border-radius:30px 6px 30px 30px}
+.rd{font-size:26px;color:#E2B800;font-weight:800;align-self:flex-end;margin:0 6px 4px}
+.ipt{position:absolute;left:0;right:0;top:880px;height:120px;background:#fff;display:flex;align-items:center;padding:0 22px;gap:18px}
+.pl{font-size:56px;color:#9AA3AC;width:60px;text-align:center}
+.fd{flex:1;height:84px;border-radius:42px;background:#F2F3F5;font-size:42px;letter-spacing:-1px;display:flex;align-items:center;padding:0 30px;white-space:nowrap;overflow:hidden;color:#191F28}
+.fd .ph0{color:#9AA3AC}
+.snd{width:84px;height:84px;border-radius:50%;background:#E5E7EA;display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff;font-weight:900}
+.snd.on{background:#FEE500;color:#191F28}
+.cur{display:inline-block;width:4px;height:50px;background:#191F28;margin-left:3px}
+.dots{display:inline-flex;gap:10px;padding:30px 30px}
+.dots i{width:16px;height:16px;border-radius:50%;background:#9AA3AC}
+/* 표지기 실제 화면 */
+.shot{position:absolute;left:0;top:0;width:1170px;height:2532px;transform-origin:0 0;background:#F2F4F6}
+.shot img{position:absolute;left:0;top:0;width:1170px;height:2532px}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(40,40,40,.28);opacity:0}
+.sel{position:absolute;left:108px;width:956px;height:174px;border:6px solid #0B7D52;border-radius:40px;opacity:0;background:rgba(11,125,82,.06)}
+.dot{position:absolute;left:156px;width:54px;height:54px;border-radius:50%;border:15px solid #0B7D52;background:#fff;opacity:0}
+.hide{position:absolute;background:#fff;color:#191F28;font-weight:900;font-size:58px;display:flex;align-items:center;letter-spacing:2px}
+.cap{position:absolute;left:0;right:0;top:1450px;text-align:center;z-index:6}
+.cap>span{display:inline-block;background:#000;color:#fff;font-size:78px;font-weight:900;letter-spacing:-3px;padding:14px 38px 20px;border-radius:22px;line-height:1.2;border:3px solid #333}
+.cap .r{color:#FF4545}
+.cap .y{color:#FFE14D}
+.full{position:absolute;inset:0;background:#0E0F11;display:flex;align-items:center;justify-content:center;opacity:0}
+.full b{font-size:116px;font-weight:900;letter-spacing:-5px;text-align:center;line-height:1.2}
+</style></head><body>
+<div class="ttl">마니또가 갖고 싶은 거 물어봄<br><span class="r">진심으로 답해 버림</span></div>
+<div class="ph">
+  <div class="v" id="chat">
+    <div class="hd"><span class="bk">‹</span><span>단짝 🎄</span></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="ipt"><span class="pl">+</span><div class="fd" id="fd"></div><div class="snd" id="snd">↑</div></div>
+  </div>
+  <div class="v" id="v_start"><div class="shot" id="sh_start"><img src="img/2026-12-18-start.jpg"><div class="tap" style="left:863px;top:1085px"></div></div></div>
+  <div class="v" id="v_q22"><div class="shot" id="sh_q22"><img class="a" src="img/2026-12-18-q22a.jpg"><img class="b" src="img/2026-12-18-q22b.jpg" style="opacity:0"><div class="tap" style="left:520px;top:1014px"></div></div></div>
+  <div class="v" id="v_q28"><div class="shot" id="sh_q28"><img class="a" src="img/2026-12-18-q28a.jpg"><img class="b" src="img/2026-12-18-q28b.jpg" style="opacity:0"><div class="tap" style="left:520px;top:1014px"></div></div></div>
+  <div class="v" id="v_res"><div class="shot" id="sh_res"><img src="img/2026-12-18-result.jpg">
+    <div class="hide" style="left:200px;top:1115px;width:830px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1292px;width:830px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1466px;width:830px;height:92px">???</div>
+  </div></div>
+  <div class="full" id="sw"><b>그래서<br><span style="color:#FFE14D">셀프 선물함</span></b></div>
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const D=15;
+window.SCENES=[[0,5.4],[5.4,10.2],[10.2,D]];
+window.SFX=[[0.2,"tok"],[0.8,"tok"],[1.5,"tok"],[2.0,"key"],[2.15,"key"],[2.3,"key"],[2.45,"key"],[2.6,"key"],[2.75,"key"],[2.9,"key"],[3.05,"key"],[3.4,"send"],[4.0,"tok"],[4.5,"tok"],[5.0,"swoosh"],[6.6,"tap"],[6.75,"pop"],[8.0,"tap"],[9.6,"tap"],[10.3,"pop"],[11.8,"swoosh"],[12.1,"send"],[12.8,"tok"],[13.5,"send"],[14.2,"tok"]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+function show(id,on){$(id).style.opacity=on?1:0}
+function shot(id,y0,y1,t,a,z){const s=0.7692;const k=ease((t-a)/Math.max(0.01,z-a));const y=y0+(y1-y0)*k;$(id).style.transform=`translateY(${-y*s}px) scale(${s})`}
+function tapAt(v,t,t0){const root=$(v);const tp=root.querySelector(".tap");const k=(t-t0)/0.35;tp.style.opacity=(k>=0&&k<=1)?(1-k):0;tp.style.transform=`scale(${0.6+0.6*cl(k)})`;
+  const b=root.querySelector("img.b");if(b){b.style.opacity=t>=t0+0.05?1:0}}
+function cap(h){if($("cap").dataset.h!==h){$("cap").dataset.h=h;$("cap").innerHTML=h?`<span>${h}</span>`:""}}
+// [나타나는 초, 보낸 사람(f=친구, m=나), 글]
+const A=[[0.2,"f","나 너 마니또 걸림ㅋㅋ🎁"],[0.8,"f","갖고 싶은 거 하나만 말해"],[1.5,"f","3만 원 이하로!"],[3.4,"m","하고 싶은 일…"],[4.0,"f","?? 그건 산타도 못 구해ㅋㅋ"],[4.5,"f","살 수 있는 걸로 말하라고"]];
+const B=[[12.1,"m","선물 방금 받음ㅎ"],[12.8,"f","?? 누가 줬는데"],[13.5,"m","내가 나한테. 길 3개"],[14.2,"f","그래서 선물 뭐 갖고 싶은데ㅋㅋ"]];
+function bubbles(list,t){
+  let h="",prevF=false;
+  for(const [t0,w,s] of list){ if(t<t0) break;
+    const tm=t0<10?"9:41":"9:58";
+    if(w==="f"){ h+= prevF?`<div class="row"><div style="width:90px;flex:none"></div><div><div class="bw"><span class="bb">${s}</span><span class="tm">오후 ${tm}</span></div></div></div>`
+                       :`<div class="row"><div class="av"></div><div><div class="nm">단짝 🎄</div><div class="bw"><span class="bb">${s}</span><span class="tm">오후 ${tm}</span></div></div></div>`; prevF=true }
+    else { h+=`<div class="bw me"><span class="tm">오후 ${tm}</span><span class="bb">${s}</span></div>`; prevF=false }
+  }
+  return h;
+}
+function setMsgs(h){if($("msgs").dataset.h!==h){$("msgs").dataset.h=h;$("msgs").innerHTML=h}}
+function field(s,on){const h=s?`${s}<span class="cur"></span>`:`<span class="ph0">메시지 입력</span>`;if($("fd").dataset.h!==h){$("fd").dataset.h=h;$("fd").innerHTML=h}$("snd").className="snd"+(on?" on":"")}
+const TY=[[2.0,"하"],[2.15,"하고"],[2.3,"하고 "],[2.45,"하고 싶"],[2.6,"하고 싶은"],[2.75,"하고 싶은 "],[2.9,"하고 싶은 일"],[3.05,"하고 싶은 일…"],[3.4,""]];
+window.render=function(t){
+  t=Math.min(t,D-1e-6);
+  ["chat","v_start","v_q22","v_q28","v_res"].forEach(i=>show(i,0));$("sw").style.opacity=0;
+  if(t<5.0){
+    show("chat",1);
+    setMsgs(bubbles(A,t));
+    let s="";for(const [a,x] of TY){if(t>=a)s=x}
+    field(s,!!s);
+    cap(t<1.5?'마니또가 <span class="y">선물</span> 고르래 🎁':t<3.4?'근데 진짜 <span class="r">갖고 싶은 거</span>':t<4.0?'<span class="y">하고 싶은 일</span> 전송함':t<4.5?'산타도 <span class="r">못 구한대</span> 🎅':'그럼 <span class="y">누가</span> 구해 줌?');
+    return;
+  }
+  if(t<5.4){$("sw").style.opacity=ease((t-5.0)/0.12);cap("");return}
+  if(t<7.0){show("v_start",1);shot("sh_start",0,0,t,0,1);tapAt("v_start",t,6.6);
+    cap(t<6.2?'<span class="y">표지기</span> 진로 검사':'무료 · 10분 · <span class="y">가입 없음</span>');return}
+  if(t<8.6){show("v_q22",1);shot("sh_q22",0,0,t,0,1);tapAt("v_q22",t,8.0);cap('실적 숫자 평가? <span class="y">적당히만</span>');return}
+  if(t<10.2){show("v_q28",1);shot("sh_q28",0,0,t,0,1);tapAt("v_q28",t,9.6);cap('퇴근 후 시간? <span class="y">지킬 거임</span>');return}
+  if(t<11.8){show("v_res",1);shot("sh_res",250,560,t,10.2,11.0);
+    cap(t<11.0?'10분 만에 <span class="y">내 길 3개</span>':'뭐 나왔는지는 <span class="r">비밀</span> 🤫');return}
+  // 끝: 같은 대화방으로 돌아옴 → 첫 장면 '갖고 싶은 거' 질문으로 루프
+  show("chat",1);
+  setMsgs(bubbles(A,99)+bubbles(B,t));
+  field("",false);
+  cap(t<12.8?'<span class="y">셀프 선물</span> 완료':t<14.2?'나한테 <span class="y">길 3개</span> 줌':'근데 마니또는 <span class="r">아직</span> 🙃');
+};
+render(0);
+</script></body></html>
