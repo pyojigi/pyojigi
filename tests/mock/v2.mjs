@@ -210,7 +210,7 @@ let code;
   raw.prepare("INSERT INTO events (at, day, type) VALUES (?,?,?)").run("2025-01-10 10:00", "2025-01-10", "visit");   // 2년 안 -> 남김
   raw.prepare("INSERT INTO reviews (at, text, status) VALUES (?,?,?)").run("2026-06-01 10:00", "옛 거절", "rejected");   // 90일 넘음 -> 삭제
   raw.prepare("INSERT INTO reviews (at, text, status) VALUES (?,?,?)").run("2026-06-01 10:00", "옛 승인", "approved");   // 승인은 남김
-  raw.prepare("INSERT INTO reviews (at, text, status) VALUES (?,?,?)").run("2026-09-20 10:00", "최근 거절", "rejected"); // 90일 안 -> 남김
+  raw.prepare("INSERT INTO reviews (at, text, status) VALUES (?,?,?)").run(new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10) + " 10:00", "최근 거절", "rejected"); // 90일 안 -> 남김 (날짜를 고정하면 시간이 지나 90일을 넘겨 검사가 깨짐)
   const before = raw.prepare("SELECT COUNT(*) n FROM events").get().n;
   ok("stats: random key 401", (await S(env, "nope-nope-nope")).s === 401);
   ok("purge: random key does not purge", raw.prepare("SELECT COUNT(*) n FROM events").get().n === before);
