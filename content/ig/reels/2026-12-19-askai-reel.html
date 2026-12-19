@@ -1,0 +1,109 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0F11}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;position:relative}
+.ttl{position:absolute;left:30px;right:30px;top:200px;text-align:center;font-weight:900;font-size:84px;line-height:1.18;letter-spacing:-4px;z-index:5}
+.ttl .r{color:#FF3B3B}
+.ph{position:absolute;left:90px;width:900px;top:440px;height:1130px;border-radius:56px;overflow:hidden;background:#000;border:3px solid #2A2B2F}
+.ph>.v{position:absolute;inset:0;opacity:0}
+/* 일반 AI 채팅 모양 (특정 서비스 로고·이름 없음) */
+#chat{background:#fff;color:#1F2328}
+.hd{position:absolute;left:0;right:0;top:0;height:110px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;background:#fff;border-bottom:2px solid #EEF0F2;z-index:2}
+.hd .bk{position:absolute;left:36px;font-size:56px;font-weight:400;color:#555}
+.msgs{position:absolute;left:0;right:0;top:110px;height:770px;padding:10px 34px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.me{display:flex;justify-content:flex-end;margin-bottom:26px}
+.me span{background:#EEF0F3;border-radius:36px 36px 10px 36px;padding:22px 32px;font-size:44px;letter-spacing:-1px;line-height:1.3;max-width:640px}
+.ai{display:flex;gap:20px;margin-bottom:26px;align-items:flex-start}
+.ic{width:66px;height:66px;border-radius:50%;flex:none;background:linear-gradient(135deg,#7A8CFF,#B78CFF);display:flex;align-items:center;justify-content:center;color:#fff;font-size:36px;margin-top:4px}
+.ai span{font-size:44px;letter-spacing:-1px;line-height:1.35;padding-top:10px;max-width:680px}
+.dots{display:inline-flex;gap:12px;padding-top:30px}
+.dots i{width:16px;height:16px;border-radius:50%;background:#A0A6AD}
+.ipt{position:absolute;left:0;right:0;top:880px;height:250px;background:#fff;padding:22px 28px}
+.fd{height:100px;border-radius:50px;border:2px solid #DDE1E5;font-size:42px;letter-spacing:-1px;display:flex;align-items:center;padding:0 30px;white-space:nowrap;overflow:hidden;color:#1F2328;position:relative}
+.fd .ph0{color:#9AA3AC}
+.snd{position:absolute;right:42px;top:36px;width:72px;height:72px;border-radius:50%;background:#E3E6E9;display:flex;align-items:center;justify-content:center;font-size:38px;color:#fff;font-weight:900}
+.snd.on{background:#1F2328}
+.cur{display:inline-block;width:4px;height:50px;background:#1F2328;margin-left:3px}
+/* 표지기 실제 화면 */
+.shot{position:absolute;left:0;top:0;width:1170px;height:2532px;transform-origin:0 0;background:#F2F4F6}
+.shot img{position:absolute;left:0;top:0;width:1170px;height:2532px}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(40,40,40,.28);opacity:0}
+.hide{position:absolute;background:#fff;color:#191F28;font-weight:900;font-size:58px;display:flex;align-items:center;letter-spacing:2px}
+.cap{position:absolute;left:0;right:0;top:1450px;text-align:center;z-index:6}
+.cap>span{display:inline-block;background:#000;color:#fff;font-size:78px;font-weight:900;letter-spacing:-3px;padding:14px 38px 20px;border-radius:22px;line-height:1.2;border:3px solid #333}
+.cap .r{color:#FF4545}
+.cap .y{color:#FFE14D}
+.full{position:absolute;inset:0;background:#0E0F11;display:flex;align-items:center;justify-content:center;opacity:0}
+.full b{font-size:110px;font-weight:900;letter-spacing:-5px;text-align:center;line-height:1.2}
+</style></head><body>
+<div class="ttl">AI한테 내 진로 물어봄<br><span class="r">질문만 돌아옴</span></div>
+<div class="ph">
+  <div class="v" id="chat">
+    <div class="hd"><span class="bk">‹</span><span>새 채팅</span></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="ipt"><div class="fd" id="fd"></div><div class="snd" id="snd">↑</div></div>
+  </div>
+  <div class="v" id="v_start"><div class="shot" id="sh_start"><img src="img/2026-12-19-start.jpg"><div class="tap" style="left:863px;top:1085px"></div></div></div>
+  <div class="v" id="v_q14"><div class="shot" id="sh_q14"><img class="a" src="img/2026-12-19-q14a.jpg"><img class="b" src="img/2026-12-19-q14b.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1212px"></div></div></div>
+  <div class="v" id="v_q28"><div class="shot" id="sh_q28"><img class="a" src="img/2026-12-19-q28a.jpg"><img class="b" src="img/2026-12-19-q28b.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1416px"></div></div></div>
+  <div class="v" id="v_res"><div class="shot" id="sh_res"><img src="img/2026-12-19-result.jpg">
+    <div class="hide" style="left:200px;top:1115px;width:830px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1292px;width:830px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1466px;width:830px;height:92px">???</div>
+  </div></div>
+  <div class="full" id="sw"><b>그래서<br><span style="color:#FFE14D">고르기만 하는 거</span><br>몰래 해봄</b></div>
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const D=15;
+window.SCENES=[[0,5.4],[5.4,10.2],[10.2,D]];
+window.SFX=[[0.2,"send"],[1.4,"pop"],[2.0,"key"],[2.15,"key"],[2.3,"key"],[2.45,"key"],[2.6,"key"],[2.75,"del"],[2.85,"del"],[2.95,"del"],[3.05,"key"],[3.15,"key"],[3.25,"key"],[3.4,"send"],[3.9,"pop"],[4.4,"pop"],[5.0,"swoosh"],[6.6,"tap"],[6.75,"pop"],[8.0,"tap"],[9.6,"tap"],[10.3,"pop"],[11.8,"swoosh"],[12.1,"send"],[12.8,"pop"],[13.5,"send"],[14.2,"pop"]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+function show(id,on){$(id).style.opacity=on?1:0}
+function shot(id,y0,y1,t,a,z){const s=0.7692;const k=ease((t-a)/Math.max(0.01,z-a));const y=y0+(y1-y0)*k;$(id).style.transform=`translateY(${-y*s}px) scale(${s})`}
+function tapAt(v,t,t0){const root=$(v);const tp=root.querySelector(".tap");const k=(t-t0)/0.35;tp.style.opacity=(k>=0&&k<=1)?(1-k):0;tp.style.transform=`scale(${0.6+0.6*cl(k)})`;
+  const b=root.querySelector("img.b");if(b){b.style.opacity=t>=t0+0.05?1:0}}
+function cap(h){if($("cap").dataset.h!==h){$("cap").dataset.h=h;$("cap").innerHTML=h?`<span>${h}</span>`:""}}
+// [나타나는 초, 누가(m=나, a=AI), 글]
+const A=[[0.2,"m","나 뭐 해 먹고 살아야 돼?"],[1.4,"a","좋아하는 일이 뭔가요? 😊"],[3.4,"m","누워 있기"],[3.9,"a","그건 직업이 아니에요 😅"],[4.4,"a","그럼 잘하는 일은요?"]];
+const B=[[12.1,"m","나 길 3개 나옴ㅎ"],[12.8,"a","멋져요! 어떤 길인가요?"],[13.5,"m","비밀ㅋ"],[14.2,"a","그럼 좋아하는 일은 뭔가요? 😊"]];
+const TYPING=[[0.6,1.4],[3.5,3.9],[12.3,12.8],[13.7,14.2]];
+function bubbles(list,t,typingOk){
+  let h="";
+  for(const [t0,w,s] of list){ if(t<t0) break;
+    h+= w==="m"?`<div class="me"><span>${s}</span></div>`:`<div class="ai"><div class="ic">✦</div><span>${s}</span></div>`;
+  }
+  if(typingOk) for(const [a,z] of TYPING) if(t>=a&&t<z) h+=`<div class="ai"><div class="ic">✦</div><span class="dots"><i></i><i></i><i></i></span></div>`;
+  return h;
+}
+function setMsgs(h){if($("msgs").dataset.h!==h){$("msgs").dataset.h=h;$("msgs").innerHTML=h}}
+function field(s,on){const h=s?`${s}<span class="cur"></span>`:`<span class="ph0">무엇이든 물어보세요</span>`;if($("fd").dataset.h!==h){$("fd").dataset.h=h;$("fd").innerHTML=h}$("snd").className="snd"+(on?" on":"")}
+const TY=[[2.0,"좋"],[2.15,"좋아"],[2.3,"좋아하"],[2.45,"좋아하는 "],[2.6,"좋아하는 거…"],[2.75,"좋아하는 "],[2.85,"좋아"],[2.95,""],[3.05,"누워"],[3.15,"누워 있"],[3.25,"누워 있기"],[3.4,""]];
+window.render=function(t){
+  t=Math.min(t,D-1e-6);
+  ["chat","v_start","v_q14","v_q28","v_res"].forEach(i=>show(i,0));$("sw").style.opacity=0;
+  if(t<5.0){
+    show("chat",1);
+    setMsgs(bubbles(A,t,true));
+    let s="";for(const [a,x] of TY){if(t>=a)s=x}
+    field(s,!!s);
+    cap(t<1.4?'AI한테 <span class="y">진로</span> 물어봄':t<2.0?'질문이 <span class="r">돌아옴</span>':t<3.4?'좋아하는 거…? <span class="r">모름</span>':t<3.9?'<span class="y">솔직하게</span> 답함':'질문만 <span class="r">또</span> 옴 🙃');
+    return;
+  }
+  if(t<5.4){$("sw").style.opacity=ease((t-5.0)/0.12);cap("");return}
+  if(t<7.0){show("v_start",1);shot("sh_start",0,0,t,0,1);tapAt("v_start",t,6.6);
+    cap(t<6.2?'<span class="y">표지기</span> 진로 검사':'무료 · 10분 · <span class="y">가입 없음</span>');return}
+  if(t<8.6){show("v_q14",1);shot("sh_q14",0,0,t,0,1);tapAt("v_q14",t,8.0);cap('좋아하는 거 몰라도 <span class="y">고르면 끝</span>');return}
+  if(t<10.2){show("v_q28",1);shot("sh_q28",0,0,t,0,1);tapAt("v_q28",t,9.6);cap('딱 하나? <span class="y">성장</span>');return}
+  if(t<11.8){show("v_res",1);shot("sh_res",250,560,t,10.2,11.0);
+    cap(t<11.0?'10분 만에 <span class="y">내 길 3개</span>':'뭐 나왔는지는 <span class="r">비밀</span> 🤫');return}
+  // 끝: 같은 채팅으로 돌아옴 → AI가 첫 장면 질문을 또 해서 루프
+  show("chat",1);
+  setMsgs(bubbles(A,99,false)+bubbles(B,t,true));
+  field("",false);
+  cap(t<12.8?'AI보다 <span class="y">먼저</span> 찾음':t<14.2?'뭔지는 <span class="r">비밀</span>':'근데 AI는 <span class="r">또 질문</span> 🙃');
+};
+render(0);
+</script></body></html>
