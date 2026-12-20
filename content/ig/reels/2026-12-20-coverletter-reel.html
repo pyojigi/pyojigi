@@ -1,0 +1,91 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0F11}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;position:relative}
+.ttl{position:absolute;left:30px;right:30px;top:200px;text-align:center;font-weight:900;font-size:84px;line-height:1.18;letter-spacing:-4px;z-index:5}
+.ttl .r{color:#FF3B3B}
+.ph{position:absolute;left:90px;width:900px;top:440px;height:1130px;border-radius:56px;overflow:hidden;background:#000;border:3px solid #2A2B2F}
+.ph>.v{position:absolute;inset:0;opacity:0}
+/* 일반 자기소개서 작성 화면 모양 (특정 서비스 로고·이름 없음) */
+#ed{background:#fff;color:#191F28}
+.hd{position:absolute;left:0;right:0;top:0;height:110px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;border-bottom:2px solid #EEF0F2}
+.hd .bk{position:absolute;left:36px;font-size:56px;font-weight:400;color:#555}
+.hd .sv{position:absolute;right:40px;font-size:34px;font-weight:500;color:#A0A6AD}
+.qb{position:absolute;left:48px;right:48px;top:150px}
+.qn{font-size:32px;color:#8B95A1;font-weight:500}
+.qt{font-size:48px;font-weight:800;letter-spacing:-1.5px;margin-top:12px}
+.qs{font-size:32px;color:#8B95A1;margin-top:10px}
+.box{position:absolute;left:48px;right:48px;top:420px;height:500px;border:3px solid #3182F6;border-radius:26px;padding:30px 34px;font-size:46px;line-height:1.55;letter-spacing:-1px}
+.cur{display:inline-block;width:4px;height:52px;background:#3182F6;margin-left:2px;vertical-align:-8px}
+.cnt{position:absolute;right:30px;bottom:22px;font-size:32px;color:#8B95A1}
+.cnt b{color:#191F28}
+.bt{position:absolute;left:48px;right:48px;top:960px;display:flex;gap:24px}
+.bt div{flex:1;height:104px;border-radius:24px;background:#F2F4F6;color:#8B95A1;font-size:38px;font-weight:700;display:flex;align-items:center;justify-content:center}
+/* 표지기 실제 화면 */
+.shot{position:absolute;left:0;top:0;width:1170px;height:2532px;transform-origin:0 0;background:#F2F4F6}
+.shot img{position:absolute;left:0;top:0;width:1170px;height:2532px}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(40,40,40,.28);opacity:0}
+.hide{position:absolute;background:#fff;color:#191F28;font-weight:900;font-size:58px;display:flex;align-items:center;letter-spacing:2px}
+.cap{position:absolute;left:0;right:0;top:1450px;text-align:center;z-index:6}
+.cap>span{display:inline-block;background:#000;color:#fff;font-size:78px;font-weight:900;letter-spacing:-3px;padding:14px 38px 20px;border-radius:22px;line-height:1.2;border:3px solid #333}
+.cap .r{color:#FF4545}
+.cap .y{color:#FFE14D}
+.full{position:absolute;inset:0;background:#0E0F11;display:flex;align-items:center;justify-content:center;opacity:0}
+.full b{font-size:104px;font-weight:900;letter-spacing:-5px;text-align:center;line-height:1.2}
+</style></head><body>
+<div class="ttl">자소서 지원동기 칸<br><span class="r">40분째 커서만 깜빡</span></div>
+<div class="ph">
+  <div class="v" id="ed">
+    <div class="hd"><span class="bk">‹</span><span>자기소개서</span><span class="sv">저장</span></div>
+    <div class="qb"><div class="qn">문항 1 / 4</div><div class="qt">지원 동기를 적어 주세요.</div><div class="qs">공백 포함 1,000자 이내</div></div>
+    <div class="box"><span id="tx"></span><div class="cnt"><b id="n">0</b> / 1,000자</div></div>
+    <div class="bt"><div>임시저장</div><div>다음 문항</div></div>
+  </div>
+  <div class="v" id="v_start"><div class="shot" id="sh_start"><img src="img/2026-12-20-start.jpg"><div class="tap" id="tp0" style="left:863px;top:1082px"></div></div></div>
+  <div class="v" id="v_q1"><div class="shot" id="sh_q1"><img src="img/2026-12-20-q1a.jpg"><img id="q1b" src="img/2026-12-20-q1b.jpg" style="opacity:0"><div class="tap" id="tp1" style="left:585px;top:1188px"></div><div class="tap" id="tp2" style="left:585px;top:2169px"></div></div></div>
+  <div class="v" id="v_q2"><div class="shot" id="sh_q2"><img src="img/2026-12-20-q2a.jpg"><img id="q2b" src="img/2026-12-20-q2b.jpg" style="opacity:0"><div class="tap" id="tp3" style="left:585px;top:1407px"></div></div></div>
+  <div class="v" id="v_res"><div class="shot" id="sh_res"><img src="img/2026-12-20-result.jpg">
+    <div class="hide" style="left:200px;top:1115px;width:830px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1292px;width:830px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1466px;width:830px;height:92px">???</div>
+  </div></div>
+  <div class="full" id="sw"><b>그래서<br><span style="color:#FFE14D">뭘 잘하는지부터</span><br>몰래 해봄</b></div>
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const D=15;
+window.SCENES=[[0,5.4],[5.4,10.2],[10.2,D]];
+window.SFX=[[1.1, "key"], [1.2, "key"], [1.4, "key"], [1.5, "key"], [1.7, "key"], [1.8, "key"], [1.9, "key"], [2.05, "del"], [2.14, "del"], [2.23, "del"], [2.4, "key"], [2.5, "key"], [2.6, "key"], [2.8, "key"], [2.9, "key"], [3.0, "key"], [3.15, "del"], [3.255, "del"], [3.36, "del"], [3.45, "key"], [3.53, "key"], [3.61, "key"], [3.77, "key"], [3.85, "key"], [4.01, "key"], [4.09, "key"], [4.17, "key"], [4.35, "del"], [4.47, "del"], [4.59, "del"], [4.71, "del"], [5.0, "swoosh"], [6.6, "tap"], [6.75, "pop"], [7.5, "tap"], [8.45, "tap"], [9.6, "tap"], [10.3, "pop"], [11.8, "swoosh"], [12.0, "key"], [12.072, "key"], [12.216, "key"], [12.288, "key"], [12.432, "key"], [12.576, "key"], [12.648, "key"], [12.72, "key"], [12.864, "key"], [12.936, "key"], [13.008, "key"], [13.152, "key"], [13.224, "key"], [13.296, "key"], [13.368, "key"], [13.44, "key"], [13.512, "key"], [13.6, "pop"]];
+const TY=[[1.1, "저"], [1.2, "저는"], [1.3, "저는 "], [1.4, "저는 어"], [1.5, "저는 어릴"], [1.6, "저는 어릴 "], [1.7, "저는 어릴 때"], [1.8, "저는 어릴 때부"], [1.9, "저는 어릴 때부터"], [2.05, "저는 어릴 때부"], [2.08, "저는 어릴 때"], [2.11, "저는 어릴 "], [2.14, "저는 어릴"], [2.17, "저는 어"], [2.2, "저는 "], [2.23, "저는"], [2.26, "저"], [2.29, ""], [2.4, "귀"], [2.5, "귀사"], [2.6, "귀사의"], [2.7, "귀사의 "], [2.8, "귀사의 비"], [2.9, "귀사의 비전"], [3.0, "귀사의 비전에"], [3.15, "귀사의 비전"], [3.185, "귀사의 비"], [3.22, "귀사의 "], [3.255, "귀사의"], [3.29, "귀사"], [3.325, "귀"], [3.36, ""], [3.45, "솔"], [3.53, "솔직"], [3.61, "솔직히"], [3.69, "솔직히 "], [3.77, "솔직히 아"], [3.85, "솔직히 아직"], [3.93, "솔직히 아직 "], [4.01, "솔직히 아직 모"], [4.09, "솔직히 아직 모르"], [4.17, "솔직히 아직 모르겠"], [4.35, "솔직히 아직 모르"], [4.39, "솔직히 아직 모"], [4.43, "솔직히 아직 "], [4.47, "솔직히 아직"], [4.51, "솔직히 아"], [4.55, "솔직히 "], [4.59, "솔직히"], [4.63, "솔직"], [4.67, "솔"], [4.71, ""]];
+const TY2=[[12.0, "저"], [12.072, "저는"], [12.144, "저는 "], [12.216, "저는 남"], [12.288, "저는 남을"], [12.36, "저는 남을 "], [12.432, "저는 남을 잘"], [12.504, "저는 남을 잘 "], [12.576, "저는 남을 잘 챙"], [12.648, "저는 남을 잘 챙기"], [12.72, "저는 남을 잘 챙기고"], [12.792, "저는 남을 잘 챙기고 "], [12.864, "저는 남을 잘 챙기고 꼼"], [12.936, "저는 남을 잘 챙기고 꼼꼼"], [13.008, "저는 남을 잘 챙기고 꼼꼼한"], [13.08, "저는 남을 잘 챙기고 꼼꼼한 "], [13.152, "저는 남을 잘 챙기고 꼼꼼한 사"], [13.224, "저는 남을 잘 챙기고 꼼꼼한 사람"], [13.296, "저는 남을 잘 챙기고 꼼꼼한 사람입"], [13.368, "저는 남을 잘 챙기고 꼼꼼한 사람입니"], [13.44, "저는 남을 잘 챙기고 꼼꼼한 사람입니다"], [13.512, "저는 남을 잘 챙기고 꼼꼼한 사람입니다."]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+function show(id,on){$(id).style.opacity=on?1:0}
+function shot(id,y0,y1,t,a,z){const s=0.7692;const k=ease((t-a)/Math.max(0.01,z-a));const y=y0+(y1-y0)*k;$(id).style.transform=`translateY(${-y*s}px) scale(${s})`}
+function tap(id,t,t0){const k=(t-t0)/0.35;const e=$(id);e.style.opacity=(k>=0&&k<=1)?(1-k):0;e.style.transform=`scale(${0.6+0.6*cl(k)})`}
+function cap(h){if($("cap").dataset.h!==h){$("cap").dataset.h=h;$("cap").innerHTML=h?`<span>${h}</span>`:""}}
+function editor(list,t,nl){let s="",last=-9;for(const [a,x] of list){if(t>=a){s=x;last=a}}
+  const blink=(t-last<0.35)||Math.floor(t*2.6)%2===0;
+  const h=s+(nl?"<br>":"")+`<span class="cur" style="opacity:${blink?1:0}"></span>`;
+  if($("tx").dataset.h!==h){$("tx").dataset.h=h;$("tx").innerHTML=h}
+  $("n").textContent=s.length;}
+window.render=function(t){
+  t=Math.min(t,D-1e-6);
+  ["ed","v_start","v_q1","v_q2","v_res"].forEach(i=>show(i,0));$("sw").style.opacity=0;
+  if(t<5.0){show("ed",1);editor(TY,t,false);
+    cap(t<1.1?'자소서 쓰려고 <span class="y">앉음</span>':t<2.05?'어릴 때부터 <span class="r">뭐</span>…?':t<3.15?'<span class="y">귀사</span>가 어디더라':t<4.35?'갑자기 <span class="r">솔직</span>해짐':'40분째 <span class="r">0자</span> 🫠');return}
+  if(t<5.4){$("sw").style.opacity=ease((t-5.0)/0.12);cap("");return}
+  if(t<7.0){show("v_start",1);shot("sh_start",0,0,t,0,1);tap("tp0",t,6.6);
+    cap(t<6.2?'<span class="y">표지기</span> 진로 검사':'무료 · 10분 · <span class="y">가입 없음</span>');return}
+  if(t<8.8){show("v_q1",1);shot("sh_q1",0,1063,t,7.75,8.3);tap("tp1",t,7.5);tap("tp2",t,8.45);$("q1b").style.opacity=t>=7.55?1:0;
+    cap('쓸 말 없어도 <span class="y">고르면 끝</span>');return}
+  if(t<10.2){show("v_q2",1);shot("sh_q2",0,250,t,8.9,9.3);tap("tp3",t,9.6);$("q2b").style.opacity=t>=9.65?1:0;
+    cap('5년 뒤? <span class="y">사람 돕는 쪽</span>');return}
+  if(t<11.8){show("v_res",1);shot("sh_res",250,560,t,10.2,11.0);
+    cap(t<11.0?'10분 만에 <span class="y">내 길 3개</span>':'뭔지는 <span class="r">비밀</span> 🤫');return}
+  show("ed",1);editor(TY2,t,t>=13.55);
+  cap(t<13.55?'고른 거 보고 <span class="y">첫 줄</span> 씀':'근데 <span class="r">둘째 줄</span>은… 🫠');
+};
+render(0);
+</script></body></html>
