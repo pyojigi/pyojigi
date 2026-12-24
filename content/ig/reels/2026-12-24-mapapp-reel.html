@@ -1,0 +1,187 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0F11}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;position:relative}
+.ttl{position:absolute;left:30px;right:30px;top:200px;text-align:center;font-weight:900;font-size:82px;line-height:1.18;letter-spacing:-4px;z-index:5}
+.ttl .r{color:#FF3B3B}
+.ph{position:absolute;left:90px;width:900px;top:440px;height:1130px;border-radius:56px;overflow:hidden;background:#fff}
+.ph>.v{position:absolute;inset:0;opacity:0}
+/* 지도 앱 모양 (로고 없음) */
+#map{background:#F1EFE9;color:#191F28}
+#map svg{position:absolute;left:0;top:0}
+.sb{position:absolute;left:30px;right:30px;top:34px;height:112px;background:#fff;border-radius:28px;box-shadow:0 6px 22px rgba(0,0,0,.16);display:flex;align-items:center;padding:0 30px;gap:20px;z-index:3}
+.sb .ic{font-size:44px;color:#2F80ED;font-weight:900}
+.fd{flex:1;font-size:44px;letter-spacing:-1px;white-space:nowrap;overflow:hidden;display:flex;align-items:center}
+.fd .ph0{color:#9AA3AC}
+.cur{display:inline-block;width:4px;height:52px;background:#2F80ED;margin-left:3px}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:390px;background:#fff;border-radius:40px 40px 0 0;box-shadow:0 -6px 22px rgba(0,0,0,.12);padding:22px 44px;z-index:3}
+.sheet .gr{width:90px;height:10px;border-radius:5px;background:#D5D9DE;margin:0 auto 22px}
+.sheet .a{font-size:54px;font-weight:900;letter-spacing:-2px}
+.sheet .a em{font-style:normal;color:#2F80ED}
+.sheet .b{font-size:34px;color:#6B7684;margin-top:8px}
+.go{position:absolute;right:44px;top:66px;width:190px;height:100px;border-radius:50px;background:#2F80ED;color:#fff;font-size:42px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.sug{position:absolute;left:0;right:0;top:0;height:700px;background:#fff;z-index:2;padding:180px 50px 0}
+.sug .h{font-size:32px;color:#8B95A1;margin-bottom:26px}
+.sug .it{font-size:42px;padding:22px 0;border-bottom:2px solid #F0F1F3;display:flex;gap:22px;align-items:center}
+.sug .it i{font-style:normal;color:#9AA3AC}
+.none{text-align:center;padding-top:60px}
+.none .mg{font-size:120px;opacity:.35}
+.none .t1{font-size:50px;font-weight:900;letter-spacing:-2px;margin-top:20px}
+.none .t2{font-size:36px;color:#8B95A1;margin-top:14px}
+.lbl{position:absolute;transform:translate(-50%,-100%);background:#191F28;color:#fff;font-size:36px;font-weight:800;padding:10px 22px;border-radius:20px;white-space:nowrap;z-index:2}
+.lbl.y{background:#FFE14D;color:#191F28}
+.kb{position:absolute;left:0;right:0;top:700px;bottom:0;background:#D1D5DB;padding:18px 8px;z-index:4}
+.kr{display:flex;justify-content:center;gap:10px;margin-bottom:16px}
+.k{width:78px;height:96px;border-radius:12px;background:#fff;color:#191F28;font-size:40px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #9AA0A8}
+.k.g{background:#ADB3BC;width:118px;font-size:32px}
+.k.sp{width:420px;font-size:30px;color:#555}
+.k.hit{background:#9AA0A8}
+/* 표지기 실제 화면 */
+.shot{position:absolute;left:0;top:0;width:1170px;height:2532px;transform-origin:0 0;background:#F2F4F6}
+.shot img{position:absolute;left:0;top:0;width:1170px;height:2532px}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(40,40,40,.28);opacity:0}
+.tapm{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(40,40,40,.25);opacity:0;z-index:6}
+.hide{position:absolute;background:#fff;color:#191F28;font-weight:900;font-size:58px;display:flex;align-items:center;letter-spacing:2px}
+.cap{position:absolute;left:0;right:0;top:1440px;text-align:center;z-index:6}
+.cap>span{display:inline-block;background:#000;color:#fff;font-size:78px;font-weight:900;letter-spacing:-3px;padding:14px 38px 20px;border-radius:22px;line-height:1.2}
+.cap .r{color:#FF4545}
+.cap .y{color:#FFE14D}
+.full{position:absolute;inset:0;background:#0E0F11;display:flex;align-items:center;justify-content:center;opacity:0;z-index:8}
+.full b{font-size:108px;font-weight:900;letter-spacing:-5px;text-align:center;line-height:1.2}
+</style>
+<body>
+<div class="ttl">약속 장소는 1초 컷<br><span class="r">내 인생 목적지는 미입력</span></div>
+<div class="ph">
+  <div class="v" id="map">
+    <svg width="900" height="1130" viewBox="0 0 900 1130">
+      <rect x="520" y="560" width="300" height="230" rx="40" fill="#CDE8C4"/>
+      <rect x="60" y="250" width="200" height="160" rx="30" fill="#CDE8C4"/>
+      <path d="M-20 900 C 200 840, 380 980, 560 930 S 820 860, 940 900 L 940 1010 C 800 970, 640 1050, 520 1040 S 200 960, -20 1010 Z" fill="#BFDDF2"/>
+      <g stroke="#E2DED5" stroke-width="44" fill="none" stroke-linecap="round">
+        <path d="M-20 480 L 940 430"/><path d="M330 -20 L 380 1150"/><path d="M-20 760 L 940 700"/><path d="M700 -20 L 640 880"/>
+      </g>
+      <g stroke="#FFFFFF" stroke-width="34" fill="none" stroke-linecap="round">
+        <path d="M-20 480 L 940 430"/><path d="M330 -20 L 380 1150"/><path d="M-20 760 L 940 700"/><path d="M700 -20 L 640 880"/>
+      </g>
+      <g stroke="#FFFFFF" stroke-width="16" fill="none" stroke-linecap="round">
+        <path d="M-20 620 L 940 570"/><path d="M150 -20 L 190 880"/><path d="M520 200 L 540 880"/><path d="M-20 300 L 940 250"/><path d="M820 200 L 800 880"/>
+      </g>
+      <g id="route">
+        <path d="M200 690 L 360 680 L 352 465 L 690 445" stroke="#fff" stroke-width="26" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M200 690 L 360 680 L 352 465 L 690 445" stroke="#2F80ED" stroke-width="14" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+      <circle cx="200" cy="690" r="44" fill="#2F80ED" opacity=".18"/>
+      <circle cx="200" cy="690" r="20" fill="#2F80ED" stroke="#fff" stroke-width="7"/>
+      <g id="pin0" transform="translate(6 115)"><path d="M684 330 C 650 290, 640 268, 640 248 A 44 44 0 1 1 728 248 C 728 268, 718 290, 684 330 Z" fill="#F04452"/><circle cx="684" cy="248" r="16" fill="#fff"/></g>
+      <g id="pins">
+        <g id="p1"><path d="M250 400 C 216 360, 206 338, 206 318 A 44 44 0 1 1 294 318 C 294 338, 284 360, 250 400 Z" fill="#F04452"/><circle cx="250" cy="318" r="16" fill="#fff"/></g>
+        <g id="p2"><path d="M600 640 C 566 600, 556 578, 556 558 A 44 44 0 1 1 644 558 C 644 578, 634 600, 600 640 Z" fill="#F04452"/><circle cx="600" cy="558" r="16" fill="#fff"/></g>
+        <g id="p3"><path d="M760 360 C 726 320, 716 298, 716 278 A 44 44 0 1 1 804 278 C 804 298, 794 320, 760 360 Z" fill="#F04452"/><circle cx="760" cy="278" r="16" fill="#fff"/></g>
+      </g>
+    </svg>
+    <div class="lbl" id="l0" style="left:690px;top:305px">크리스마스 마켓</div>
+    <div class="lbl y" id="l1" style="left:250px;top:260px">1 · ???</div>
+    <div class="lbl y" id="l2" style="left:600px;top:500px">2 · ???</div>
+    <div class="lbl y" id="l3" style="left:760px;top:220px">3 · ???</div>
+    <div class="sb"><span class="ic">⌕</span><div class="fd" id="fd"></div></div>
+    <div class="sug" id="sug"></div>
+    <div class="sheet" id="sheet"><div class="gr"></div><div class="a" id="sa"></div><div class="b" id="sbb"></div><div class="go" id="go">출발</div></div>
+    <div class="kb" id="kb"></div>
+    <div class="tapm" id="tm"></div>
+  </div>
+  <div class="v" id="v_start"><div class="shot" id="sh_start"><img src="img/2026-12-24-start.jpg"><div class="tap" style="left:863px;top:1086px"></div></div></div>
+  <div class="v" id="v_tired"><div class="shot" id="sh_tired"><img src="img/2026-12-24-tireda.jpg"><img class="b2" src="img/2026-12-24-tiredb.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1212px"></div></div></div>
+  <div class="v" id="v_one"><div class="shot" id="sh_one"><img src="img/2026-12-24-onea.jpg"><img class="b2" src="img/2026-12-24-oneb.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1410px"></div></div></div>
+  <div class="v" id="v_res"><div class="shot" id="sh_res"><img src="img/2026-12-24-result.jpg">
+    <div class="hide" style="left:200px;top:1120px;width:830px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1295px;width:830px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1470px;width:830px;height:92px">???</div>
+  </div></div>
+  <div class="full" id="sw"><b>그래서 내 길부터<br><span style="color:#FF3B3B">찾아봄</span></b></div>
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const D=15;
+window.SCENES=[[0,5.8],[5.8,10.8],[10.8,D]];
+const KR=[["ㅂ","ㅈ","ㄷ","ㄱ","ㅅ","ㅛ","ㅕ","ㅑ","ㅐ","ㅔ"],["ㅁ","ㄴ","ㅇ","ㄹ","ㅎ","ㅗ","ㅓ","ㅏ","ㅣ"],["⇧","ㅋ","ㅌ","ㅊ","ㅍ","ㅠ","ㅜ","ㅡ","⌫"]];
+(function(){let h="";KR.forEach((r,i)=>{h+='<div class="kr">'+r.map((c,j)=>`<span class="k${c==="⇧"||c==="⌫"?" g":""}" id="k${i}_${j}">${c}</span>`).join("")+"</div>"});
+ h+='<div class="kr"><span class="k g">123</span><span class="k g">🙂</span><span class="k sp">스페이스</span><span class="k g">검색</span></div>';document.getElementById("kb").innerHTML=h})();
+const T1=[3.0,4.0,"내 진로"], T2=[12.75,13.35,"내 길 3개"];
+window.SFX=[[0.3,"tap"],[1.0,"pop"],[2.1,"tap"],[3.0,"key"],[3.25,"key"],[3.5,"key"],[3.75,"key"],[4.3,"tap"],[4.45,"pop"],[5.3,"swoosh"],[7.0,"tap"],[8.4,"tap"],[10.0,"tap"],[10.8,"pop"],[12.6,"swoosh"],[12.75,"key"],[12.87,"key"],[12.99,"key"],[13.11,"key"],[13.23,"key"],[13.45,"tap"],[13.6,"pop"],[13.85,"pop"],[14.1,"pop"]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function show(id,on){$(id).style.opacity=on?1:0}
+function shot(id,y0,y1,t,a,z){const s=0.7692;const k=ease((t-a)/Math.max(0.01,z-a));const y=y0+(y1-y0)*k;$(id).style.transform=`translateY(${-y*s}px) scale(${s})`}
+function tapAt(v,t,t0){const root=$(v);const tp=root.querySelector(".tap");const k=(t-t0)/0.35;tp.style.opacity=(k>=0&&k<=1)?(1-k):0;tp.style.transform=`scale(${0.6+0.6*cl(k)})`;
+  const b2=root.querySelector(".b2");if(b2)b2.style.opacity=t>=t0+0.05?1:0}
+function tapMap(t,t0,x,y){const k=(t-t0)/0.35;const e=$("tm");e.style.left=x+"px";e.style.top=y+"px";e.style.opacity=(k>=0&&k<=1)?(1-k):0;e.style.transform=`scale(${0.6+0.6*cl(k)})`}
+function cap(h){if($("cap").dataset.h!==h){$("cap").dataset.h=h;$("cap").innerHTML=h?`<span>${h}</span>`:""}}
+function blink(t){return Math.floor(t*3)%2===0?'<span class="cur"></span>':'<span class="cur" style="opacity:0"></span>'}
+function field(txt,t,mode){$("fd").innerHTML=txt?(txt+(mode==="edit"?blink(t):mode==="typing"?'<span class="cur"></span>':"")):(mode==="edit"?blink(t)+'<span class="ph0">목적지를 입력하세요</span>':'<span class="ph0">목적지를 입력하세요</span>')}
+function keys(t,on){document.querySelectorAll(".k.hit").forEach(e=>e.classList.remove("hit"));if(!on)return;
+  const i=Math.floor(t*12)%3,j=(Math.floor(t*12)*7)%KR[i].length;const e=$(`k${i}_${j}`);if(e&&KR[i][j]!=="⇧"&&KR[i][j]!=="⌫")e.classList.add("hit")}
+function typedOf([a,z,s],t){if(t<a)return "";return s.slice(0,Math.min(s.length,Math.floor((t-a)/(z-a)*s.length)+1))}
+function pinPop(id,lid,t,t0){const k=t<t0?0:back((t-t0)/0.25);const g=$(id);const bb=g.getBBox();const cx=bb.x+bb.width/2,cy=bb.y+bb.height;
+  g.setAttribute("transform",`translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})`);if(lid){$(lid).style.opacity=t>=t0+0.1?1:0}}
+function mapBase(){["l1","l2","l3"].forEach(i=>$(i).style.opacity=0);["p1","p2","p3"].forEach(i=>$(i).setAttribute("transform","scale(0)"));
+  $("sug").style.display="none";$("kb").style.display="none";$("sheet").style.display="block";$("sheet").style.opacity=1;$("go").textContent="출발";$("sug").style.height="700px";$("route").style.opacity=1;$("pin0").style.opacity=1;$("l0").style.opacity=1;keys(0,false);$("tm").style.opacity=0}
+window.render=function(t){
+  t=Math.min(t,D-1e-6);
+  ["map","v_start","v_tired","v_one","v_res"].forEach(i=>show(i,0));$("sw").style.opacity=0;
+  if(t<5.8||t>=12.6){
+    show("map",1);mapBase();
+    if(t<5.8){
+      if(t<2.1){
+        field("크리스마스 마켓",t,"");tapMap(t,0.3,684,248);
+        $("route").style.opacity=t<1.0?0:1;
+        $("sa").innerHTML='도보 <em>12분</em>';$("sbb").textContent="크리스마스 마켓 · 0.8km";$("sheet").style.opacity=t<1.0?0:1;
+        cap(t<1.0?'이브 약속 장소 <span class="y">1초 컷</span>':'도보 12분까지 <span class="y">완벽</span>');
+      } else {
+        $("sheet").style.display="none";$("route").style.opacity=0;$("pin0").style.opacity=0;$("l0").style.opacity=0;
+        $("sug").style.display="block";tapMap(t,2.1,450,90);
+        if(t<4.45){
+          $("kb").style.display="block";$("kb").style.transform=`translateY(${(1-ease((t-2.1)/0.2))*440}px)`;
+          const s=typedOf(T1,t);field(s,t,t>=3.0&&t<4.0?"typing":"edit");keys(t,t>=3.0&&t<4.0);
+          $("sug").innerHTML='<div class="h">최근 검색</div><div class="it"><i>🕘</i>크리스마스 마켓</div><div class="it"><i>🕘</i>역 앞 카페</div>';
+          tapMap(t,t<4.3?2.1:4.3,t<4.3?450:820,t<4.3?90:1060);
+          cap(t<3.0?'근데 문득 <span class="y">궁금해짐</span>':'<span class="r">내 인생</span> 목적지는?');
+        } else {
+          field("내 진로",t,"");
+          $("sug").innerHTML='<div class="none"><div class="mg">⌕</div><div class="t1">\'내 진로\' 검색 결과가 없어요</div><div class="t2">목적지를 다시 입력해 주세요</div></div>';
+          $("sug").style.height="1130px";
+          if(t>=5.3){$("sw").style.opacity=ease((t-5.3)/0.15);cap("");return}
+          cap('검색 결과 <span class="r">없음</span> 🫠');
+        }
+        if(t<4.45)$("sug").style.height="700px";
+      }
+    } else {
+      $("route").style.opacity=0;$("pin0").style.opacity=0;$("l0").style.opacity=0;
+      if(t<13.45){
+        $("sheet").style.display="none";$("sug").style.display="block";$("sug").style.height="700px";
+        $("sug").innerHTML='<div class="h">최근 검색</div><div class="it"><i>🕘</i>내 진로</div><div class="it"><i>🕘</i>크리스마스 마켓</div>';
+        $("kb").style.display="block";$("kb").style.transform="none";
+        field(typedOf(T2,t),t,t>=T2[0]&&t<T2[1]?"typing":"edit");keys(t,t>=T2[0]&&t<T2[1]);
+        tapMap(t,13.35,820,1060);
+        cap('이번엔 <span class="y">검색 됨</span>');
+      } else {
+        field("내 길 3개",t,"");
+        pinPop("p1","l1",t,13.6);pinPop("p2","l2",t,13.85);pinPop("p3","l3",t,14.1);
+        $("sa").innerHTML='목적지 후보 <em>3곳</em>';$("sbb").textContent="표지기 진로 검사 결과";$("go").textContent="보기";
+        cap(t<14.1?'목적지 <span class="y">후보 생김</span> 📍':'막막할 땐 <span class="y">표지기</span> 10분');
+        return;
+      }
+    }
+    $("go").textContent="출발";
+    return;
+  }
+  if(t<7.6){show("v_start",1);shot("sh_start",0,0,t,0,1);tapAt("v_start",t,7.0);
+    cap(t<6.7?'<span class="y">표지기</span> 진로 검사':'무료 · 10분 · <span class="y">가입 없음</span>');return}
+  if(t<9.2){show("v_tired",1);shot("sh_tired",230,230,t,0,1);tapAt("v_tired",t,8.4);cap('덜 지치는 쪽 <span class="y">솔직하게</span>');return}
+  if(t<10.8){show("v_one",1);shot("sh_one",230,230,t,0,1);tapAt("v_one",t,10.0);cap('딱 하나만? <span class="y">성장</span>');return}
+  show("v_res",1);shot("sh_res",250,560,t,10.8,11.6);
+  cap(t<11.7?'10분 만에 <span class="y">내 길 3개</span>':'뭔지는 <span class="r">비밀</span> 🤫');
+};
+render(0);
+</script></body></html>
