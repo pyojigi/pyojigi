@@ -1,0 +1,185 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0F11}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;position:relative}
+.ttl{position:absolute;left:30px;right:30px;top:200px;text-align:center;font-weight:900;font-size:82px;line-height:1.18;letter-spacing:-4px;z-index:5}
+.ttl .r{color:#FF3B3B}
+.ph{position:absolute;left:90px;width:900px;top:440px;height:1130px;border-radius:56px;overflow:hidden;background:#fff}
+.ph>.v{position:absolute;inset:0;opacity:0}
+/* 쇼핑 앱 장바구니 모양 (로고 없음) */
+#cart{background:#F4F5F7;color:#191F28}
+.hd{position:absolute;left:0;right:0;top:0;height:130px;background:#fff;display:flex;align-items:center;padding:0 40px;gap:24px;z-index:3}
+.hd .bk{font-size:60px;font-weight:300;color:#333}
+.hd .t{font-size:48px;font-weight:900;letter-spacing:-2px;flex:1}
+.hd .s{font-size:46px;color:#555}
+.tabs{position:absolute;left:0;right:0;top:130px;height:100px;background:#fff;display:flex;border-bottom:2px solid #EEF0F2;z-index:3}
+.tab{flex:1;text-align:center;font-size:42px;font-weight:700;color:#9AA3AC;padding-top:22px;position:relative;letter-spacing:-1px}
+.tab b{color:inherit}
+.tab.on{color:#191F28}
+.tab.on:after{content:"";position:absolute;left:60px;right:60px;bottom:-2px;height:7px;background:#191F28;border-radius:4px}
+.tab .n{display:inline-block;min-width:56px;padding:0 12px;height:52px;line-height:52px;border-radius:26px;background:#EEF0F2;color:#6B7684;font-size:34px;margin-left:10px;vertical-align:4px}
+.tab.on .n{background:#FF5A36;color:#fff}
+.body{position:absolute;left:0;right:0;top:232px;bottom:150px;overflow:hidden}
+.list{position:absolute;left:0;right:0;top:0}
+.all{height:90px;background:#fff;display:flex;align-items:center;padding:0 40px;font-size:36px;color:#4E5968;gap:18px;margin-bottom:14px}
+.ck{display:inline-flex;width:48px;height:48px;border-radius:12px;background:#FF5A36;color:#fff;font-size:34px;font-weight:900;align-items:center;justify-content:center}
+.it{height:200px;background:#fff;display:flex;align-items:center;padding:0 40px;gap:28px;border-bottom:2px solid #F2F3F5}
+.th{width:150px;height:150px;border-radius:24px;background:#F2F4F6;display:flex;align-items:center;justify-content:center;font-size:90px;flex:none}
+.nm{font-size:40px;font-weight:700;letter-spacing:-1px}
+.op{font-size:30px;color:#8B95A1;margin-top:6px}
+.pr{font-size:42px;font-weight:900;margin-top:10px;letter-spacing:-1px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;padding:24px 36px;z-index:3;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.bar div{height:102px;border-radius:24px;background:#FF5A36;color:#fff;font-size:42px;font-weight:900;display:flex;align-items:center;justify-content:center;letter-spacing:-1px}
+.empty{position:absolute;left:0;right:0;top:232px;bottom:0;background:#F4F5F7;text-align:center;padding-top:200px;display:none}
+.empty .ic{font-size:150px;opacity:.35}
+.empty .a{font-size:52px;font-weight:900;letter-spacing:-2px;margin-top:30px}
+.empty .b{font-size:36px;color:#8B95A1;margin-top:14px}
+.empty .btn{display:inline-block;margin-top:50px;border:3px solid #191F28;border-radius:60px;padding:22px 60px;font-size:40px;font-weight:800}
+/* 검색 화면 */
+.srch{position:absolute;inset:0;background:#fff;display:none;z-index:4}
+.sb{position:absolute;left:30px;right:30px;top:30px;height:104px;background:#F2F4F6;border-radius:26px;display:flex;align-items:center;padding:0 30px;gap:18px}
+.sb .ic{font-size:44px;color:#555;font-weight:900}
+.fd{flex:1;font-size:44px;letter-spacing:-1px;white-space:nowrap;overflow:hidden;display:flex;align-items:center;color:#191F28}
+.fd .ph0{color:#9AA3AC}
+.cur{display:inline-block;width:4px;height:52px;background:#FF5A36;margin-left:3px}
+.rec{position:absolute;left:50px;right:50px;top:170px}
+.rec .h{font-size:32px;color:#8B95A1;margin-bottom:20px}
+.chip{display:inline-block;border:2px solid #E5E8EB;border-radius:40px;padding:12px 28px;font-size:36px;margin:0 12px 16px 0;color:#333}
+.none{position:absolute;left:0;right:0;top:300px;text-align:center}
+.none .mg{font-size:120px;opacity:.35}
+.none .t1{font-size:50px;font-weight:900;letter-spacing:-2px;margin-top:20px;color:#191F28}
+.none .t2{font-size:36px;color:#8B95A1;margin-top:14px}
+.kb{position:absolute;left:0;right:0;top:700px;bottom:0;background:#D1D5DB;padding:18px 8px;z-index:4}
+.kr{display:flex;justify-content:center;gap:10px;margin-bottom:16px}
+.k{width:78px;height:96px;border-radius:12px;background:#fff;color:#191F28;font-size:40px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #9AA0A8}
+.k.g{background:#ADB3BC;width:118px;font-size:32px}
+.k.sp{width:420px;font-size:30px;color:#555}
+.k.hit{background:#9AA0A8}
+.plus{position:absolute;right:40px;transform:translateY(-50%);background:#191F28;color:#fff;font-size:34px;font-weight:800;padding:12px 26px;border-radius:30px;opacity:0;z-index:5}
+/* 표지기 실제 화면 */
+.shot{position:absolute;left:0;top:0;width:1170px;height:2532px;transform-origin:0 0;background:#F2F4F6}
+.shot img{position:absolute;left:0;top:0;width:1170px;height:2532px}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(40,40,40,.28);opacity:0}
+.tapm{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(40,40,40,.25);opacity:0;z-index:6}
+.hide{position:absolute;background:#fff;color:#191F28;font-weight:900;font-size:58px;display:flex;align-items:center;letter-spacing:2px}
+.cap{position:absolute;left:0;right:0;top:1440px;text-align:center;z-index:6}
+.cap>span{display:inline-block;background:#000;color:#fff;font-size:78px;font-weight:900;letter-spacing:-3px;padding:14px 38px 20px;border-radius:22px;line-height:1.2}
+.cap .r{color:#FF4545}
+.cap .y{color:#FFE14D}
+.full{position:absolute;inset:0;background:#0E0F11;display:flex;align-items:center;justify-content:center;opacity:0;z-index:8}
+.full b{font-size:108px;font-weight:900;letter-spacing:-5px;text-align:center;line-height:1.2}
+</style>
+<body>
+<div class="ttl">선물 장바구니는 꽉 찼는데<br><span class="r">내 진로 장바구니는 텅</span></div>
+<div class="ph">
+  <div class="v" id="cart">
+    <div class="hd"><span class="bk">‹</span><span class="t">장바구니</span><span class="s">⌕</span></div>
+    <div class="tabs"><div class="tab" id="tA">선물<span class="n" id="nA">23</span></div><div class="tab" id="tB">내 진로<span class="n" id="nB">0</span></div></div>
+    <div class="body"><div class="list" id="list"></div></div>
+    <div class="plus" id="plus">+1 담았어요</div>
+    <div class="bar" id="bar"><div id="barT"></div></div>
+    <div class="empty" id="empty"><div class="ic">🛒</div><div class="a">장바구니가 비어 있어요</div><div class="b">원하는 걸 담아 보세요</div><div class="btn">담으러 가기</div></div>
+    <div class="srch" id="srch">
+      <div class="sb"><span class="ic">⌕</span><div class="fd" id="fd"></div></div>
+      <div class="rec" id="rec"><div class="h">최근 검색</div><span class="chip">목도리</span><span class="chip">케이크 예약</span><span class="chip">핫팩</span></div>
+      <div class="none" id="none"><div class="mg">⌕</div><div class="t1">'내 진로' 상품이 없어요</div><div class="t2">다른 검색어를 입력해 보세요</div></div>
+      <div class="kb" id="kb"></div>
+    </div>
+    <div class="tapm" id="tm"></div>
+  </div>
+  <div class="v" id="v_start"><div class="shot" id="sh_start"><img src="img/2026-12-25-start.jpg"><div class="tap" style="left:861px;top:1080px"></div></div></div>
+  <div class="v" id="v_talk"><div class="shot" id="sh_talk"><img src="img/2026-12-25-talka.jpg"><img class="b2" src="img/2026-12-25-talkb.jpg" style="opacity:0"><div class="tap" style="left:585px;top:815px"></div></div></div>
+  <div class="v" id="v_praise"><div class="shot" id="sh_praise"><img src="img/2026-12-25-praisea.jpg"><img class="b2" src="img/2026-12-25-praiseb.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1580px"></div></div></div>
+  <div class="v" id="v_res"><div class="shot" id="sh_res"><img src="img/2026-12-25-result.jpg">
+    <div class="hide" style="left:200px;top:1120px;width:830px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1295px;width:830px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1470px;width:830px;height:92px">???</div>
+  </div></div>
+  <div class="full" id="sw"><b>그래서 몰래<br><span style="color:#FF3B3B">담아 봄</span></b></div>
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const D=15;
+window.SCENES=[[0,5.8],[5.8,10.3],[10.3,D]];
+const KR=[["ㅂ","ㅈ","ㄷ","ㄱ","ㅅ","ㅛ","ㅕ","ㅑ","ㅐ","ㅔ"],["ㅁ","ㄴ","ㅇ","ㄹ","ㅎ","ㅗ","ㅓ","ㅏ","ㅣ"],["⇧","ㅋ","ㅌ","ㅊ","ㅍ","ㅠ","ㅜ","ㅡ","⌫"]];
+(function(){let h="";KR.forEach((r,i)=>{h+='<div class="kr">'+r.map((c,j)=>`<span class="k${c==="⇧"||c==="⌫"?" g":""}" id="k${i}_${j}">${c}</span>`).join("")+"</div>"});
+ h+='<div class="kr"><span class="k g">123</span><span class="k g">🙂</span><span class="k sp">스페이스</span><span class="k g">검색</span></div>';document.getElementById("kb").innerHTML=h})();
+const GIFTS=[["🧣","니트 목도리","색상: 아이보리","29,900원"],["🎂","케이크 예약","픽업: 12/25","32,000원"],["🧤","털장갑 커플 세트","사이즈: 프리","19,800원"],["🕯️","향초 선물 세트","향: 우디","24,500원"],["🧸","곰인형 키링","2개","15,800원"],["🎁","포장 박스","빨강·초록","3,000원"],["🔥","핫팩 30개","대용량","12,900원"],["🍫","초콜릿 상자","12구","18,000원"]];
+const MINE=[["🧭","내 길 1 · ???","표지기 진로 검사 결과","???"],["🧭","내 길 2 · ???","표지기 진로 검사 결과","???"],["🧭","내 길 3 · ???","표지기 진로 검사 결과","???"]];
+const T1=[3.95,4.65,"내 진로"];
+window.SFX=[[0.35,"pop"],[1.6,"tap"],[1.65,"pop"],[2.5,"tap"],[3.5,"tap"],[3.95,"key"],[4.12,"key"],[4.29,"key"],[4.46,"key"],[4.75,"tap"],[4.85,"pop"],[5.35,"swoosh"],[6.8,"tap"],[8.2,"tap"],[9.7,"tap"],[10.3,"pop"],[12.4,"swoosh"],[13.0,"pop"],[13.3,"pop"],[13.6,"pop"]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function show(id,on){$(id).style.opacity=on?1:0}
+function shot(id,y0,y1,t,a,z){const s=0.7692;const k=ease((t-a)/Math.max(0.01,z-a));const y=y0+(y1-y0)*k;$(id).style.transform=`translateY(${-y*s}px) scale(${s})`}
+function tapAt(v,t,t0){const root=$(v);const tp=root.querySelector(".tap");const k=(t-t0)/0.35;tp.style.opacity=(k>=0&&k<=1)?(1-k):0;tp.style.transform=`scale(${0.6+0.6*cl(k)})`;
+  const b2=root.querySelector(".b2");if(b2)b2.style.opacity=t>=t0+0.05?1:0}
+function tapC(t,t0,x,y){const k=(t-t0)/0.35;const e=$("tm");e.style.left=x+"px";e.style.top=y+"px";e.style.opacity=(k>=0&&k<=1)?(1-k):0;e.style.transform=`scale(${0.6+0.6*cl(k)})`}
+function cap(h){if($("cap").dataset.h!==h){$("cap").dataset.h=h;$("cap").innerHTML=h?`<span>${h}</span>`:""}}
+function blink(t){return Math.floor(t*3)%2===0?'<span class="cur"></span>':'<span class="cur" style="opacity:0"></span>'}
+function field(txt,t,mode){$("fd").innerHTML=txt?(txt+(mode==="edit"?blink(t):mode==="typing"?'<span class="cur"></span>':"")):(blink(t)+'<span class="ph0">무엇을 담을까요?</span>')}
+function keys(t,on){document.querySelectorAll(".k.hit").forEach(e=>e.classList.remove("hit"));if(!on)return;
+  const i=Math.floor(t*12)%3,j=(Math.floor(t*12)*7)%KR[i].length;const e=$(`k${i}_${j}`);if(e&&KR[i][j]!=="⇧"&&KR[i][j]!=="⌫")e.classList.add("hit")}
+function typedOf([a,z,s],t){if(t<a)return "";return s.slice(0,Math.min(s.length,Math.floor((t-a)/(z-a)*s.length)+1))}
+function item(g,st){return `<div class="it" ${st||""}><div class="th">${g[0]}</div><div><div class="nm">${g[1]}</div><div class="op">${g[2]}</div><div class="pr">${g[3]}</div></div></div>`}
+function listHTML(arr,allTxt,pops){if($("list").dataset.k!==allTxt+arr.length){$("list").dataset.k=allTxt+arr.length;
+  $("list").innerHTML=`<div class="all"><span class="ck">✓</span>${allTxt}</div>`+arr.map(g=>item(g)).join("")}}
+function tab(which){$("tA").className="tab"+(which==="A"?" on":"");$("tB").className="tab"+(which==="B"?" on":"")}
+window.render=function(t){
+  t=Math.min(t,D-1e-6);
+  ["cart","v_start","v_talk","v_praise","v_res"].forEach(i=>show(i,0));$("sw").style.opacity=0;
+  $("tm").style.opacity=0;$("plus").style.opacity=0;
+  if(t<5.8||t>=12.4){
+    show("cart",1);$("bar").style.display="block";$("srch").style.display="none";$("empty").style.display="none";$("list").style.transform="none";
+    if(t<2.5){
+      tab("A");const n=t<1.65?23:24;$("nA").textContent=n;$("nB").textContent="0";
+      const arr=t<1.65?GIFTS.slice(1):GIFTS;listHTML(arr,`전체 선택 (${n}/${n})`);
+      $("barT").textContent=t<1.65?"23개 주문하기 · 412,300원":"24개 주문하기 · 442,200원";
+      const sc=t<0.9?0:ease((t-0.9)/0.6)*260;
+      $("list").style.transform=`translateY(${-sc}px)`;
+      if(t>=1.65){$("list").style.transform=`translateY(${-260+260*ease((t-1.65)/0.3)}px)`;const k=(t-1.65)/0.7;$("plus").style.top="420px";$("plus").style.opacity=k<1?1:0;
+        const first=$("list").querySelector(".it");if(first){const kk=back((t-1.65)/0.25);first.style.transform=`scale(${0.9+0.1*kk})`}}
+      tapC(t,1.6,760,1060);
+      if(t<0.35){$("nA").style.transform="none"}else{$("nA").style.transform=`scale(${t<1.0?back((t-0.35)/0.25):1})`}
+      cap(t<1.2?'크리스마스 선물 <span class="y">23개</span> 담음':'친구 거 엄마 거 <span class="y">다 고름</span>');
+      return;
+    }
+    if(t<12.4){
+      tab("B");$("nA").textContent="24";$("nB").textContent="0";$("empty").style.display="block";$("bar").style.display="none";
+      tapC(t,2.5,675,180);
+      if(t<3.5){cap('근데 <span class="r">내 진로</span> 칸은');return}
+      $("srch").style.display="block";tapC(t,3.5,450,920);
+      if(t<4.85){
+        $("kb").style.display="block";$("kb").style.transform=`translateY(${(1-ease((t-3.5)/0.2))*440}px)`;$("none").style.display="none";$("rec").style.display="block";
+        field(typedOf(T1,t),t,t>=T1[0]&&t<T1[1]?"typing":"edit");keys(t,t>=T1[0]&&t<T1[1]);tapC(t,t<4.75?3.5:4.75,t<4.75?450:820,t<4.75?920:1060);
+        cap(t<3.95?'뭘 담아야 하지?':'<span class="r">내 진로</span> 검색');
+      } else {
+        $("kb").style.display="none";$("rec").style.display="none";$("none").style.display="block";field("내 진로",t,"");
+        if(t>=5.35){$("sw").style.opacity=ease((t-5.35)/0.15);cap("");return}
+        cap('상품이 <span class="r">없대</span> 🫠');
+      }
+      return;
+    }
+    // 마지막: 내 진로 장바구니에 3개
+    $("bar").style.display="block";
+    if(t<12.9){$("sw").style.opacity=1-ease((t-12.4)/0.2)}
+    tab("B");$("nA").textContent="24";
+    const c=t<13.0?0:t<13.3?1:t<13.6?2:3;$("nB").textContent=c;$("nB").style.transform=`scale(${c?back((t-13.0-(c-1)*0.3)/0.25):1})`;
+    listHTML(MINE,`내 길 (${3}/${3})`);
+    [...$("list").querySelectorAll(".it")].forEach((e,i)=>{const k=t<13.0+i*0.3?0:back((t-13.0-i*0.3)/0.25);e.style.opacity=k>0?1:0;e.style.transform=`scale(${0.6+0.4*k})`});
+    $("barT").textContent="내 길 3개 보기 · 0원";
+    cap(t<14.0?'이번엔 <span class="y">3개 담김</span> 🧭':'막막할 땐 <span class="y">표지기</span> 10분');
+    return;
+  }
+  $("bar").style.display="block";
+  if(t<7.3){show("v_start",1);shot("sh_start",0,0,t,0,1);tapAt("v_start",t,6.8);
+    cap(t<6.6?'<span class="y">표지기</span> 진로 검사':'무료 · 10분 · <span class="y">가입 없음</span>');return}
+  if(t<8.8){show("v_talk",1);shot("sh_talk",150,150,t,0,1);tapAt("v_talk",t,8.2);cap('처음 보는 사람? <span class="y">오히려 좋아</span>');return}
+  if(t<10.3){show("v_praise",1);shot("sh_praise",400,400,t,0,1);tapAt("v_praise",t,9.7);cap('칭찬받은 거 <span class="y">손재주</span>');return}
+  show("v_res",1);shot("sh_res",250,560,t,10.3,11.1);
+  cap(t<11.4?'10분 만에 <span class="y">내 길 3개</span>':'뭔지는 <span class="r">비밀</span> 🤫');
+};
+render(0);
+</script></body></html>
