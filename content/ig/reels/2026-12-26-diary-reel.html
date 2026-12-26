@@ -1,0 +1,138 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0F11}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;position:relative}
+.ttl{position:absolute;left:30px;right:30px;top:200px;text-align:center;font-weight:900;font-size:82px;line-height:1.18;letter-spacing:-4px;z-index:5}
+.ttl .r{color:#FF3B3B}
+.ph{position:absolute;left:90px;width:900px;top:440px;height:1130px;border-radius:56px;overflow:hidden;background:#fff}
+.ph>.v{position:absolute;inset:0;opacity:0}
+/* 채팅 화면 (로고 없음, 대화 모양만) */
+#chat{background:#B9CCDD;color:#191F28}
+.hd{position:absolute;left:0;right:0;top:0;height:120px;background:#B9CCDD;display:flex;align-items:center;padding:0 36px;gap:22px;z-index:3}
+.hd .bk{font-size:64px;font-weight:300;color:#222}
+.hd .t{font-size:46px;font-weight:800;letter-spacing:-1px;flex:1}
+.hd .s{font-size:40px;color:#333;letter-spacing:6px}
+.msgs{position:absolute;left:0;right:0;bottom:150px;padding:0 30px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;align-items:flex-start;gap:16px}
+.row.me{justify-content:flex-end}
+.pf{width:96px;height:96px;border-radius:36px;background:#E9C9A8;flex:none;display:flex;align-items:center;justify-content:center;font-size:56px}
+.nmw{font-size:30px;color:#444;margin:0 0 8px 4px}
+.bb{display:inline-block;max-width:600px;background:#fff;border-radius:8px 30px 30px 30px;padding:20px 28px;font-size:42px;line-height:1.35;letter-spacing:-1px}
+.me .bb{background:#FFE34F;border-radius:30px 8px 30px 30px}
+.tm{font-size:26px;color:#555;align-self:flex-end;margin-bottom:4px}
+.inp{position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;display:flex;align-items:center;padding:0 28px;gap:20px;z-index:3}
+.inp .pl{font-size:54px;color:#888;font-weight:300}
+.fd{flex:1;height:92px;border-radius:46px;background:#F2F3F5;font-size:42px;display:flex;align-items:center;padding:0 30px;letter-spacing:-1px;white-space:nowrap;overflow:hidden}
+.fd .ph0{color:#A0A6AD}
+.sendb{width:92px;height:92px;border-radius:46px;background:#FFE34F;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#333}
+.cur{display:inline-block;width:4px;height:52px;background:#3A7BFF;margin-left:3px}
+.kb{position:absolute;left:0;right:0;bottom:0;height:440px;background:#D1D5DB;padding:18px 8px;z-index:4;display:none}
+.kr{display:flex;justify-content:center;gap:10px;margin-bottom:16px}
+.k{width:78px;height:86px;border-radius:12px;background:#fff;color:#191F28;font-size:40px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #9AA0A8}
+.k.g{background:#ADB3BC;width:118px;font-size:32px}
+.k.sp{width:420px;font-size:30px;color:#555}
+.k.hit{background:#9AA0A8}
+/* 표지기 실제 화면 */
+.shot{position:absolute;left:0;top:0;width:1170px;height:2532px;transform-origin:0 0;background:#F2F4F6}
+.shot img{position:absolute;left:0;top:0;width:1170px;height:2532px}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(40,40,40,.28);opacity:0}
+.hide{position:absolute;background:#fff;color:#191F28;font-weight:900;font-size:58px;display:flex;align-items:center;letter-spacing:2px}
+.cap{position:absolute;left:0;right:0;top:1440px;text-align:center;z-index:6}
+.cap>span{display:inline-block;background:#000;color:#fff;font-size:78px;font-weight:900;letter-spacing:-3px;padding:14px 38px 20px;border-radius:22px;line-height:1.2}
+.cap .r{color:#FF4545}
+.cap .y{color:#FFE14D}
+.full{position:absolute;inset:0;background:#0E0F11;display:flex;align-items:center;justify-content:center;opacity:0;z-index:8}
+.full b{font-size:108px;font-weight:900;letter-spacing:-5px;text-align:center;line-height:1.2}
+</style>
+<body>
+<div class="ttl">다이어리 '2027년의 나' 칸<br><span class="r">3일째 빈칸</span></div>
+<div class="ph">
+  <div class="v" id="chat">
+    <div class="hd"><span class="bk">‹</span><span class="t">수빈</span><span class="s">⌕ ≡</span></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="inp" id="inp"><span class="pl">+</span><div class="fd" id="fd"></div><div class="sendb">↑</div></div>
+    <div class="kb" id="kb"></div>
+  </div>
+  <div class="v" id="v_start"><div class="shot" id="sh_start"><img src="img/2026-12-26-start.jpg"><div class="tap" style="left:861px;top:1086px"></div></div></div>
+  <div class="v" id="v_now"><div class="shot" id="sh_now"><img src="img/2026-12-26-nowa.jpg"><img class="b2" src="img/2026-12-26-nowb.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1069px"></div></div></div>
+  <div class="v" id="v_five"><div class="shot" id="sh_five"><img src="img/2026-12-26-fivea.jpg"><img class="b2" src="img/2026-12-26-fiveb.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1016px"></div></div></div>
+  <div class="v" id="v_res"><div class="shot" id="sh_res"><img src="img/2026-12-26-result.jpg">
+    <div class="hide" style="left:200px;top:1120px;width:830px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1295px;width:830px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1470px;width:830px;height:92px">???</div>
+  </div></div>
+  <div class="full" id="sw"><b>그래서<br><span style="color:#FF3B3B">몰래 해봄</span></b></div>
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const D=15;
+window.SCENES=[[0,5.6],[5.6,10.2],[10.2,D]];
+const KR=[["ㅂ","ㅈ","ㄷ","ㄱ","ㅅ","ㅛ","ㅕ","ㅑ","ㅐ","ㅔ"],["ㅁ","ㄴ","ㅇ","ㄹ","ㅎ","ㅗ","ㅓ","ㅏ","ㅣ"],["⇧","ㅋ","ㅌ","ㅊ","ㅍ","ㅠ","ㅜ","ㅡ","⌫"]];
+(function(){let h="";KR.forEach((r,i)=>{h+='<div class="kr">'+r.map((c,j)=>`<span class="k${c==="⇧"||c==="⌫"?" g":""}" id="k${i}_${j}">${c}</span>`).join("")+"</div>"});
+ h+='<div class="kr"><span class="k g">123</span><span class="k g">🙂</span><span class="k sp">스페이스</span><span class="k g">↵</span></div>';document.getElementById("kb").innerHTML=h})();
+// [보이는 시각, 누가, 말]
+const M=[[0.15,"f","다이어리 샀다 📔","11:42"],[0.9,"f","첫 장에 '2027년의 나' 쓰는 칸 있음ㅋㅋ","11:42"],[1.7,"f","너 뭐 씀?","11:42"],
+ [4.6,"m","...일단 다이어리 산 사람","11:51"],[5.1,"f","ㅋㅋㅋㅋ 나도 그거 씀","11:51"],
+ [12.3,"m","나 첫 장에 쓸 거 생김","12:03"],[13.0,"f","뭔데?? 나도 알려 줘","12:03"]];
+const TY=[2.5,3.4,"2027년의 나는 "]; const DEL=[3.95,4.35];
+window.SFX=[[0.15,"tok"],[0.9,"tok"],[1.7,"tok"],[2.3,"tap"],[2.5,"key"],[2.65,"key"],[2.8,"key"],[2.95,"key"],[3.1,"key"],[3.25,"key"],[3.95,"del"],[4.05,"del"],[4.15,"del"],[4.25,"del"],[4.6,"send"],[5.1,"tok"],[5.6,"swoosh"],[7.0,"tap"],[8.2,"tap"],[9.6,"tap"],[10.2,"pop"],[12.0,"swoosh"],[12.3,"send"],[13.0,"tok"]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function show(id,on){$(id).style.opacity=on?1:0}
+function shot(id,y0,y1,t,a,z){const s=0.7692;const k=ease((t-a)/Math.max(0.01,z-a));const y=y0+(y1-y0)*k;$(id).style.transform=`translateY(${-y*s}px) scale(${s})`}
+function tapAt(v,t,t0){const root=$(v);const tp=root.querySelector(".tap");const k=(t-t0)/0.35;tp.style.opacity=(k>=0&&k<=1)?(1-k):0;tp.style.transform=`scale(${0.6+0.6*cl(k)})`;
+  const b2=root.querySelector(".b2");if(b2)b2.style.opacity=t>=t0+0.05?1:0}
+function cap(h){if($("cap").dataset.h!==h){$("cap").dataset.h=h;$("cap").innerHTML=h?`<span>${h}</span>`:""}}
+function blink(t){return Math.floor(t*3)%2===0?'<span class="cur"></span>':'<span class="cur" style="opacity:0"></span>'}
+function field(txt,t,typing){$("fd").innerHTML=txt?(txt+(typing?'<span class="cur"></span>':blink(t))):'<span class="ph0">메시지 입력</span>'}
+function keys(t,on){document.querySelectorAll(".k.hit").forEach(e=>e.classList.remove("hit"));if(!on)return;
+  const i=Math.floor(t*12)%3,j=(Math.floor(t*12)*7)%KR[i].length;const e=$(`k${i}_${j}`);if(e&&KR[i][j]!=="⇧"&&KR[i][j]!=="⌫")e.classList.add("hit")}
+function typed(t){const s=TY[2];if(t<TY[0])return "";if(t<DEL[0])return s.slice(0,Math.min(s.length,Math.floor((t-TY[0])/(TY[1]-TY[0])*s.length)+1));
+  if(t<DEL[1])return s.slice(0,Math.max(0,Math.round(s.length*(1-(t-DEL[0])/(DEL[1]-DEL[0])))));return ""}
+function msgs(t,from){const vis=M.filter(m=>m[0]<=t&&m[0]>=from);const key=vis.length+"_"+from;
+  if($("msgs").dataset.k!==key){$("msgs").dataset.k=key;
+    $("msgs").innerHTML=vis.map((m,i)=>{const first=m[1]==="f"&&(i===0||vis[i-1][1]!=="f");
+      return m[1]==="f"?`<div class="row"><div class="pf" style="${first?"":"visibility:hidden"}">🐻</div><div>${first?'<div class="nmw">수빈</div>':''}<span class="bb">${m[2]}</span></div><span class="tm">${m[3]==="12:03"?"오전 ":"오후 "}${m[3]}</span></div>`
+      :`<div class="row me"><span class="tm">${m[3]==="12:03"?"오전 ":"오후 "}${m[3]}</span><span class="bb">${m[2]}</span></div>`}).join("")}
+  const rows=$("msgs").querySelectorAll(".row");const last=vis[vis.length-1];
+  rows.forEach((r,i)=>{r.style.transform="none";r.style.opacity=1});
+  if(last){const k=back((t-last[0])/0.25);const r=rows[rows.length-1];r.style.transform=`scale(${0.85+0.15*k})`;r.style.transformOrigin=last[1]==="f"?"left bottom":"right bottom"}}
+window.render=function(t){
+  t=Math.min(t,D-1e-6);
+  ["chat","v_start","v_now","v_five","v_res"].forEach(i=>show(i,0));$("sw").style.opacity=0;
+  if(t<5.6||t>=12.0){
+    show("chat",1);
+    const kbOn=t>=2.3&&t<4.6;
+    $("kb").style.display=kbOn?"block":"none";
+    $("kb").style.transform=kbOn?`translateY(${(1-ease((t-2.3)/0.2))*440}px)`:"none";
+    $("inp").style.bottom=kbOn?"440px":"0px";$("msgs").style.bottom=kbOn?"590px":"280px";
+    keys(t,t>=TY[0]&&t<TY[1]);
+    if(t<12.0){
+      msgs(t,0);
+      const tx=typed(t);field(tx,t,t>=TY[0]&&t<TY[1]);
+      if(t<1.6)cap('새해 <span class="y">다이어리</span> 삼');
+      else if(t<2.5)cap('<span class="r">\'2027년의 나\'</span> 칸');
+      else if(t<3.95)cap('써 보려는데');
+      else if(t<4.6)cap('<span class="r">아무것도</span> 안 떠오름');
+      else cap('확실한 건 <span class="y">산 것뿐</span> 🫠');
+      return;
+    }
+    // 끝: 다시 채팅 (첫 장면으로 이어지는 루프)
+    msgs(t,4.6);field("",t,false);
+    if(t<12.25){$("sw").style.opacity=1-ease((t-12.0)/0.2)}
+    cap(t<13.6?'첫 장에 <span class="y">쓸 말 생김</span> ✍️':'막막할 땐 <span class="y">표지기</span> 10분');
+    return;
+  }
+  if(t<6.1){show("chat",1);msgs(t,0);field("",t,false);$("kb").style.display="none";$("inp").style.bottom="0px";$("msgs").style.bottom="280px";
+    $("sw").style.opacity=ease((t-5.6)/0.15);cap("");return}
+  if(t<7.4){show("v_start",1);shot("sh_start",0,0,t,0,1);tapAt("v_start",t,7.0);
+    cap(t<6.6?'<span class="y">표지기</span> 진로 검사':'무료 · 10분 · <span class="y">가입 없음</span>');return}
+  if(t<8.8){show("v_now",1);shot("sh_now",100,100,t,0,1);tapAt("v_now",t,8.2);cap('하고 싶은 일? <span class="y">아직 없음</span>');return}
+  if(t<10.2){show("v_five",1);shot("sh_five",100,100,t,0,1);tapAt("v_five",t,9.6);cap('<span class="y">5년 뒤 나</span>도 골라 봄');return}
+  show("v_res",1);shot("sh_res",250,560,t,10.2,11.0);
+  cap(t<11.2?'10분 만에 <span class="y">내 길 3개</span>':'뭔지는 <span class="r">비밀</span> 🤫');
+};
+render(0);
+</script></body></html>
