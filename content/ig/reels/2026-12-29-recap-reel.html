@@ -1,0 +1,143 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0F11}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;position:relative}
+.ttl{position:absolute;left:30px;right:30px;top:200px;text-align:center;font-weight:900;font-size:82px;line-height:1.18;letter-spacing:-4px;z-index:5}
+.ttl .r{color:#FF3B3B}
+.ph{position:absolute;left:90px;width:900px;top:440px;height:1130px;border-radius:56px;overflow:hidden;background:#fff}
+.ph>.v{position:absolute;inset:0;opacity:0}
+/* 사진 앱 (로고 없음, 모양만) */
+#gal{background:#fff;color:#111}
+#gal .hd{position:absolute;left:44px;top:46px;font-size:64px;font-weight:900;letter-spacing:-2px}
+#gal .sub{position:absolute;left:46px;top:140px;font-size:32px;color:#8B95A1}
+#gal .sel{position:absolute;right:44px;top:62px;font-size:34px;font-weight:700;color:#3A7BFF}
+.grid{position:absolute;left:0;right:0;top:210px;display:grid;grid-template-columns:repeat(3,298px);gap:3px}
+.tl{width:298px;height:298px;display:flex;align-items:center;justify-content:center;font-size:140px;position:relative;overflow:hidden}
+.tl img{position:absolute;inset:0;width:100%;height:100%}
+.tl .dur{position:absolute;right:12px;bottom:8px;font-size:26px;color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+#gal .tab{position:absolute;left:0;right:0;bottom:0;height:150px;background:rgba(250,250,252,.97);border-top:2px solid #EEF0F2;display:flex;justify-content:space-around;align-items:center;font-size:30px;color:#8B95A1;z-index:3}
+#gal .tab b{color:#3A7BFF}
+.ban{position:absolute;left:30px;right:30px;top:36px;height:160px;border-radius:38px;background:rgba(245,245,248,.98);color:#191F28;display:flex;align-items:center;gap:24px;padding:0 30px;box-shadow:0 10px 34px rgba(0,0,0,.28);opacity:0;z-index:6}
+.ban .pf{width:92px;height:92px;border-radius:24px;background:linear-gradient(135deg,#FFB86B,#FF6B9A);display:flex;align-items:center;justify-content:center;font-size:52px;flex:none}
+.ban b{display:block;font-size:32px;font-weight:800;color:#555}
+.ban span{display:block;font-size:40px;letter-spacing:-1px;margin-top:4px;font-weight:700}
+/* 추억 영상 */
+#mem{background:#000}
+.bars{position:absolute;left:30px;right:30px;top:30px;display:flex;gap:10px;z-index:3}
+.bars i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+.bars i s{position:absolute;left:0;top:0;bottom:0;background:#fff;width:0}
+.mt{position:absolute;left:40px;top:66px;font-size:38px;font-weight:800;z-index:3;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.pic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:420px;opacity:0}
+.pic .dt{position:absolute;left:44px;bottom:330px;font-size:56px;font-weight:900;text-shadow:0 3px 12px rgba(0,0,0,.6);letter-spacing:-1px}
+.pic .lc{position:absolute;left:46px;bottom:280px;font-size:34px;color:#eee;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+#memend{background:#111;text-align:center}
+#memend .a{position:absolute;left:0;right:0;top:150px;font-size:40px;color:#aaa}
+#memend .b{position:absolute;left:0;right:0;top:215px;font-size:84px;font-weight:900;letter-spacing:-3px}
+#memend .row{position:absolute;left:60px;right:60px;top:380px;height:180px;border-radius:30px;background:#222;display:flex;align-items:center;padding:0 40px;gap:30px;text-align:left}
+#memend .row .e{font-size:100px}
+#memend .row small{display:block;font-size:30px;color:#aaa}
+#memend .row b{display:block;font-size:46px;letter-spacing:-1px}
+/* 표지기 실제 화면 */
+.shot{position:absolute;left:0;top:0;width:1170px;height:2532px;transform-origin:0 0;background:#F2F4F6}
+.shot img{position:absolute;left:0;top:0;width:1170px;height:2532px}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(40,40,40,.28);opacity:0}
+.hide{position:absolute;background:#fff;color:#191F28;font-weight:900;font-size:58px;display:flex;align-items:center;letter-spacing:2px}
+.cap{position:absolute;left:0;right:0;top:1440px;text-align:center;z-index:6}
+.cap>span{display:inline-block;background:#000;color:#fff;font-size:78px;font-weight:900;letter-spacing:-3px;padding:14px 38px 20px;border-radius:22px;line-height:1.2}
+.cap .r{color:#FF4545}
+.cap .y{color:#FFE14D}
+.full{position:absolute;inset:0;background:#0E0F11;display:flex;align-items:center;justify-content:center;opacity:0;z-index:8}
+.full b{font-size:108px;font-weight:900;letter-spacing:-5px;text-align:center;line-height:1.2}
+</style>
+<body>
+<div class="ttl">폰이 만든 내 2026 결산<br><span class="r">전부 먹고 잔 사진</span></div>
+<div class="ph">
+  <div class="v" id="gal">
+    <div class="hd">사진</div><div class="sub">최근 항목 · 2,148장</div><div class="sel">선택</div>
+    <div class="grid" id="grid"></div>
+    <div class="tab"><b>보관함</b><span>추억</span><span>앨범</span><span>검색</span></div>
+    <div class="ban" id="ban"><div class="pf">🎞️</div><div><b>추억 · 지금</b><span>'나의 2026년' 영상이 준비됐어요</span></div></div>
+  </div>
+  <div class="v" id="mem">
+    <div class="bars" id="bars"></div><div class="mt">나의 2026년</div>
+  </div>
+  <div class="v" id="memend">
+    <div class="a">나의 2026년</div><div class="b">올해의 기록</div>
+    <div class="row" style="top:380px"><span class="e">🍜</span><div><small>가장 많이 찍은 것</small><b>먹은 거</b></div></div>
+    <div class="row" style="top:590px"><span class="e">🛏️</span><div><small>가장 오래 있던 곳</small><b>내 침대</b></div></div>
+    <div class="row" style="top:800px"><span class="e">🤳</span><div><small>내가 나온 사진</small><b>셀카 3장</b></div></div>
+  </div>
+  <div class="v" id="v_start"><div class="shot" id="sh_start"><img src="img/2026-12-29-start.jpg"><div class="tap" style="left:861px;top:1082px"></div></div></div>
+  <div class="v" id="v_rep"><div class="shot" id="sh_rep"><img src="img/2026-12-29-repa.jpg"><img class="b2" src="img/2026-12-29-repb.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1016px"></div></div></div>
+  <div class="v" id="v_pr"><div class="shot" id="sh_pr"><img src="img/2026-12-29-praisea.jpg"><img class="b2" src="img/2026-12-29-praiseb.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1191px"></div></div></div>
+  <div class="v" id="v_res"><div class="shot" id="sh_res"><img src="img/2026-12-29-result.jpg">
+    <div class="hide" style="left:200px;top:1120px;width:780px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1296px;width:780px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1471px;width:780px;height:92px">???</div>
+  </div></div>
+  <div class="full" id="sw"><b>그래서<br><span style="color:#FF3B3B">몰래 해봄</span></b></div>
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const D=15;
+window.SCENES=[[0,5.6],[5.6,10.2],[10.2,D]];
+const TILES=[["🍰","#F7D9E3"],["🍜","#F6C28B"],["🛏️","#C9D6E8"],["🍗","#E8B57A"],["🌇","#F4A86B"],["📱","#2A2D35"],["🧋","#D8C3A5"],["🍕","#F0B27A"],["🛌","#B8C4D6"],["🍩","#F5C6D6"],["🌙","#1F2A44"],["🍝","#F2D09B"]];
+const SL=[["🍜","#F6C28B","1월 7일","마라탕집"],["🛏️","#9FB3CF","5월 3일","내 방"],["🍰","#F1B7C9","7월 21일","카페"],["📱","#23262E","9월 12일 새벽 3:12","내 방"],["🍗","#E3A866","11월 30일","내 방"]];
+const SL_T=[1.3,2.0,2.7,3.4,4.0,4.6];
+(function(){
+  $g=document.getElementById("grid");
+  $g.innerHTML=`<div class="tl" id="newt" style="background:#F2F4F6"><img src="img/2026-12-29-thumb.jpg"></div>`+TILES.map(([e,c],i)=>`<div class="tl" style="background:${c}">${e}${i===5?'<span class="dur">0:15</span>':""}</div>`).join("");
+  const m=document.getElementById("mem");
+  document.getElementById("bars").innerHTML=SL.map(()=>"<i><s></s></i>").join("");
+  SL.forEach(([e,c,d,l],i)=>{const p=document.createElement("div");p.className="pic";p.id="pic"+i;p.style.background=`radial-gradient(circle at 50% 40%,${c},#000 130%)`;p.innerHTML=`<span class="em">${e}</span><div class="dt">${d}</div><div class="lc">📍 ${l}</div>`;m.appendChild(p)});
+})();
+window.SFX=[[0.35,"tok"],[1.0,"tap"],[1.3,"swoosh"],[2.0,"pop"],[2.7,"pop"],[3.4,"pop"],[4.0,"pop"],[4.6,"swoosh"],[5.6,"swoosh"],
+ [7.0,"tap"],[8.2,"tap"],[9.6,"tap"],[10.2,"pop"],[12.0,"swoosh"],[12.6,"tap"],[12.75,"pop"],[13.8,"tok"]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function show(id,on){$(id).style.opacity=on?1:0}
+function shot(id,y0,y1,t,a,z){const s=0.7692;const k=ease((t-a)/Math.max(0.01,z-a));const y=y0+(y1-y0)*k;$(id).style.transform=`translateY(${-y*s}px) scale(${s})`}
+function tapAt(v,t,t0){const root=$(v);const tp=root.querySelector(".tap");const k=(t-t0)/0.35;tp.style.opacity=(k>=0&&k<=1)?(1-k):0;tp.style.transform=`scale(${0.6+0.6*cl(k)})`;
+  const b2=root.querySelector(".b2");if(b2)b2.style.opacity=t>=t0+0.05?1:0}
+function cap(h){if($("cap").dataset.h!==h){$("cap").dataset.h=h;$("cap").innerHTML=h?`<span>${h}</span>`:""}}
+function gal(newOn,k){$("newt").style.display=newOn?"flex":"none";$("newt").style.transform=`scale(${newOn?k:1})`}
+window.render=function(t){
+  t=Math.min(t,D-1e-6);
+  ["gal","mem","memend","v_start","v_rep","v_pr","v_res"].forEach(i=>show(i,0));$("sw").style.opacity=0;$("ban").style.opacity=0;
+  if(t<1.3){
+    show("gal",1);gal(false,1);
+    const k=back((t-0.35)/0.3);$("ban").style.opacity=t>=0.35?1:0;$("ban").style.transform=`translateY(${(1-k)*-70}px) scale(${t>=1.0&&t<1.15?0.96:1})`;
+    cap(t<1.0?'폰이 <span class="y">2026 결산</span> 만들어 줌':'오 뭐야 <span class="y">감동</span> 🥹');
+    return;
+  }
+  if(t<4.6){
+    show("mem",1);let idx=0;for(let i=0;i<SL.length;i++)if(t>=SL_T[i])idx=i;
+    SL.forEach((_,i)=>{const p=$("pic"+i);p.style.opacity=i===idx?1:0;const k=cl((t-SL_T[i])/(SL_T[i+1]-SL_T[i]));p.querySelector(".em").style.transform=`scale(${1+0.12*k})`;
+      document.querySelectorAll("#bars s")[i].style.width=(i<idx?100:i===idx?k*100:0)+"%"});
+    cap(['1월: <span class="r">먹음</span>','5월: <span class="r">누움</span>','7월: <span class="r">또 먹음</span>','9월: 새벽 <span class="r">쇼츠</span>','11월: <span class="r">먹고 누움</span>'][idx]);
+    return;
+  }
+  if(t<6.0){
+    show("memend",1);
+    document.querySelectorAll("#memend .row").forEach((r,i)=>{const k=ease((t-4.75-i*0.18)/0.25);r.style.opacity=k;r.style.transform=`translateY(${(1-k)*40}px)`});
+    cap('잠깐, <span class="y">나</span> 올해 <span class="r">뭐 했지?</span>');
+    if(t>=5.6){$("sw").style.opacity=ease((t-5.6)/0.15);cap("")}
+    return;
+  }
+  if(t<7.4){show("v_start",1);shot("sh_start",0,0,t,0,1);tapAt("v_start",t,7.0);
+    cap(t<6.7?'<span class="y">표지기</span> 진로 검사':'무료 · 10분 · <span class="y">가입 없음</span>');return}
+  if(t<8.8){show("v_rep",1);shot("sh_rep",100,100,t,0,1);tapAt("v_rep",t,8.2);cap('반복하는 일? <span class="y">버틸 만함</span>');return}
+  if(t<10.2){show("v_pr",1);shot("sh_pr",100,100,t,0,1);tapAt("v_pr",t,9.6);cap('칭찬받은 것도 <span class="y">골라 봄</span>');return}
+  if(t<12.0){show("v_res",1);shot("sh_res",250,560,t,10.2,11.0);
+    cap(t<11.1?'10분 만에 <span class="y">내 길 3개</span>':'뭔지는 <span class="r">비밀</span> 🤫');
+    return}
+  // 끝: 다시 사진 앱 (첫 장면으로 이어지는 루프)
+  show("gal",1);
+  const on=t>=12.75;gal(on,on?back((t-12.75)/0.3):1);
+  if(t<12.2)$("sw").style.opacity=1-ease((t-12.0)/0.2);
+  cap(t<12.75?'결과 화면 <span class="y">캡처</span> 📸':t<13.8?'<span class="y">2027</span> 첫 사진은 이거':'막막할 땐 <span class="y">표지기</span> 10분');
+};
+render(0);
+</script></body></html>
