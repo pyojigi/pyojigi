@@ -1,0 +1,172 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0F11}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;position:relative}
+.ttl{position:absolute;left:30px;right:30px;top:200px;text-align:center;font-weight:900;font-size:82px;line-height:1.18;letter-spacing:-4px;z-index:5}
+.ttl .r{color:#FF3B3B}
+.ph{position:absolute;left:90px;width:900px;top:440px;height:1130px;border-radius:56px;overflow:hidden;background:#fff}
+.ph>.v{position:absolute;inset:0;opacity:0}
+/* 메신저 대화 모양 (로고 없음) */
+#chat{background:#B2C7DA;color:#191F28}
+.hd{height:110px;display:flex;align-items:center;padding:0 36px;font-size:40px;font-weight:700;gap:26px;background:#B2C7DA}
+.hd .bk{font-size:56px;font-weight:400}
+.msgs{position:absolute;left:0;right:0;top:110px;bottom:120px;padding:10px 30px;overflow:hidden}
+.row{display:flex;gap:18px;margin-bottom:10px;align-items:flex-start}
+.av{width:90px;height:90px;border-radius:34px;background:#F3B6C8;flex:none;display:flex;align-items:center;justify-content:center;font-size:52px}
+.nm{font-size:30px;color:#4A5560;margin-bottom:8px}
+.bb{display:inline-block;background:#fff;border-radius:6px 30px 30px 30px;padding:20px 28px;font-size:42px;letter-spacing:-1px;line-height:1.3;max-width:600px}
+.tm{font-size:24px;color:#55606B;align-self:flex-end;margin:0 6px 4px}
+.bw{display:flex;align-items:flex-end;margin-bottom:10px}
+.me{justify-content:flex-end}
+.me .bb{background:#FEE500;border-radius:30px 6px 30px 30px}
+.lk{display:block;background:#fff;border-radius:6px 30px 30px 30px;width:520px;overflow:hidden}
+.lk .im{height:200px;background:linear-gradient(135deg,#2B1B4F,#6B3FA0);display:flex;align-items:center;justify-content:center;font-size:110px}
+.lk b{display:block;font-size:38px;padding:18px 26px 4px;letter-spacing:-1px}
+.lk small{display:block;font-size:28px;color:#8B95A1;padding:0 26px 20px}
+.ipt{position:absolute;left:0;right:0;bottom:0;height:120px;background:#fff;display:flex;align-items:center;padding:0 22px;gap:18px}
+.pl{font-size:56px;color:#9AA3AC;width:60px;text-align:center}
+.fd{flex:1;height:84px;border-radius:42px;background:#F2F3F5;font-size:42px;color:#9AA3AC;display:flex;align-items:center;padding:0 30px}
+/* 운세 페이지 (로고 없음, 모양만) */
+#ft{background:linear-gradient(180deg,#1B1236,#3A2266);color:#fff}
+#ft .top{position:absolute;left:0;right:0;top:0;height:100px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#C9BCE8;border-bottom:2px solid rgba(255,255,255,.1)}
+#ft .h{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:80px;font-weight:900;letter-spacing:-3px}
+#ft .s{position:absolute;left:0;right:0;top:280px;text-align:center;font-size:36px;color:#C9BCE8}
+#ft .moon{position:absolute;left:0;right:0;top:370px;text-align:center;font-size:170px}
+#ft .lb{position:absolute;left:80px;top:620px;font-size:34px;color:#C9BCE8}
+#ft .in{position:absolute;left:70px;right:70px;top:680px;height:120px;border-radius:24px;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.3);font-size:52px;display:flex;align-items:center;padding:0 36px;letter-spacing:1px}
+#ft .cur{display:inline-block;width:4px;height:56px;background:#fff;margin-left:4px}
+#ft .go{position:absolute;left:70px;right:70px;top:860px;height:130px;border-radius:65px;background:#FFC94D;color:#2B1B4F;font-size:50px;font-weight:900;display:flex;align-items:center;justify-content:center}
+#ft .tp{position:absolute;left:450px;top:925px;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(255,255,255,.35);opacity:0}
+#fr{background:linear-gradient(180deg,#1B1236,#3A2266);color:#fff}
+#fr .ld{position:absolute;left:0;right:0;top:420px;text-align:center;font-size:44px;color:#C9BCE8}
+#fr .sp{position:absolute;left:390px;top:280px;width:120px;height:120px;border-radius:50%;border:12px solid rgba(255,255,255,.15);border-top-color:#FFC94D}
+#fr .card{position:absolute;left:60px;right:60px;top:150px;border-radius:40px;background:#fff;color:#191F28;padding:50px 50px 56px;opacity:0}
+#fr .card .k{font-size:34px;color:#7A5BB8;font-weight:800}
+#fr .card .st{font-size:64px;color:#FFB400;letter-spacing:4px;margin:10px 0 24px}
+#fr .card p{font-size:52px;font-weight:800;letter-spacing:-2px;line-height:1.35}
+#fr .card p em{font-style:normal;background:linear-gradient(transparent 55%,#FFE38A 55%)}
+#fr .card .tip{margin-top:30px;font-size:34px;color:#8B95A1;line-height:1.4}
+#fr .rows{position:absolute;left:60px;right:60px;top:780px;opacity:0}
+#fr .rows div{display:flex;justify-content:space-between;font-size:38px;padding:24px 10px;border-bottom:2px solid rgba(255,255,255,.12);color:#E4DCF5}
+/* 표지기 실제 화면 */
+.shot{position:absolute;left:0;top:0;width:1170px;height:2532px;transform-origin:0 0;background:#F2F4F6}
+.shot img{position:absolute;left:0;top:0;width:1170px;height:2532px}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(40,40,40,.28);opacity:0}
+.hide{position:absolute;background:#fff;color:#191F28;font-weight:900;font-size:58px;display:flex;align-items:center;letter-spacing:2px}
+.cap{position:absolute;left:0;right:0;top:1440px;text-align:center;z-index:6}
+.cap>span{display:inline-block;background:#000;color:#fff;font-size:78px;font-weight:900;letter-spacing:-3px;padding:14px 38px 20px;border-radius:22px;line-height:1.2}
+.cap .r{color:#FF4545}
+.cap .y{color:#FFE14D}
+.full{position:absolute;inset:0;background:#0E0F11;display:flex;align-items:center;justify-content:center;opacity:0;z-index:8}
+.full b{font-size:104px;font-weight:900;letter-spacing:-5px;text-align:center;line-height:1.2}
+</style>
+<body>
+<div class="ttl">신년운세 직업운 봤는데<br><span class="r">"귀인이 길을 알려줌"</span></div>
+<div class="ph">
+  <div class="v" id="chat">
+    <div class="hd"><span class="bk">‹</span><span>지은</span></div>
+    <div class="msgs" id="msgs">
+      <div class="row" id="m1"><div class="av">🐰</div><div><div class="nm">지은</div>
+        <div class="bw"><span class="bb">야 2027 신년운세 봤어?? 🔮</span><span class="tm">오후 11:40</span></div></div></div>
+      <div class="row" id="m2" style="padding-left:108px"><div><div class="bw"><span class="lk"><span class="im">🌙</span><b>2027 신년운세 무료로 보기</b><small>생년월일만 넣으면 끝</small></span></div></div></div>
+      <div class="row me" id="m3"><div class="bw"><span class="tm">오후 11:52</span><span class="bb">귀인 언제 옴?</span></div></div>
+      <div class="row" id="m4"><div class="av">🐰</div><div><div class="bw"><span class="bb">몰라 ㅋㅋ 기다려 봐</span></div></div></div>
+      <div class="row me" id="m5"><div class="bw"><span class="bb">1년을...?</span></div></div>
+      <div class="row me" id="m6"><div class="bw"><span class="bb">야 나 길 찾음 ㅋㅋ</span></div></div>
+      <div class="row" id="m7"><div class="av">🐰</div><div><div class="bw"><span class="bb">헐 귀인 왔어??</span></div></div></div>
+      <div class="row me" id="m8"><div class="bw"><span class="bb">아니 10분 만에 셀프로 😎</span></div></div>
+    </div>
+    <div class="ipt"><span class="pl">＋</span><span class="fd">메시지 입력</span></div>
+  </div>
+  <div class="v" id="ft">
+    <div class="top">🔒 운세 보기</div>
+    <div class="h">2027 신년운세</div><div class="s">올해 나의 직업운은?</div>
+    <div class="moon">🌙</div>
+    <div class="lb">생년월일</div>
+    <div class="in"><span id="typ"></span><span class="cur" id="cur"></span></div>
+    <div class="go">내 운세 보기</div><div class="tp" id="ftp"></div>
+  </div>
+  <div class="v" id="fr">
+    <div class="sp" id="spn"></div><div class="ld" id="ld">운세를 보는 중…</div>
+    <div class="card" id="card"><div class="k">💼 2027 직업운</div><div class="st">★★★☆☆</div>
+      <p>올해 <em>귀인이 나타나</em><br>당신의 길을 알려 줍니다</p>
+      <div class="tip">귀인은 뜻밖의 곳에서 옵니다</div></div>
+    <div class="rows" id="rows"><div><span>💰 재물운</span><span>★★☆☆☆</span></div><div><span>💗 연애운</span><span>★★★★☆</span></div></div>
+  </div>
+  <div class="v" id="v_start"><div class="shot" id="sh_start"><img src="img/2026-12-30-start.jpg"><div class="tap" style="left:861px;top:1082px"></div></div></div>
+  <div class="v" id="v_q14"><div class="shot" id="sh_q14"><img src="img/2026-12-30-q14a.jpg"><img class="b2" src="img/2026-12-30-q14b.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1016px"></div></div></div>
+  <div class="v" id="v_q36"><div class="shot" id="sh_q36"><img src="img/2026-12-30-q36a.jpg"><img class="b2" src="img/2026-12-30-q36b.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1016px"></div></div></div>
+  <div class="v" id="v_res"><div class="shot" id="sh_res"><img src="img/2026-12-30-result.jpg">
+    <div class="hide" style="left:200px;top:1120px;width:780px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1296px;width:780px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1471px;width:780px;height:92px">???</div>
+  </div></div>
+  <div class="full" id="sw"><b>그래서 귀인 대신<br><span style="color:#FF3B3B">몰래 해봄</span></b></div>
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const D=15;
+window.SCENES=[[0,5],[5,10],[10,D]];
+const BD="2005.03.14";
+const TY0=1.55,TYD=0.07;
+window.SFX=[[0.3,"tok"],[0.8,"tok"],[1.2,"tap"],[1.3,"swoosh"],
+ [1.55,"key"],[1.62,"key"],[1.69,"key"],[1.76,"key"],[1.83,"key"],[1.90,"key"],[1.97,"key"],[2.04,"key"],[2.11,"key"],[2.18,"key"],
+ [2.45,"tap"],[2.6,"swoosh"],[3.25,"pop"],[4.5,"swoosh"],[4.7,"send"],[5.15,"tok"],[5.55,"send"],[6.0,"swoosh"],
+ [7.3,"tap"],[8.7,"tap"],[10.1,"tap"],[10.6,"pop"],[12.4,"swoosh"],[12.65,"send"],[13.25,"tok"],[13.85,"send"]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function show(id,on){$(id).style.opacity=on?1:0}
+function shot(id,y0,y1,t,a,z){const s=0.7692;const k=ease((t-a)/Math.max(0.01,z-a));const y=y0+(y1-y0)*k;$(id).style.transform=`translateY(${-y*s}px) scale(${s})`}
+function tapAt(v,t,t0){const root=$(v);const tp=root.querySelector(".tap");const k=(t-t0)/0.35;tp.style.opacity=(k>=0&&k<=1)?(1-k):0;tp.style.transform=`scale(${0.6+0.6*cl(k)})`;
+  const b2=root.querySelector(".b2");if(b2)b2.style.opacity=t>=t0+0.05?1:0}
+function cap(h){if($("cap").dataset.h!==h){$("cap").dataset.h=h;$("cap").innerHTML=h?`<span>${h}</span>`:""}}
+// 대화: 보일 메시지 목록과 각 등장 시각
+function msgs(list,times,t){
+  for(let i=1;i<=8;i++){const m=$("m"+i);const j=list.indexOf(i);
+    if(j<0||t<times[j]){m.style.display="none";continue}
+    m.style.display="flex";const k=back((t-times[j])/0.25);m.style.transform=`translateY(${(1-k)*30}px)`;m.style.opacity=cl((t-times[j])/0.12)}
+}
+window.render=function(t){
+  t=Math.min(t,D-1e-6);
+  ["chat","ft","fr","v_start","v_q14","v_q36","v_res"].forEach(i=>show(i,0));$("sw").style.opacity=0;
+  if(t<1.3){ // 친구가 운세 링크 보냄
+    show("chat",1);msgs([1,2],[0.3,0.8],t);
+    cap(t<0.8?'친구가 보낸 <span class="y">신년운세</span>':'나도 <span class="y">해 봄</span> 👀');
+    return;
+  }
+  if(t<2.6){ // 생년월일 입력
+    show("ft",1);const n=cl(Math.floor((t-TY0)/TYD)+1,0,BD.length);$("typ").textContent=t<TY0?"":BD.slice(0,n);
+    $("cur").style.opacity=(Math.floor(t*4)%2===0||t<2.3)?1:0;
+    const k=(t-2.45)/0.35;$("ftp").style.opacity=(k>=0&&k<=1)?1-k:0;$("ftp").style.transform=`scale(${0.6+0.6*cl(k)})`;
+    cap('생일 넣고 <span class="y">두근두근</span>');
+    return;
+  }
+  if(t<4.6){ // 결과: 귀인
+    show("fr",1);const on=t>=3.25;
+    $("spn").style.opacity=on?0:1;$("ld").style.opacity=on?0:1;$("spn").style.transform=`rotate(${t*720}deg)`;
+    const k=back((t-3.25)/0.3);$("card").style.opacity=on?1:0;$("card").style.transform=`scale(${on?0.85+0.15*k:1})`;
+    $("rows").style.opacity=ease((t-3.5)/0.3);
+    cap(t<3.25?'직업운 <span class="y">제발</span> 🙏':t<3.95?'<span class="y">귀인</span>이 길을 알려 준대':'근데 귀인 <span class="r">언제 와?</span>');
+    return;
+  }
+  if(t<6.4){ // 다시 대화: 1년 기다리라고?
+    show("chat",1);msgs([3,4,5],[4.7,5.15,5.55],t);
+    cap(t<5.55?'"기다려 봐"':'<span class="r">1년</span>을 기다리라고?');
+    if(t>=6.0){$("sw").style.opacity=ease((t-6.0)/0.15);cap("")}
+    return;
+  }
+  if(t<7.8){show("v_start",1);shot("sh_start",0,0,t,0,1);tapAt("v_start",t,7.3);
+    cap(t<7.0?'<span class="y">표지기</span> 진로 검사':'무료 · 10분 · <span class="y">가입 없음</span>');return}
+  if(t<9.2){show("v_q14",1);shot("sh_q14",100,100,t,0,1);tapAt("v_q14",t,8.7);cap('덜 지치는 쪽? <span class="y">앉아서</span>');return}
+  if(t<10.6){show("v_q36",1);shot("sh_q36",100,100,t,0,1);tapAt("v_q36",t,10.1);cap('끌리는 길도 <span class="y">골라 봄</span>');return}
+  if(t<12.4){show("v_res",1);shot("sh_res",250,560,t,10.6,11.4);
+    cap(t<11.5?'10분 만에 <span class="y">내 길 3개</span>':'뭔지는 <span class="r">비밀</span> 🤫');return}
+  // 끝: 다시 대화 (첫 장면으로 이어지는 루프)
+  show("chat",1);msgs([6,7,8],[12.65,13.25,13.85],t);
+  if(t<12.6)$("sw").style.opacity=0;
+  cap(t<13.25?'야 나 <span class="y">길 찾음</span>':t<13.85?'귀인은 <span class="r">안 옴</span> ㅋㅋ':'막막할 땐 <span class="y">표지기</span> 10분');
+};
+render(0);
+</script></body></html>
