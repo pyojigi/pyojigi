@@ -1,0 +1,142 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0F11}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;position:relative}
+.ttl{position:absolute;left:30px;right:30px;top:200px;text-align:center;font-weight:900;font-size:82px;line-height:1.18;letter-spacing:-4px;z-index:5}
+.ttl .r{color:#FF3B3B}
+.ph{position:absolute;left:90px;width:900px;top:440px;height:1130px;border-radius:56px;overflow:hidden;background:#fff}
+.ph>.v{position:absolute;inset:0;opacity:0}
+/* 메모 앱 모양 (로고 없음) */
+.nt{background:#FFFEFA;color:#1C1C1E}
+.nt .bar{height:110px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;color:#D69E00;font-size:42px}
+.nt .bar b{font-weight:400}
+.nt .dt{text-align:center;font-size:28px;color:#9A9AA0;margin-top:6px}
+.nt .h{font-size:64px;font-weight:800;letter-spacing:-2px;padding:28px 56px 18px}
+.nt .ln{font-size:52px;letter-spacing:-1px;padding:10px 56px;min-height:88px;white-space:pre}
+.cur{display:inline-block;width:5px;height:58px;background:#D69E00;margin-left:3px;vertical-align:-8px}
+.ls .big{font-size:76px;font-weight:800;letter-spacing:-2px;padding:6px 44px 24px;color:#1C1C1E}
+.ls .sec{font-size:32px;font-weight:700;color:#8A8A8F;padding:10px 44px 14px}
+.ls .grp{margin:0 30px;border-radius:28px;background:#F2F2F4;overflow:hidden}
+.ls .it{padding:28px 32px;border-bottom:2px solid #E2E2E6}
+.ls .it:last-child{border-bottom:0}
+.ls .it b{display:block;font-size:44px;letter-spacing:-1px;color:#1C1C1E}
+.ls .it small{display:block;font-size:32px;color:#8A8A8F;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls .it small i{font-style:normal;color:#55555A}
+.ls .it em{font-style:normal;background:linear-gradient(transparent 50%,#FFE38A 50%);color:#1C1C1E}
+.zm .row{display:flex;align-items:center;gap:30px;padding:0 56px;height:200px;border-bottom:2px solid #EEE9DA}
+.zm .yr{font-size:40px;color:#9A9AA0;width:120px;flex:none}
+.zm .tx{font-size:60px;font-weight:800;letter-spacing:-2px}
+.zm .tx em{font-style:normal;background:linear-gradient(transparent 52%,#FFE38A 52%)}
+/* 표지기 실제 화면 */
+.shot{position:absolute;left:0;top:0;width:1170px;height:2532px;transform-origin:0 0;background:#F2F4F6}
+.shot img{position:absolute;left:0;top:0;width:1170px;height:2532px}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(40,40,40,.28);opacity:0}
+.hide{position:absolute;background:#fff;color:#191F28;font-weight:900;font-size:58px;display:flex;align-items:center;letter-spacing:2px}
+.cap{position:absolute;left:0;right:0;top:1440px;text-align:center;z-index:6}
+.cap>span{display:inline-block;background:#000;color:#fff;font-size:78px;font-weight:900;letter-spacing:-3px;padding:14px 38px 20px;border-radius:22px;line-height:1.2}
+.cap .r{color:#FF4545}
+.cap .y{color:#FFE14D}
+.full{position:absolute;inset:0;background:#0E0F11;display:flex;align-items:center;justify-content:center;opacity:0;z-index:8}
+.full b{font-size:104px;font-weight:900;letter-spacing:-5px;text-align:center;line-height:1.2}
+</style>
+<body>
+<div class="ttl">새해 목표 쓰는데<br><span class="r">'진로 정하기' 3년째</span></div>
+<div class="ph">
+  <div class="v nt" id="note">
+    <div class="bar"><b>‹ 메모</b><b>완료</b></div>
+    <div class="dt">2026년 12월 31일 오후 11:48</div>
+    <div class="h">2027 목표 ✍️</div>
+    <div class="ln" id="l1"></div><div class="ln" id="l2"></div><div class="ln" id="l3"></div>
+  </div>
+  <div class="v nt ls" id="list">
+    <div class="bar"><b>‹ 폴더</b><b>⋯</b></div>
+    <div class="big">메모</div>
+    <div class="sec">이전 기록</div>
+    <div class="grp">
+      <div class="it" id="r1"><b>2027 목표 ✍️</b><small><i>방금</i>  1. 운동 꾸준히 2. 돈 모으기 3. <em>진로 정하기</em></small></div>
+      <div class="it" id="r2"><b>2026 목표 🔥</b><small><i>2025. 12. 31.</i>  1. 운동 꾸준히 2. 돈 모으기 3. <em>진로 정하기</em></small></div>
+      <div class="it" id="r3"><b>2025 목표!!</b><small><i>2024. 12. 31.</i>  1. 운동 꾸준히 2. 돈 모으기 3. <em>진로 정하기</em></small></div>
+    </div>
+  </div>
+  <div class="v nt zm" id="zm">
+    <div class="bar"><b>‹ 검색</b><b></b></div>
+    <div class="h" style="font-size:46px;color:#8A8A8F;font-weight:700">'진로 정하기' 검색 결과 3개</div>
+    <div class="row" id="z1"><span class="yr">2025</span><span class="tx">3. <em>진로 정하기</em></span></div>
+    <div class="row" id="z2"><span class="yr">2026</span><span class="tx">3. <em>진로 정하기</em></span></div>
+    <div class="row" id="z3"><span class="yr">2027</span><span class="tx">3. <em>진로 정하기</em></span></div>
+  </div>
+  <div class="v" id="v_start"><div class="shot" id="sh_start"><img src="img/2026-12-31-start.jpg"><div class="tap" style="left:861px;top:1083px"></div></div></div>
+  <div class="v" id="v_q5"><div class="shot" id="sh_q5"><img src="img/2026-12-31-q5a.jpg"><img class="b2" src="img/2026-12-31-q5b.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1071px"></div></div></div>
+  <div class="v" id="v_q17"><div class="shot" id="sh_q17"><img src="img/2026-12-31-q17a.jpg"><img class="b2" src="img/2026-12-31-q17b.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1212px"></div></div></div>
+  <div class="v" id="v_res"><div class="shot" id="sh_res"><img src="img/2026-12-31-result.jpg">
+    <div class="hide" style="left:200px;top:1120px;width:780px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1296px;width:780px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1471px;width:780px;height:92px">???</div>
+  </div></div>
+  <div class="full" id="sw"><b>그래서 올해는<br><span style="color:#FF3B3B">몰래 해봄</span></b></div>
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const D=15;
+window.SCENES=[[0,5],[5,10],[10,D]];
+const L=["1. 운동 꾸준히","2. 돈 모으기","3. 진로 정하기"];
+const T0=0.25,TD=0.07,LP=0.12;
+// 글자마다 나오는 시각
+const KT=[];{let t=T0;L.forEach((s,i)=>{for(let c=0;c<s.length;c++){KT.push([i,c+1,t]);t+=TD}t+=LP})}
+const E1="3. ",E2="길 3개 알아보기",DEL0=12.9,DD=0.06,TY1=13.45;
+const SFX=[];
+KT.forEach(([i,c,t])=>{if(L[i][c-1]!==" ")SFX.push([+t.toFixed(2),"key"])});
+SFX.push([3.0,"swoosh"],[3.15,"pop"],[3.45,"pop"],[3.75,"pop"],[4.9,"tap"],[5.0,"pop"],[5.3,"pop"],[5.6,"pop"],[6.0,"swoosh"],
+ [7.5,"tap"],[8.9,"tap"],[10.3,"tap"],[10.8,"pop"],[12.5,"swoosh"]);
+for(let k=0;k<6;k++)SFX.push([+(DEL0+k*DD).toFixed(2),"del"]);
+for(let k=0;k<E2.length;k++)if(E2[k]!==" ")SFX.push([+(TY1+k*TD).toFixed(2),"key"]);
+window.SFX=[[0.25,"key"],[0.32,"key"],[0.46,"key"],[0.53,"key"],[0.67,"key"],[0.74,"key"],[0.81,"key"],[1,"key"],[1.07,"key"],[1.21,"key"],[1.35,"key"],[1.42,"key"],[1.49,"key"],[1.68,"key"],[1.75,"key"],[1.89,"key"],[1.96,"key"],[2.1,"key"],[2.17,"key"],[2.24,"key"],[3,"swoosh"],[3.15,"pop"],[3.45,"pop"],[3.75,"pop"],[4.9,"tap"],[5,"pop"],[5.3,"pop"],[5.6,"pop"],[6,"swoosh"],[7.5,"tap"],[8.9,"tap"],[10.3,"tap"],[10.8,"pop"],[12.5,"swoosh"],[12.9,"del"],[12.96,"del"],[13.02,"del"],[13.08,"del"],[13.14,"del"],[13.2,"del"],[13.45,"key"],[13.59,"key"],[13.66,"key"],[13.8,"key"],[13.87,"key"],[13.94,"key"],[14.01,"key"]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function show(id,on){$(id).style.opacity=on?1:0}
+function shot(id,y0,y1,t,a,z){const s=0.7692;const k=ease((t-a)/Math.max(0.01,z-a));const y=y0+(y1-y0)*k;$(id).style.transform=`translateY(${-y*s}px) scale(${s})`}
+function tapAt(v,t,t0){const root=$(v);const tp=root.querySelector(".tap");const k=(t-t0)/0.35;tp.style.opacity=(k>=0&&k<=1)?(1-k):0;tp.style.transform=`scale(${0.6+0.6*cl(k)})`;
+  const b2=root.querySelector(".b2");if(b2)b2.style.opacity=t>=t0+0.05?1:0}
+function cap(h){if($("cap").dataset.h!==h){$("cap").dataset.h=h;$("cap").innerHTML=h?`<span>${h}</span>`:""}}
+function pop(id,t,t0){const e=$(id);const k=back((t-t0)/0.25);e.style.opacity=cl((t-t0)/0.12);e.style.transform=`translateY(${(1-k)*30}px)`}
+const C='<span class="cur"></span>';
+function noteLines(texts,curLine,t){const blink=Math.floor(t*3)%2===0;
+  [1,2,3].forEach(i=>{$("l"+i).innerHTML=(texts[i-1]||"")+(i===curLine&&blink?C:(i===curLine?'<span class="cur" style="opacity:0"></span>':""))})}
+window.render=function(t){
+  t=Math.min(t,D-1e-6);
+  ["note","list","zm","v_start","v_q5","v_q17","v_res"].forEach(i=>show(i,0));$("sw").style.opacity=0;
+  if(t<3.0){ // 2027 목표 타이핑
+    show("note",1);const tx=["","",""];let cur=1;
+    for(const [i,c,tt] of KT){if(t>=tt){tx[i]=L[i].slice(0,c);cur=i+1}}
+    noteLines(tx,cur,t);
+    cap(t<1.1?'<span class="y">2027</span> 목표 써야지 ✍️':t<2.4?'운동, 저축, 그리고…':'어? <span class="y">어디서 봤는데</span>');
+    return;
+  }
+  if(t<4.8){ // 메모 목록: 작년·재작년도 똑같음
+    show("list",1);pop("r1",t,3.15);pop("r2",t,3.45);pop("r3",t,3.75);
+    cap(t<3.95?'작년 메모 열어 봄':'<span class="r">토씨 하나 안 다름</span>');
+    return;
+  }
+  if(t<6.5){ // 검색 결과 3개
+    show("zm",1);pop("z1",t,5.0);pop("z2",t,5.3);pop("z3",t,5.6);
+    cap('<span class="y">3년째</span> 복붙 중 ㅋㅋ');
+    if(t>=6.0){$("sw").style.opacity=ease((t-6.0)/0.15);cap("")}
+    return;
+  }
+  if(t<8.0){show("v_start",1);shot("sh_start",0,0,t,0,1);tapAt("v_start",t,7.5);
+    cap(t<7.2?'<span class="y">표지기</span> 진로 검사':'무료 · 10분 · <span class="y">가입 없음</span>');return}
+  if(t<9.4){show("v_q5",1);shot("sh_q5",100,100,t,0,1);tapAt("v_q5",t,8.9);cap('하고 싶은 일? <span class="y">아직 모름</span>');return}
+  if(t<10.8){show("v_q17",1);shot("sh_q17",100,100,t,0,1);tapAt("v_q17",t,10.3);cap('반복은? <span class="y">한 달이면 질림</span>');return}
+  if(t<12.5){show("v_res",1);shot("sh_res",250,560,t,10.8,11.6);
+    cap(t<11.7?'10분 만에 <span class="y">내 길 3개</span>':'뭔지는 <span class="r">비밀</span> 🤫');return}
+  // 끝: 다시 2027 메모, 3번만 고쳐 씀 (첫 장면으로 이어지는 루프)
+  show("note",1);let l3=L[2];
+  if(t>=DEL0){const n=cl(Math.floor((t-DEL0)/DD)+1,0,6);l3=L[2].slice(0,L[2].length-n)}
+  if(t>=TY1){const n=cl(Math.floor((t-TY1)/TD)+1,0,E2.length);l3=E1+E2.slice(0,n)}
+  noteLines([L[0],L[1],l3],3,t);
+  cap(t<13.6?'3번은 드디어 <span class="y">고쳐 씀</span>':'올해는 <span class="y">3번부터</span> ✍️');
+};
+render(0);
+</script></body></html>
