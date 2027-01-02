@@ -1,0 +1,98 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E0F11}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#fff;word-break:keep-all;position:relative}
+.ttl{position:absolute;left:30px;right:30px;top:200px;text-align:center;font-weight:900;font-size:82px;line-height:1.18;letter-spacing:-4px;z-index:5}
+.ttl .r{color:#FF3B3B}
+.ph{position:absolute;left:90px;width:900px;top:440px;height:1130px;border-radius:56px;overflow:hidden;background:#fff}
+.ph>.v{position:absolute;inset:0;opacity:0}
+/* 저장한 동영상 목록 (로고 없음, 일반 영상 앱 모양) */
+.ls{background:#fff;color:#0F0F0F}
+.ls .hd{position:absolute;left:0;right:0;top:0;height:250px;background:#fff;z-index:2;padding:46px 50px 0;border-bottom:2px solid #eee}
+.ls .hd .t{font-size:54px;font-weight:800;letter-spacing:-2px;display:flex;align-items:center;gap:26px}
+.ls .hd .t i{font-style:normal;font-weight:400;font-size:60px;color:#333}
+.ls .hd .s{margin-top:22px;font-size:38px;color:#606060;letter-spacing:-1px}
+.ls .hd .s b{color:#0F0F0F}
+.ls .lst{position:absolute;left:0;right:0;top:250px}
+.ls .row{display:flex;gap:30px;padding:26px 44px;height:236px}
+.ls .th{position:relative;flex:0 0 330px;height:186px;border-radius:20px;overflow:hidden}
+.ls .th .du{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.8);color:#fff;font-size:28px;font-weight:700;padding:2px 10px;border-radius:8px}
+.ls .th .pg{position:absolute;left:0;bottom:0;height:7px;background:#FF0033}
+.ls .tx{flex:1;padding-top:4px}
+.ls .tx .a{font-size:38px;font-weight:700;line-height:1.28;letter-spacing:-1.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ls .tx .m{margin-top:12px;font-size:30px;color:#606060}
+.ls .toast{position:absolute;left:40px;right:40px;bottom:250px;height:120px;border-radius:22px;background:#282828;color:#fff;font-size:40px;font-weight:600;display:flex;align-items:center;padding:0 44px;justify-content:space-between;opacity:0;z-index:3}
+.ls .toast u{text-decoration:none;color:#3EA6FF;font-weight:700}
+/* 표지기 실제 화면 */
+.shot{position:absolute;left:0;top:0;width:1170px;height:2532px;transform-origin:0 0;background:#F2F4F6}
+.shot img{position:absolute;left:0;top:0;width:1170px;height:2532px}
+.tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(40,40,40,.28);opacity:0}
+.hide{position:absolute;background:#fff;color:#191F28;font-weight:900;font-size:58px;display:flex;align-items:center;letter-spacing:2px}
+.cap{position:absolute;left:0;right:0;top:1440px;text-align:center;z-index:6}
+.cap>span{display:inline-block;background:#000;color:#fff;font-size:78px;font-weight:900;letter-spacing:-3px;padding:14px 38px 20px;border-radius:22px;line-height:1.2}
+.cap .r{color:#FF4545}
+.cap .y{color:#FFE14D}
+.full{position:absolute;inset:0;background:#0E0F11;display:flex;align-items:center;justify-content:center;opacity:0;z-index:8}
+.full b{font-size:104px;font-weight:900;letter-spacing:-5px;text-align:center;line-height:1.2}
+</style>
+<body>
+<div class="ttl">진로 영상 '나중에 볼게요'<br><span class="r">47개째 저장만 함</span></div>
+<div class="ph">
+  <div class="v ls" id="list">
+    <div class="hd"><div class="t"><i>←</i>나중에 볼 동영상</div><div class="s">동영상 <b id="cnt">46</b>개 · 비공개</div></div>
+    <div class="lst" id="lst"></div>
+    <div class="toast" id="toast"><span>나중에 볼 동영상에 저장됨</span><u>변경</u></div>
+  </div>
+  <div class="v" id="v_start"><div class="shot" id="sh_start"><img src="img/2027-01-02-start.jpg"><div class="tap" style="left:861px;top:1082px"></div></div></div>
+  <div class="v" id="v_q6"><div class="shot" id="sh_q6"><img src="img/2027-01-02-q6a.jpg"><img class="b2" src="img/2027-01-02-q6b.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1071px"></div></div></div>
+  <div class="v" id="v_q15"><div class="shot" id="sh_q15"><img src="img/2027-01-02-q15a.jpg"><img class="b2" src="img/2027-01-02-q15b.jpg" style="opacity:0"><div class="tap" style="left:585px;top:1017px"></div></div></div>
+  <div class="v" id="v_res"><div class="shot" id="sh_res"><img src="img/2027-01-02-result.jpg">
+    <div class="hide" style="left:200px;top:1120px;width:780px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1296px;width:780px;height:92px">???</div>
+    <div class="hide" style="left:200px;top:1471px;width:780px;height:92px">???</div>
+  </div></div>
+  <div class="full" id="sw"><b>그래서 영상 말고<br><span style="color:#FF3B3B">직접 해봄</span></b></div>
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const D=15;
+window.SCENES=[[0,5],[5,10],[10,D]];
+// 저장 목록 (모두 안 봄 = 진행 막대 0)
+const V=[["진로 고민 끝내는 법, 이 영상 하나로 정리","12:04","#C9B8A8"],["하고 싶은 게 없는 20대가 꼭 봐야 할 영상","18:31","#A8B9C9"],["나한테 맞는 직업 찾는 3단계","9:47","#B9C9A8"],["적성 모르겠으면 이것부터 해 보세요","14:22","#C9A8B9"],["스무 살에 알았으면 좋았을 진로 이야기","21:05","#A8C9C2"],["새해엔 진짜 진로 정하자 (끝까지 보기)","16:40","#C2B0D8"],["전공이랑 안 맞을 때 현실 조언","11:13","#D8C6A0"],["진로 찾는 법 총정리 (저장 필수)","25:58","#A0B8D8"],["뭘 해야 할지 모를 때 보는 영상","8:36","#B8D8A0"],["이것만 알면 진로 고민 끝","13:09","#D8A0B8"]];
+const lst=document.getElementById("lst");
+V.forEach(([a,du,c],i)=>{const r=document.createElement("div");r.className="row";
+  r.innerHTML=`<div class="th" style="background:${c}"><span class="du">${du}</span></div><div class="tx"><div class="a">${a}</div><div class="m">${["2년 전","1년 전","8개월 전","5개월 전","3개월 전","1개월 전","3주 전","1주 전","3일 전","방금"][i]} 저장</div></div>`;lst.appendChild(r)});
+window.SFX=[[0.15,"tap"],[0.9,"swoosh"],[1.6,"swoosh"],[2.55,"tap"],[2.6,"pop"],[3.3,"swoosh"],[4.4,"swoosh"],[6.4,"tap"],[7.6,"tap"],[9.0,"tap"],[9.6,"swoosh"],[10.6,"pop"],[11.6,"swoosh"],[12.6,"tap"],[13.3,"pop"],[14.2,"swoosh"]];
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+function show(id,on){$(id).style.opacity=on?1:0}
+function shot(id,y0,y1,t,a,z){const s=0.7692;const k=ease((t-a)/Math.max(0.01,z-a));const y=y0+(y1-y0)*k;$(id).style.transform=`translateY(${-y*s}px) scale(${s})`}
+function tapAt(v,t,t0){const root=$(v);const tp=root.querySelector(".tap");const k=(t-t0)/0.35;tp.style.opacity=(k>=0&&k<=1)?(1-k):0;tp.style.transform=`scale(${0.6+0.6*cl(k)})`;
+  const b2=root.querySelector(".b2");if(b2)b2.style.opacity=t>=t0+0.05?1:0}
+function cap(h){if($("cap").dataset.h!==h){$("cap").dataset.h=h;$("cap").innerHTML=h?`<span>${h}</span>`:""}}
+function listAt(y,n,toast){$("lst").style.transform=`translateY(${-y}px)`;$("cnt").textContent=n;$("toast").style.opacity=toast}
+window.render=function(t){
+  t=Math.min(t,D-1e-6);
+  ["list","v_start","v_q6","v_q15","v_res"].forEach(i=>show(i,0));$("sw").style.opacity=0;
+  if(t<4.4){show("list",1);
+    // 0.9~1.5 아래로 휙, 1.6~2.2 더 아래, 2.55 저장 +1, 3.3~3.9 맨 위로
+    let y=0;if(t<1.6)y=900*eio((t-0.9)/0.6);else if(t<3.3)y=900+580*eio((t-1.6)/0.6);else y=1480*(1-eio((t-3.3)/0.6));
+    const tst=t<2.55?0:t<3.5?cl((t-2.55)/0.12):1-cl((t-3.5)/0.2);
+    listAt(y,t<2.55?46:47,tst);
+    cap(t<0.9?'진로 영상 보이면 <span class="y">일단 저장</span>':t<1.6?'<span class="y">나중에</span> 볼 거니까':t<2.55?'2년 전에 저장한 것도…':t<3.3?'오늘도 <span class="y">1개 추가</span> ✅':'근데 <span class="r">끝까지 본 건 0개</span>');
+    return}
+  if(t<5.2){show("list",1);listAt(0,47,0);$("sw").style.opacity=ease((t-4.4)/0.15);cap("");return}
+  if(t<6.8){show("v_start",1);shot("sh_start",0,0,t,0,1);tapAt("v_start",t,6.4);
+    cap(t<5.9?'<span class="y">표지기</span> 진로 검사':'무료 · 10분 · <span class="y">가입 없음</span>');return}
+  if(t<8.2){show("v_q6",1);shot("sh_q6",250,250,t,0,1);tapAt("v_q6",t,7.6);cap('하고 싶은 일? <span class="y">아직 모름</span>');return}
+  if(t<9.6){show("v_q15",1);shot("sh_q15",300,300,t,0,1);tapAt("v_q15",t,9.0);cap('낯선 사람은 <span class="y">좀 지침</span>');return}
+  if(t<11.6){show("v_res",1);shot("sh_res",250,560,t,9.6,10.4);
+    cap(t<10.6?'10분 만에 <span class="y">내 길 3개</span>':'뭔지는 <span class="r">비밀</span> 🤫');return}
+  // 끝: 다시 저장 목록 맨 위, 첫 장면으로 이어짐
+  show("list",1);listAt(0,47,0);
+  cap(t<12.6?'영상 47개 볼 시간에':t<13.3?'<span class="y">10분</span>이면 됐던 거임':t<14.2?'저장 목록은 <span class="y">그대로</span> 둠':'이번엔 <span class="y">직접 해 보기</span>');
+};
+render(0);
+</script></body></html>
